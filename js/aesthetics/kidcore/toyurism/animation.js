@@ -1,9 +1,16 @@
+// js/aesthetics/kidcore/toyurism/animation.js
 import * as THREE from 'three';
 import { TRACK_Y } from './constants.js';
+import { placeCarOnCurve } from './consists.js';
 import { updateSteamPuffs } from './steamPuffs.js';
 
-export function createAnimationLoop({ group, tracksData, steamPuffs, state }) {
+export function createAnimationLoop({ group, tracksData, steamPuffs, state, scenery }) {
+  let lastT = null;
+
   return function update(t, bounce, spring) {
+    const dt = lastT === null ? 0.016 : Math.min(t - lastT, 0.05);
+    lastT = t;
+
     // Keyboard forward/reverse on the most recently clicked train
     const activeTrain = tracksData[state.selectedTrack];
     if (activeTrain && !activeTrain.isDragging) {
@@ -14,24 +21,33 @@ export function createAnimationLoop({ group, tracksData, steamPuffs, state }) {
       }
     }
 
-    tracksData.forEach((trackInfo, tIdx) => {
-      trackInfo.tapBounce *= 0.85;
-
-      if (!trackInfo.isDragging) {
-        const step = trackInfo.velocity * trackInfo.direction * 0.016;
-        trackInfo.angle += step;
-        trackInfo.pivot.rotation.y = trackInfo.angle;
+    tracksData.forEach((trackInfo) => {
+      // Decay tap bounce smoothly
+      if (trackInfo.tapBounce > 0.001) {
+        trackInfo.tapBounce = THREE.MathUtils.lerp(trackInfo.tapBounce, 0, 0.14);
+      } else {
+        trackInfo.tapBounce = 0;
       }
 
-      const speedAbs = trackInfo.isDragging ? 0.5 : Math.abs(trackInfo.velocity);
-      trackInfo.cars.forEach((car, cIdx) => {
-        const chug =
-          speedAbs > 0.02
-            ? Math.abs(Math.sin(t * 12 * speedAbs + tIdx + cIdx)) * 0.01
-            : 0;
-        car.mesh.position.y = TRACK_Y + 0.015 + chug + trackInfo.tapBounce;
+      // Advance normalized progress along the spline
+      const linearSpeed = trackInfo.velocity * trackInfo.direction;
+      const curveLen = trackInfo.curve.getLength();
+      trackInfo.progress = (((trackInfo.progress + (linearSpeed * dt) / curveLen) % 1) + 1) % 1;
+
+      trackInfo.cars.forEach((car) => {
+        const carU = trackInfo.progress - car.uOffset * trackInfo.direction;
+        placeCarOnCurve(car.mesh, trackInfo.curve, carU, trackInfo.direction);
+        car.mesh.position.y = TRACK_Y + 0.015 + trackInfo.tapBounce * 0.08;
       });
     });
+
+    // Spin the windmill sails and Ferris wheel
+    if (scenery?.windmillBlades) {
+      scenery.windmillBlades.rotation.z = t * 0.9;
+    }
+    if (scenery?.ferrisWheel) {
+      scenery.ferrisWheel.rotation.z = t * 0.35;
+    }
 
     updateSteamPuffs(steamPuffs, tracksData, t);
 

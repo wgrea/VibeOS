@@ -16,5 +16,22 @@ export const TRACKS = [
     location: 'y2k-arena',
     locationLabel: 'Gaming / Y2K Arena',
     jukeboxOnly: false
-  }
+  },
+    {
+    id: 'toyurism',
+    title: 'Setting The Switches (Pastoral Toy Box)',
+    src: './tunes/toyurism.mp3',
+    location: 'kidcore',
+    locationLabel: 'Kidcore / Toyurism',
+    jukeboxOnly: false
+  },
+    {
+    id: 'poolcore',
+    title: 'Sushi',
+    src: './tunes/poolcore.mp3',
+    location: 'webcore',
+    locationLabel: 'Webcore / Poolcore',
+    jukeboxOnly: false
+  },
+
 ];

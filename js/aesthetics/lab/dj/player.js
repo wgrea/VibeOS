@@ -56,7 +56,7 @@ export function createPlayer({ camera, domElement, box } = {}) {
   const buttons = [];
   let isActiveEra = false;
 
-  // --- Dynamic Track Selector Container (Placed right under the View button in the 3D box) ---
+  // --- Dynamic Track Selector Container (Compact width so it never overlaps HUD buttons) ---
   if (box) {
     box.style.position = 'relative';
 
@@ -64,27 +64,29 @@ export function createPlayer({ camera, domElement, box } = {}) {
     djControlsContainer.id = 'dj-ui-overlay-controls';
     djControlsContainer.style.cssText = `
       position: absolute;
-      top: 50px;
-      left: 10px;
-      z-index: 40;
+      top: 54px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 210px;
+      max-width: calc(100% - 140px);
+      z-index: 20;
       display: none;
       background: rgba(14, 13, 24, 0.92);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(56, 189, 248, 0.4);
-      padding: 8px 12px;
+      padding: 5px 8px;
       border-radius: 8px;
       box-shadow: 0 4px 15px rgba(0,0,0,0.5);
       user-select: none;
       pointer-events: auto;
     `;
     djControlsContainer.innerHTML = `
-      <label for="dj-track-select-overlay" style="font-size: 0.75rem; font-family: monospace; color: #38bdf8; display: flex; flex-direction: column; gap: 4px;">
-        Track:
-        <select id="dj-track-select-overlay" style="background: #020617; color: #38bdf8; border: 1px solid #38bdf8; padding: 6px 10px; border-radius: 6px; font-family: monospace; font-size: 0.78rem; outline: none; cursor: pointer;"></select>
+      <label for="dj-track-select-overlay" style="font-size: 0.7rem; font-family: monospace; color: #38bdf8; display: flex; align-items: center; gap: 6px;">
+        <span style="white-space: nowrap;">Track:</span>
+        <select id="dj-track-select-overlay" style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: #020617; color: #38bdf8; border: 1px solid #38bdf8; padding: 4px 6px; border-radius: 6px; font-family: monospace; font-size: 0.72rem; outline: none; cursor: pointer;"></select>
       </label>
     `;
-    
-    // Stop pointer events from bleeding through to the 3D canvas raycaster
+
     ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click', 'change'].forEach(eventType => {
       djControlsContainer.addEventListener(eventType, (e) => e.stopPropagation());
     });
@@ -112,9 +114,10 @@ export function createPlayer({ camera, domElement, box } = {}) {
         } else {
           updateScreen(false);
         }
-      });
+      }, { signal });
     }
   }
+
 
   function ensureAudioGraph() {
     if (state.audioCtx) {
@@ -154,21 +157,33 @@ export function createPlayer({ camera, domElement, box } = {}) {
   const screenTex = new THREE.CanvasTexture(screenCanvas);
 
   function updateScreen(isPlaying = !audio.paused) {
-    const currentTune = DECK_TUNES[state.trackIndex] || DECK_TUNES[0];
+    const currentTune = DECK_TUNES[state.trackIndex] || DECK_TUNES;
+    const locationTag = currentTune.jukeboxOnly
+      ? 'JUKEBOX ONLY'
+      : `STAGE: ${(currentTune.locationLabel || currentTune.location || '').toUpperCase()}`;
+
     screenCtx.fillStyle = '#020617';
     screenCtx.fillRect(0, 0, 256, 64);
     screenCtx.strokeStyle = '#38bdf8';
     screenCtx.lineWidth = 4;
     screenCtx.strokeRect(2, 2, 252, 60);
 
+    // Line 1: Play status + Track Title
     screenCtx.fillStyle = isPlaying ? '#34d399' : '#38bdf8';
-    screenCtx.font = 'bold 20px monospace';
+    screenCtx.font = 'bold 17px monospace';
     screenCtx.textAlign = 'center';
     screenCtx.textBaseline = 'middle';
     const prefix = isPlaying ? '▶ ' : '❚❚ ';
-    screenCtx.fillText(`${prefix}${currentTune.title.toUpperCase()}`, 128, 33);
+    screenCtx.fillText(`${prefix}${currentTune.title.toUpperCase()}`, 128, 22, 236);
+
+    // Line 2: Page / Location Signal on the 3D Deck
+    screenCtx.fillStyle = currentTune.jukeboxOnly ? '#f472b6' : '#94a3b8';
+    screenCtx.font = 'bold 12px monospace';
+    screenCtx.fillText(locationTag, 128, 45, 236);
+
     screenTex.needsUpdate = true;
   }
+
 
   // 4. Single 3D Play / Pause Button on Deck
   const playMat = new THREE.MeshStandardMaterial({

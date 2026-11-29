@@ -26,3 +26,99 @@ createExperienceViewer({
     heisei: createHeisei,
   },
 });
+
+// --- Kidcore Canvas Audio Controller (Scoped Strictly to Kidcore) ---
+const KIDCORE_TUNES = {
+  toyurism: '/tunes/toyurism.mp3',
+};
+
+if (!window.__vibeAudio) {
+  window.__vibeAudio = new Audio();
+  window.__vibeAudio.loop = true;
+  window.__vibeAudio.volume = 0.5;
+}
+const vibeAudio = window.__vibeAudio;
+
+function stopKidcoreAudio() {
+  if (!window.__vibeAudioOwner || window.__vibeAudioOwner === 'kidcore') {
+    vibeAudio.pause();
+    vibeAudio.currentTime = 0;
+    vibeAudio.removeAttribute('src');
+    vibeAudio.load();
+    window.__vibeTargetUrl = '';
+  }
+}
+
+function playKidcoreTrack(trackUrl) {
+  window.__vibeAudioOwner = 'kidcore';
+
+  if (!trackUrl) {
+    stopKidcoreAudio();
+    return;
+  }
+
+  if (window.__vibeTargetUrl !== trackUrl) {
+    vibeAudio.pause();
+    vibeAudio.currentTime = 0;
+    window.__vibeTargetUrl = trackUrl;
+    vibeAudio.src = trackUrl;
+  }
+
+  vibeAudio.play().catch((err) => {
+    console.warn('VibeOS Audio Playback Notice:', err);
+  });
+}
+
+function syncKidcoreAudio() {
+  const kidcoreSection = document.querySelector('.aesthetic-section[data-family="kidcore"]');
+  if (!kidcoreSection) {
+    stopKidcoreAudio();
+    return;
+  }
+
+  const activePill = kidcoreSection.querySelector('.era-pill.active[data-era]');
+  const eraSlug = activePill ? activePill.dataset.era : '';
+  playKidcoreTrack(KIDCORE_TUNES[eraSlug] || '');
+}
+
+if (!window.__vibeAudioUnlockBound) {
+  window.__vibeAudioUnlockBound = true;
+  const unlock = () => {
+    if (window.__vibeTargetUrl && vibeAudio.paused) {
+      vibeAudio.play().catch(() => {});
+    }
+  };
+  window.addEventListener('pointerdown', unlock, { passive: true });
+  window.addEventListener('keydown', unlock, { passive: true });
+}
+
+const kidcoreObserver = new MutationObserver(() => syncKidcoreAudio());
+
+function attachKidcoreObserver() {
+  const pillBar = document.querySelector('.aesthetic-section[data-family="kidcore"] .era-pill-bar');
+  if (!pillBar) return;
+  kidcoreObserver.disconnect();
+  kidcoreObserver.observe(pillBar, {
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['class'],
+  });
+}
+
+attachKidcoreObserver();
+syncKidcoreAudio();
+
+document.addEventListener('click', (e) => {
+  if (e.target.closest('.aesthetic-section[data-family="kidcore"]')) {
+    requestAnimationFrame(syncKidcoreAudio);
+  }
+});
+
+document.addEventListener('htmx:beforeSwap', () => {
+  stopKidcoreAudio();
+});
+
+document.addEventListener('htmx:afterSwap', () => {
+  attachKidcoreObserver();
+  syncKidcoreAudio();
+});

@@ -1,5 +1,7 @@
+// js/aesthetics/kidcore/toyurism/input.js
 import * as THREE from 'three';
 import { TRACK_Y } from './constants.js';
+import { placeCarOnCurve } from './consists.js';
 
 export function setupInput({ group, tracksData, clickableMeshes, options, state }) {
   const raycaster = new THREE.Raycaster();
@@ -9,7 +11,6 @@ export function setupInput({ group, tracksData, clickableMeshes, options, state 
   const activeCamera = options.camera || null;
   const controls = options.controls || null;
 
-  // Prevent browser touch scrolling/panning on the 3D canvas
   if (targetElement && targetElement.style) {
     targetElement.style.touchAction = 'none';
   }
@@ -19,8 +20,7 @@ export function setupInput({ group, tracksData, clickableMeshes, options, state 
   let downX = 0;
   let downY = 0;
   let didDrag = false;
-  let lastPointerAngle = 0;
-  let smoothedAngularVel = 0;
+  let smoothedLinearVel = 0;
   let lastMoveTime = 0;
 
   const trackPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -TRACK_Y);
@@ -28,6 +28,8 @@ export function setupInput({ group, tracksData, clickableMeshes, options, state 
   const planePoint = new THREE.Vector3();
   const worldHit = new THREE.Vector3();
   const localHit = new THREE.Vector3();
+  const lastLocalHit = new THREE.Vector3();
+  const moveDelta = new THREE.Vector3();
 
   function updatePointerNDC(e) {
     const rect = targetElement.getBoundingClientRect
@@ -37,8 +39,8 @@ export function setupInput({ group, tracksData, clickableMeshes, options, state 
     pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
   }
 
-  function getCursorTrackAngle(e) {
-    if (!activeCamera) return null;
+  function getCursorLocalPoint(e, targetVec) {
+    if (!activeCamera) return false;
     updatePointerNDC(e);
     group.updateWorldMatrix(true, false);
     activeCamera.updateMatrixWorld();
@@ -48,12 +50,11 @@ export function setupInput({ group, tracksData, clickableMeshes, options, state 
     planeNormal.set(0, 1, 0).transformDirection(group.matrixWorld).normalize();
     trackPlane.setFromNormalAndCoplanarPoint(planeNormal, planePoint);
 
-    if (!raycaster.ray.intersectPlane(trackPlane, worldHit)) return null;
+    if (!raycaster.ray.intersectPlane(trackPlane, worldHit)) return false;
 
-    localHit.copy(worldHit);
-    group.worldToLocal(localHit);
-
-    return Math.atan2(-localHit.z, localHit.x);
+    targetVec.copy(worldHit);
+    group.worldToLocal(targetVec);
+    return true;
   }
 
   function toggleTrainCruise(trackIdx) {
@@ -101,14 +102,11 @@ export function setupInput({ group, tracksData, clickableMeshes, options, state 
         downX = e.clientX;
         downY = e.clientY;
         didDrag = false;
-        smoothedAngularVel = 0;
+        smoothedLinearVel = 0;
         lastMoveTime = performance.now();
         state.selectedTrack = hitTrack;
 
-        const startAngle = getCursorTrackAngle(e);
-        if (startAngle !== null) {
-          lastPointerAngle = startAngle;
-        }
+        getCursorLocalPoint(e, lastLocalHit);
 
         const trackInfo = tracksData[hitTrack];
         if (trackInfo) {
@@ -135,36 +133,43 @@ export function setupInput({ group, tracksData, clickableMeshes, options, state 
     const totalDx = e.clientX - downX;
     const totalDy = e.clientY - downY;
 
-    // Slightly larger threshold (8px) for finger taps vs intentional drags
     if (!didDrag && Math.hypot(totalDx, totalDy) > 8) {
       didDrag = true;
       const trackInfo = tracksData[draggingTrack];
       if (trackInfo) {
         trackInfo.isDragging = true;
         trackInfo.velocity = 0;
-        if (trackInfo.pivot) trackInfo.pivot.position.y = 0.035;
       }
     }
 
     if (didDrag) {
-      const currentAngle = getCursorTrackAngle(e);
       const trackInfo = tracksData[draggingTrack];
-      if (currentAngle !== null && trackInfo) {
-        let deltaAngle = currentAngle - lastPointerAngle;
-        if (deltaAngle > Math.PI) deltaAngle -= Math.PI * 2;
-        if (deltaAngle < -Math.PI) deltaAngle += Math.PI * 2;
+      if (trackInfo && trackInfo.curve && getCursorLocalPoint(e, localHit)) {
+        moveDelta.subVectors(localHit, lastLocalHit);
+        lastLocalHit.copy(localHit);
 
-        trackInfo.angle += deltaAngle;
-        trackInfo.pivot.rotation.y = trackInfo.angle;
-        lastPointerAngle = currentAngle;
+        // Project pointer movement onto the curve's tangent at the train's current position
+        const wrappedU = ((trackInfo.progress % 1) + 1) % 1;
+        const tangent = trackInfo.curve.getTangentAt(wrappedU).normalize();
+        const signedStep = moveDelta.dot(tangent);
+
+        const curveLen = trackInfo.curve.getLength();
+        trackInfo.progress = (((trackInfo.progress + signedStep / curveLen) % 1) + 1) % 1;
+
+        // Immediately update car transforms along the spline while dragging (lifted slightly)
+        trackInfo.cars.forEach((car) => {
+          const carU = trackInfo.progress - car.uOffset * trackInfo.direction;
+          placeCarOnCurve(car.mesh, trackInfo.curve, carU, trackInfo.direction);
+          car.mesh.position.y = TRACK_Y + 0.04;
+        });
 
         const now = performance.now();
         const dt = Math.max((now - lastMoveTime) / 1000, 0.008);
         lastMoveTime = now;
 
         const dir = trackInfo.direction || 1;
-        const instantVel = (deltaAngle / dt) * dir;
-        smoothedAngularVel = THREE.MathUtils.lerp(smoothedAngularVel, instantVel, 0.45);
+        const instantVel = (signedStep / dt) * dir;
+        smoothedLinearVel = THREE.MathUtils.lerp(smoothedLinearVel, instantVel, 0.45);
       }
     }
   }
@@ -176,14 +181,13 @@ export function setupInput({ group, tracksData, clickableMeshes, options, state 
     const trackInfo = tracksData[draggingTrack];
     if (trackInfo) {
       trackInfo.isDragging = false;
-      if (trackInfo.pivot) trackInfo.pivot.position.y = 0;
 
       if (!didDrag) {
         toggleTrainCruise(draggingTrack);
       } else {
         const timeSinceLastMove = performance.now() - lastMoveTime;
-        if (timeSinceLastMove < 80 && Math.abs(smoothedAngularVel) > 0.25) {
-          trackInfo.velocity = THREE.MathUtils.clamp(smoothedAngularVel, -1.5, 1.5);
+        if (timeSinceLastMove < 80 && Math.abs(smoothedLinearVel) > 0.25) {
+          trackInfo.velocity = THREE.MathUtils.clamp(smoothedLinearVel, -1.5, 1.5);
         } else {
           trackInfo.velocity = 0;
         }
@@ -199,12 +203,11 @@ export function setupInput({ group, tracksData, clickableMeshes, options, state 
     draggingTrack = null;
     activePointerId = null;
     didDrag = false;
-    smoothedAngularVel = 0;
+    smoothedLinearVel = 0;
 
     if (controls) controls.enabled = true;
   }
 
-  // Block OrbitControls legacy touch handlers while a train is being dragged
   function blockTouchWhileDragging(e) {
     if (draggingTrack !== null) {
       if (e.cancelable) e.preventDefault();

@@ -61,7 +61,7 @@ export function createKeyboard({ camera, domElement, box } = {}) {
       'radial-gradient(circle at 50% 35%, #1e1b4b 0%, #0f172a 60%, #020617 100%)',
 
     description:
-      'Rave Concert Console — Play tracks on the top deck & perform across 30 3D keys. Press = to toggle RETRO / MODERN, 1–4 Left Hand, 5–0 Right Hand.',
+      'Interactive 3D DJ console with beat-reactive equalizer bars and playable synth pads. Zoom into the 3D player deck screen to see which page the active track is played on—or if a track is Jukebox Only.',
 
     onSelect(active) {
       isActive = active;
