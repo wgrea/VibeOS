@@ -1,0 +1,381 @@
+/* Selected-garment tray, chips, style panel, multicolor bar, variant row */
+
+/* =========================================
+   Keyboard Lab Mobile Responsiveness
+   ========================================= */
+@media (max-width: 768px) {
+  .lab-workspace-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem;
+    overflow-y: auto;
+  }
+
+  .lab-workspace-grid canvas {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  .aesthetic-section .lab-description, 
+  .lab-info-panel {
+    font-size: 0.85rem;
+    padding: 0.75rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .lab-workspace-grid {
+    transform: scale(0.9);
+  }
+}
+
+#outfit-controls:not([hidden]) {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.55rem;
+}
+
+.outfit-selected-tray {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.15rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px dashed rgba(148, 163, 184, 0.3);
+}
+
+.outfit-tray-empty {
+  font-size: 0.78rem;
+  color: var(--text-muted, rgba(226, 232, 240, 0.6));
+}
+
+.outfit-selected-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill, 999px);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(0, 240, 255, 0.14);
+  border: 1px solid var(--neon-cyan, #00f0ff);
+  color: var(--text-main, #f8fafc);
+  cursor: pointer;
+}
+
+.outfit-selected-chip.is-editing {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 10px rgba(0, 240, 255, 0.5);
+}
+
+.chip-color-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  flex-shrink: 0;
+}
+
+.outfit-chip-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: inherit;
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.outfit-chip-x:hover {
+  background-color: #ef4444;
+  color: #ffffff;
+}
+
+#outfit-variant-row [data-variant-group]:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+#outfit-style-panel[hidden] {
+  display: none;
+}
+
+#outfit-style-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.6rem;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+}
+
+.outfit-style-header {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.outfit-style-header strong {
+  color: var(--neon-cyan, #00f0ff);
+}
+
+.outfit-multicolor-bar[hidden] {
+  display: none;
+}
+
+.outfit-multicolor-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 8px;
+  background: rgba(2, 6, 23, 0.45);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.multicolor-hint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.outfit-multicolor-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.multicolor-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius-pill, 999px);
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--text-main, #f8fafc);
+}
+
+.multicolor-dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+/* =========================================
+   Dropdown Groups & Scrollable Controls
+   ========================================= */
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.control-label {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted, #94a3b8);
+}
+
+.select-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.45rem;
+}
+
+.control-select-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  flex: 1 1 110px;
+  min-width: 0;
+  font-size: 0.75rem;
+  color: var(--text-muted, #94a3b8);
+}
+
+.lab-select {
+  appearance: auto;
+  width: 100%;
+  min-height: 2.05rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  background-color: rgba(2, 6, 23, 0.72);
+  color: var(--text-main, #f8fafc);
+  font: 600 0.8rem var(--font-ui);
+  cursor: pointer;
+}
+
+.lab-select:hover,
+.lab-select:focus-visible {
+  outline: none;
+  border-color: var(--neon-cyan, #00f0ff);
+}
+
+/* =========================================
+   Mobile-Friendly Outfit Menu
+   ========================================= */
+@media (max-width: 600px) {
+  .lab-workspace-grid.is-outfit-mode {
+    grid-template-columns: minmax(0, 1fr) clamp(135px, 36vw, 180px);
+    gap: 0.45rem;
+  }
+
+  #outfit-controls.lab-controls-panel {
+    padding: 0.55rem;
+    gap: 0.5rem;
+    max-height: 74vh;
+  }
+
+  /* Stack Top & Bottom dropdowns vertically on narrow screens so labels never truncate */
+  .select-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .control-select-wrap {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  /* Keep touch targets >= 40px tall for thumb comfort */
+  .lab-select,
+  .pill-btn {
+    min-height: 2.5rem;
+    font-size: 0.82rem;
+  }
+
+  /* 4 columns instead of 5 so color swatches stay wide enough to tap accurately */
+  .swatch-grid,
+  #outfit-swatches {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.4rem;
+  }
+
+  .three-viewport {
+    height: 410px;
+  }
+}
+
+/* =========================================
+   Sticky 3-Way View Mode Bar (Menu / Split / Avatar)
+   ========================================= */
+/* In aesthetics/styles/three-viewports/outfit-specific.css */
+#outfit-view-bar[hidden] {
+  display: none !important;
+}
+
+.outfit-view-bar {
+  position: static;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.75rem auto;
+  z-index: 1;
+  top: 0.35rem;
+  padding: 0.28rem;
+  margin-bottom: 0.55rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+}
+
+.view-mode-btn {
+  flex: 1;
+  min-height: 2.15rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted, #94a3b8);
+  font: 700 0.78rem var(--font-ui);
+  cursor: pointer;
+}
+
+.view-mode-btn.active {
+  background: rgba(0, 240, 255, 0.22);
+  color: var(--neon-cyan, #00f0ff);
+  box-shadow: inset 0 0 0 1px var(--neon-cyan, #00f0ff);
+}
+
+/* =========================================
+   Workspace View Layouts (Menu / Avatar / Desktop Mode)
+   ========================================= */
+#lab-workspace.is-outfit-mode[data-view="desktop"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) clamp(140px, 34vw, 240px);
+  gap: 0.55rem;
+  align-items: start;
+}
+
+#lab-workspace.is-outfit-mode[data-view="menu"] {
+  display: block !important;
+}
+
+#lab-workspace.is-outfit-mode[data-view="menu"] .lab-sticky-viewport-container {
+  display: none !important;
+}
+
+/* Full-width controls in Menu mode remove any max-height trap on mobile */
+#lab-workspace.is-outfit-mode[data-view="menu"] #outfit-controls.lab-controls-panel {
+  max-height: none;
+  overflow-y: visible;
+}
+
+#lab-workspace.is-outfit-mode[data-view="avatar"] {
+  display: block !important;
+}
+
+#lab-workspace.is-outfit-mode[data-view="avatar"] #outfit-controls-wrap {
+  display: none !important;
+}
+
+#lab-workspace.is-outfit-mode[data-view="avatar"] .three-viewport {
+  height: 520px;
+}
+
+@media (max-width: 600px) {
+  /* If a mobile user manually switches into Desktop Mode, stack select rows cleanly */
+  #lab-workspace.is-outfit-mode[data-view="desktop"] {
+    grid-template-columns: minmax(0, 1fr) clamp(115px, 34vw, 165px);
+    gap: 0.4rem;
+  }
+
+  #lab-workspace.is-outfit-mode[data-view="desktop"] .select-row {
+    flex-direction: column;
+  }
+
+  #lab-workspace.is-outfit-mode[data-view="desktop"] .control-select-wrap {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  #lab-workspace.is-outfit-mode[data-view="desktop"] .three-viewport {
+    height: 360px;
+  }
+}

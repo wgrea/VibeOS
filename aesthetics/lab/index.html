@@ -1,0 +1,174 @@
+<!-- aesthetics/lab/index.html -->
+<section class="aesthetic-section" data-family="lab">
+
+  <!-- Era Triggers -->
+  <nav class="era-pill-bar" aria-label="Lab">
+    <button type="button" class="era-pill" data-era="outfit">🖤 Outfit Customizer</button>
+    <button type="button" class="era-pill" data-era="keyboard">DJ keyboard</button>
+  </nav>
+
+  <!-- View Mode Bar (Shown ONLY on Outfit Era) -->
+  <div id="outfit-view-bar" class="outfit-view-bar" role="group" aria-label="Workspace View">
+    <button type="button" class="view-mode-btn" data-view-mode="menu">Menu</button>
+    <button type="button" class="view-mode-btn" data-view-mode="avatar">Avatar</button>
+    <button type="button" class="view-mode-btn active" data-view-mode="desktop">Desktop Mode</button>
+  </div>
+
+  <!-- ⬇️ WORKSPACE WRAPPER ⬇️ -->
+  <div id="lab-workspace" class="lab-workspace-grid is-outfit-mode" data-view="desktop">
+
+    <!-- LEFT COLUMN: Outfit Customizer Menu -->
+    <div id="outfit-controls-wrap" class="lab-controls-wrap">
+      <div id="outfit-controls" class="lab-controls lab-controls-panel">
+        <div id="outfit-selected-tray" class="outfit-selected-tray" aria-live="polite"></div>
+
+        <!-- 1. Body Type -->
+        <div class="control-group" id="group-body">
+          <span class="control-label">Body</span>
+          <div class="pill-row">
+            <button type="button" class="pill-btn active" data-body="boy">Boy</button>
+            <button type="button" class="pill-btn" data-body="girl">Girl</button>
+          </div>
+        </div>
+
+        <!-- 2. Base Layer -->
+        <div class="control-group" id="group-base">
+          <span class="control-label">Base Layer</span>
+          <div class="pill-row">
+            <button type="button" class="pill-btn active" data-base="catsuit">Catsuit Base</button>
+          </div>
+        </div>
+
+        <!-- 3. Two-Piece Separates -->
+        <div class="control-group" id="group-separates">
+          <span class="control-label">Two-Piece Separates</span>
+
+          <!-- Top + Top Type (Style panel docks directly below this when editing Top) -->
+          <div id="top-row-group" class="select-row">
+            <label class="control-select-wrap">
+              <span>Top</span>
+              <select id="outfit-top-select" class="lab-select">
+                <option value="none">None</option>
+                <option value="jacket">Jacket</option>
+                <option value="sweatshirt">Sweatshirt</option>
+              </select>
+            </label>
+
+            <label class="control-select-wrap" id="top-variant-wrap" hidden>
+              <span>Top Type</span>
+              <select id="outfit-top-variant-select" class="lab-select"></select>
+            </label>
+          </div>
+
+          <!-- Bottom + Bottom Type (Style panel docks directly below this when editing Bottom) -->
+          <div id="bottom-row-group" class="select-row">
+            <label class="control-select-wrap">
+              <span>Bottom</span>
+              <select id="outfit-bottom-select" class="lab-select">
+                <option value="none">None</option>
+                <option value="pants">Pants</option>
+              </select>
+            </label>
+
+            <label class="control-select-wrap" id="bottom-variant-wrap" hidden>
+              <span>Bottom Type</span>
+              <select id="outfit-bottom-variant-select" class="lab-select">
+                <option value="cargo">Cargo</option>
+                <option value="leather-moto">Moto</option>
+                <option value="track">Track</option>
+                <option value="snow">Snow</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- 4. One-Piece Suits -->
+        <div class="control-group" id="group-onepiece">
+          <span class="control-label">One-Piece Suit</span>
+          <div class="select-row">
+            <select id="outfit-onepiece-select" class="lab-select" aria-label="One-Piece Suit">
+              <option value="none">None</option>
+              <option value="jumpsuit">Jumpsuit</option>
+              <option value="racing-suit">Racing Suit</option>
+              <option value="snowsuit">Snowsuit</option>
+              <option value="onesie">Onesie</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 5. Contextual Styling Panel -->
+        <div id="outfit-style-panel" class="outfit-style-panel">
+          <div class="outfit-style-header">
+            Styling: <strong id="outfit-editing-label">Catsuit Base</strong>
+          </div>
+
+          <div class="select-row">
+            <label class="control-select-wrap">
+              <span>Fabric</span>
+              <select id="outfit-fabric-select" class="lab-select">
+                <option value="leather" selected>Leather</option>
+                <option value="latex">Latex</option>
+                <option value="pvc">PVC</option>
+                <option value="nylon">Nylon</option>
+                <option value="fleece">Fleece</option>
+                <option value="plush">Plush</option>
+                <option value="denim">Denim</option>
+                <option value="corduroy">Corduroy</option>
+                <option value="cotton">Cotton</option>
+              </select>
+            </label>
+
+            <label class="control-select-wrap">
+              <span>Closure</span>
+              <select id="outfit-closure-select" class="lab-select">
+                <option value="zipper" selected>Zipper</option>
+                <option value="buttons">Buttons</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="select-row">
+            <label class="control-select-wrap">
+              <span>Color Mode</span>
+              <select id="outfit-palette-select" class="lab-select">
+                <option value="none" selected>Single Color</option>
+                <option value="frutigerAero">Frutiger Aero</option>
+                <option value="vaporwave">Vaporwave</option>
+                <option value="darkNeon">Dark Neon</option>
+                <option value="gpCrimson">GP Crimson</option>
+              </select>
+            </label>
+
+            <label class="control-select-wrap" id="color-select-wrap">
+              <span id="color-select-label">Color</span>
+              <select id="outfit-color-select" class="lab-select"></select>
+            </label>
+          </div>
+
+          <div id="outfit-multicolor-bar" class="outfit-multicolor-bar" hidden>
+            <span class="multicolor-hint">Suit Colors (tap × to remove):</span>
+            <div id="outfit-multicolor-list" class="outfit-multicolor-list"></div>
+            <button type="button" class="pill-btn" id="outfit-multicolor-clear">Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: Sticky 3D Viewport -->
+    <div class="lab-sticky-viewport-container">
+      <div
+        id="lab-canvas-container"
+        class="three-viewport"
+        style="background: radial-gradient(circle at 50% 35%, #1e293b 0%, #0f172a 60%, #020617 100%);"
+      ></div>
+    </div>
+
+  </div> <!-- End of workspace -->
+
+  <!-- Card -->
+  <div id="lab-stage" class="era-display-card">
+    <h3>🧥 Interactive Material &amp; Garment Studio</h3>
+    <p>Layer fabrics, finishes, and palettes across a gender-neutral 3D mannequin.</p>
+  </div>
+
+</section>

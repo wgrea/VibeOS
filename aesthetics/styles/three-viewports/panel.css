@@ -1,0 +1,136 @@
+.aesthetic-section[data-family="lab"] {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Era Navigation Bar */
+.aesthetic-section[data-family="lab"] .era-pill-bar {
+  margin-bottom: 1rem;
+}
+
+/* Base workspace container: Default is Full Width (for Keyboard and other views) */
+.lab-workspace-grid {
+  display: block;
+  width: 100%;
+  position: relative;
+}
+
+/* In mobile view or desktop, keep the viewport slender and snug to the mannequin body */
+.lab-workspace-grid.is-outfit-mode {
+  display: grid;
+  /* Left menu gets room, right avatar takes only what the mannequin needs (~160px-220px on mobile) */
+  grid-template-columns: minmax(0, 1.4fr) clamp(160px, 34vw, 240px);
+  gap: 0.6rem;
+  align-items: start;
+}
+
+/* Hide outfit controls wrap when not in outfit mode */
+.lab-workspace-grid:not(.is-outfit-mode) #outfit-controls-wrap {
+  display: none !important;
+}
+
+/* Left side: Controls wrapper */
+.lab-controls-wrap {
+  position: relative;
+  width: 100%;
+  min-width: 0; /* Prevents flex/grid children from forcing horizontal overflow */
+}
+
+/* Panel styling */
+#outfit-controls.lab-controls-panel {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+  margin: 0;
+}
+
+/* Pills & Buttons */
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.pill-btn {
+  flex: 1 1 auto;
+  min-width: calc(25% - 0.35rem);
+  text-align: center;
+  box-sizing: border-box;
+  font-size: 0.8rem;
+  padding: 0.4rem 0.5rem;
+}
+
+/* Outfit Style Panel */
+#outfit-style-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  width: 100%;
+  margin-top: 0.4rem;
+}
+
+.outfit-style-header {
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+/* Right Column: Sticky Viewport container */
+.lab-sticky-viewport-container {
+  position: sticky;
+  top: 1rem;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Snug 3D container: cuts away left/right empty background */
+.three-viewport {
+  width: 100%;
+  height: 480px; /* Tall enough to fit head-to-toe without side padding */
+  border-radius: 0.75rem;
+  overflow: hidden;
+  position: relative;
+  touch-action: none; /* Allows smooth pinch-to-zoom on mobile */
+}
+
+.three-viewport canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* Swatches */
+.swatch-grid,
+#outfit-swatches {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.45rem;
+  width: 100%;
+  margin-top: 0.4rem;
+}
+
+.swatch-btn {
+  width: 100%;
+  height: 32px;
+  border-radius: 6px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  padding: 0;
+  display: block;
+  outline: none;
+}
+
+.swatch-btn.active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px #3b82f6;
+}

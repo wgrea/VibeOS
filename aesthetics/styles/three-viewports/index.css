@@ -1,0 +1,9 @@
+/* aesthetics/styles/three-viewports.css
+   Aggregator — import order matters:
+   toggles before panel (panel references toggle offsets conceptually),
+   pills/swatches before outfit-specific (outfit uses those classes). */
+
+@import './toggles.css';
+@import './panel.css';
+@import './pills-swatches.css';
+@import './outfit-specific.css';

@@ -1,0 +1,187 @@
+<!-- aesthetics/index.html -->
+<div class="aesthetics-container">
+  <!-- This file is important to stay here -->
+  <link rel="stylesheet" href="aesthetics/styles/index.css"> 
+
+  <header class="aesthetic-section">
+    <h1>Select an aesthetic to explore its sub-aesthetics.</h1>
+  </header>
+
+  <div class="families-grid">
+<!-- 1. UI History (1920s–2020s) -->
+<div class="family-item">
+  <button type="button" class="family-card" data-family="ui-history"
+          hx-get="aesthetics/ui-history/index.html"
+          hx-target="next .family-drawer"
+          hx-swap="innerHTML">
+    <h3>🕰️ UI History (1920s–2020s)</h3>
+  </button>
+  <div class="family-drawer"></div>
+</div>
+
+    <!-- 2. Frutiger Aero -->
+    <div class="family-item">
+      <button type="button" class="family-card" data-family="frutiger-aero"
+              hx-get="aesthetics/frutiger-aero/index.html"
+              hx-target="next .family-drawer"
+              hx-swap="innerHTML">
+        <h3>🌐 Frutiger Aero</h3>
+     </button>
+      <div class="family-drawer"></div>
+    </div>
+
+    <!-- 3. Vaporwave -->
+    <div class="family-item">
+      <button type="button" class="family-card" data-family="vaporwave"
+              hx-get="aesthetics/vaporwave/index.html"
+              hx-target="next .family-drawer"
+              hx-swap="innerHTML">
+        <h3>🔮 Vaporwave</h3>
+      </button>
+      <div class="family-drawer"></div>
+    </div>
+
+    <!-- 4. Y2K (1998–2006) — NEW -->
+    <div class="family-item">
+      <button type="button" class="family-card" data-family="y2k"
+              hx-get="aesthetics/y2k/index.html"
+              hx-target="next .family-drawer"
+              hx-swap="innerHTML">
+        <h3>💿 Y2K (1998–2006)</h3>
+      </button>
+      <div class="family-drawer"></div>
+    </div>
+
+    <!-- 5. Sci-Fi & Futurism — NEW -->
+    <div class="family-item">
+      <button type="button" class="family-card" data-family="sci-fi"
+              hx-get="aesthetics/sci-fi/index.html"
+              hx-target="next .family-drawer"
+              hx-swap="innerHTML">
+        <h3>🚀 Sci-Fi &amp; Futurism</h3>
+      </button>
+      <div class="family-drawer"></div>
+    </div>
+
+    <!-- Comfort Shield -->
+    <div class="family-item">
+      <button type="button" class="family-card" data-family="anti-hustle"
+              hx-get="aesthetics/comfort/index.html"
+              hx-target="next .family-drawer"
+              hx-swap="innerHTML">
+        <h3>🌿 Comfort Shield </h3>
+      </button>
+      <div class="family-drawer"></div>
+    </div>
+
+    <!-- Academia — NEW -->
+    <div class="family-item">
+      <button type="button" class="family-card" data-family="academia"
+              hx-get="aesthetics/academia/index.html"
+              hx-target="next .family-drawer"
+              hx-swap="innerHTML">
+        <h3>📚 Academia</h3>
+      </button>
+      <div class="family-drawer"></div>
+    </div>
+
+        <!-- 6. Kid-Core -->
+    <div class="family-item">
+      <button type="button" class="family-card" data-family="kid-core"
+              hx-get="aesthetics/kidcore/index.html"
+              hx-target="next .family-drawer"
+              hx-swap="innerHTML">
+        <h3>🧸 Kid-Core</h3>
+      </button>
+      <div class="family-drawer"></div>
+    </div>
+
+      <!-- 7. Retro Gaming, Arcade & Digital Eras -->
+    <div class="family-item">
+      <button type="button" class="family-card" data-family="gaming"
+              hx-get="aesthetics/gaming/index.html"
+              hx-target="next .family-drawer"
+              hx-swap="innerHTML">
+        <h3>🕹️ Retro Gaming &amp; Digital Eras</h3>
+      </button>
+      <div class="family-drawer"></div>
+    </div>
+
+    <!-- Indie Sleaze (2006–2012) — NEW -->
+    <div class="family-item">
+      <button type="button" class="family-card" data-family="indie-sleaze"
+              hx-get="aesthetics/indie-sleaze/index.html"
+              hx-target="next .family-drawer"
+              hx-swap="innerHTML">
+        <h3>📸 Indie Sleaze (2006–2012)</h3>
+      </button>
+      <div class="family-drawer"></div>
+    </div>
+
+    <!-- 8. City-Waves, Retail & Culture -->
+    <div class="family-item">
+      <button type="button" class="family-card" data-family="world"
+              hx-get="aesthetics/world/index.html"
+              hx-target="next .family-drawer"
+              hx-swap="innerHTML">
+        <h3>🌴 City-Waves &amp; Retail Culture</h3>
+      </button>
+      <div class="family-drawer"></div>
+    </div>
+
+    <!-- 9. Surreal, Horror, Dark & Web-Underground -->
+    <div class="family-item">
+      <button type="button" class="family-card" data-family="dark"
+              hx-get="aesthetics/dark/index.html"
+              hx-target="next .family-drawer"
+              hx-swap="innerHTML">
+        <h3>👁️ Surreal, Horror &amp; Dark</h3>
+      </button>
+      <div class="family-drawer"></div>
+    </div>
+
+    <!-- Webcore & Liminal Surrealism — NEW -->
+    <div class="family-item">
+      <button type="button" class="family-card" data-family="webcore"
+              hx-get="aesthetics/webcore/index.html"
+              hx-target="next .family-drawer"
+              hx-swap="innerHTML">
+        <h3>🖥️ Webcore &amp; Liminal Surrealism</h3>
+      </button>
+      <div class="family-drawer"></div>
+    </div>
+
+    <!-- 10. Interactive Material, Glam & Garment Lab -->
+    <div class="family-item">
+      <button type="button" class="family-card" data-family="lab"
+              hx-get="aesthetics/lab/index.html"
+              hx-target="next .family-drawer"
+              hx-swap="innerHTML">
+        <h3>🧥 Lab</h3>
+      </button>
+      <div class="family-drawer"></div>
+    </div>
+
+    <!-- Glam & Runway Maximalism — NEW -->
+    <div class="family-item">
+      <button type="button" class="family-card" data-family="glam"
+              hx-get="aesthetics/glam/index.html"
+              hx-target="next .family-drawer"
+              hx-swap="innerHTML">
+        <h3>💎 Glam &amp; Runway Maximalism</h3>
+      </button>
+      <div class="family-drawer"></div>
+    </div>
+
+    <!-- 11. Uncategorized / Idea Backlog -->
+    <div class="family-item">
+      <button type="button" class="family-card" data-family="staging"
+              hx-get="aesthetics/staging.html"
+              hx-target="next .family-drawer"
+              hx-swap="innerHTML">
+        <h3>🧪 Uncategorized &amp; Future Backlog</h3>
+      </button>
+      <div class="family-drawer"></div>
+    </div>
+  </div>
+</div>

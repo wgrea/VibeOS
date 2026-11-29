@@ -1,0 +1,60 @@
+<!-- aesthetics/vaporwave/index.html -->
+<section class="aesthetic-section" data-family="vaporwave">
+  <!-- Era Triggers (Matched to vaporwave-canvas.js) -->
+  <nav class="era-pill-bar" aria-label="Vaporwave Chronology">
+    <button type="button" class="era-pill" data-era="eccojams">2010 • Eccojams</button>
+    <button type="button" class="era-pill" data-era="floral">2011 • Floral Shoppe</button>
+    <button type="button" class="era-pill" data-era="utopian">2012 • Utopian Virtual</button>
+    <button type="button" class="era-pill" data-era="fauxutopian">2012 • Faux-Utopian</button>
+    <button type="button" class="era-pill" data-era="vaportrap">2012 • Vaportrap</button>
+    <button type="button" class="era-pill" data-era="mallsoft">2013 • Mallsoft</button>
+    <button type="button" class="era-pill" data-era="futurefunk">2013 • Future Funk</button>
+    <button type="button" class="era-pill" data-era="lofi">2013 • Late Night Lo-Fi</button>
+    <button type="button" class="era-pill" data-era="vhspop">2013 • VHS Pop</button>
+    <button type="button" class="era-pill" data-era="signalwave">2014 • Broken Transmission</button>
+    <button type="button" class="era-pill" data-era="oceangrunge">2014 • Ocean Grunge</button>
+    <button type="button" class="era-pill" data-era="hypnagogic">2014 • Hypnagogic Drift</button>
+    <button type="button" class="era-pill" data-era="vaportwitch">2014 • Vapor Twitch</button>
+    <button type="button" class="era-pill" data-era="dreampunk">2015 • Dreampunk</button>
+    <button type="button" class="era-pill" data-era="hardvapour">2015 • Hardvapour</button>
+    <button type="button" class="era-pill" data-era="phonk">2015 • Phonk / Drift</button>
+    <button type="button" class="era-pill" data-era="simpsonswave">2016 • Simpsonswave</button>
+    <button type="button" class="era-pill" data-era="slushwave">2016 • Slushwave</button>
+    <button type="button" class="era-pill" data-era="barberbeats">2018 • Barber Beats</button>
+    <button type="button" class="era-pill" data-era="hexd">2019 • HexD / Surge</button>
+    <button type="button" class="era-pill" data-era="pluggnb">2019 • Pluggnb</button>
+    <button type="button" class="era-pill" data-era="dolphin">2020 • Dolphin Aesthetic</button>
+    <button type="button" class="era-pill" data-era="voidgaze">2020 • Voidgaze</button>
+    <button type="button" class="era-pill" data-era="ghostpop">2020 • Ghost-Pop</button>
+    <button type="button" class="era-pill" data-era="dariacore">2021 • Dariacore</button>
+    <button type="button" class="era-pill" data-era="krushclub">2022 • Krushclub </button>
+        <button type="button" class="era-pill" data-era="scenecore">2022 • Scenecore</button>
+        <button type="button" class="era-pill" data-era="corecore">2023 • Corecore</button>
+    <button type="button" class="era-pill" data-era="promptcore">2024 • Prompt-Core</button>
+  <button type="button" class="era-pill" data-era="slopwave">2024 • Slopwave</button>
+  </nav>
+
+  <!-- Sibling Aesthetics (adjacent, NOT a vaporwave era) -->
+  <nav class="sibling-aesthetic-bar" aria-label="Sibling Aesthetics">
+    <span class="sibling-aesthetic-label">Sibling aesthetics:</span>
+    <a
+      class="sibling-aesthetic-link"
+      href="#"
+      hx-get="/aesthetics/frutiger-aero/index.html"
+      hx-target="closest .aesthetic-section"
+      hx-swap="outerHTML"
+    >
+      🪟 Frutiger Aero <span class="sibling-aesthetic-year">2022 revival</span>
+    </a>
+  </nav>
+
+  <div id="vaporwave-canvas-container" class="three-viewport vaporwave-bg"></div>
+  <div id="era-stage" class="era-display-card"></div>
+</section>
+  
+  <!-- Live Three.js Viewport -->
+  <div id="vaporwave-canvas-container" class="three-viewport vaporwave-bg"></div>
+
+  <!-- Era Description Output -->
+  <div id="era-stage" class="era-display-card"></div>
+</section>

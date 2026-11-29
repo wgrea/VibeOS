@@ -1,0 +1,13 @@
+To run:
+npx serve
+
+To show file directory tree: 
+.\Get-FilteredTrees.ps1 .js
+.\Get-FilteredTrees.ps1 .css 
+.\Get-FilteredTrees.ps1 .html 
+tree /f
+
+
+Your Canvas Controller (js/[family]-canvas.js)
+One Existing Object File (js/aesthetics/[family]/[object].js)
+HTML Partial (aesthetics/[page]/index.html) 

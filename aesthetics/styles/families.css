@@ -1,0 +1,79 @@
+/* aesthetics/styles/families.css */
+
+.aesthetics-container .families-grid,
+.aesthetics-container .layers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-xs);
+}
+
+.aesthetics-container .family-card,
+.aesthetics-container .layer-card {
+  width: 100%;
+  text-align: left;
+  font-family: var(--font-ui);
+  cursor: pointer;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-outer);
+  border-radius: var(--radius-box);
+  padding: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.aesthetics-container .family-card:hover,
+.aesthetics-container .layer-card:hover {
+  border-color: var(--neon-cyan);
+  transform: translateY(-2px);
+}
+
+/* Wrapper for each family button + its inline drawer */
+.aesthetics-container .family-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  min-width: 0;
+  scroll-margin-top: 16px;
+}
+
+/* Make an active item span full width when its drawer is open */
+.aesthetics-container .family-item:has(.family-drawer:not(:empty)) {
+  grid-column: 1 / -1;
+}
+
+/* Visual indicator that clicking the open header closes/exits the drawer */
+.aesthetics-container .family-item:has(.family-drawer:not(:empty)) .family-card {
+  flex-direction: row;
+  align-items: center;
+  border-color: var(--neon-cyan);
+  background-color: rgba(0, 240, 255, 0.12);
+}
+
+.aesthetics-container .family-item:has(.family-drawer:not(:empty)) .family-card::after {
+  content: "✕ Close";
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--neon-cyan);
+  padding: 4px 10px;
+  border: 1px solid var(--neon-cyan);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.aesthetics-container .family-drawer {
+  min-width: 0;
+}
+
+.aesthetics-container .family-drawer:empty {
+  display: none;
+}
+
+.aesthetics-container .empty-vibe-note {
+  border-style: dashed;
+  border-color: var(--text-muted);
+  text-align: center;
+}
