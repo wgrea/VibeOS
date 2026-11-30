@@ -3,10 +3,6 @@
   <!-- This file is important to stay here -->
   <link rel="stylesheet" href="aesthetics/styles/index.css"> 
 
-  <header class="aesthetic-section">
-    <h1>Select an aesthetic to explore its sub-aesthetics.</h1>
-  </header>
-
   <div class="families-grid">
 <!-- 1. UI History (1920s–2020s) -->
 <div class="family-item">
@@ -151,17 +147,6 @@
       <div class="family-drawer"></div>
     </div>
 
-    <!-- 10. Interactive Material, Glam & Garment Lab -->
-    <div class="family-item">
-      <button type="button" class="family-card" data-family="lab"
-              hx-get="aesthetics/lab/index.html"
-              hx-target="next .family-drawer"
-              hx-swap="innerHTML">
-        <h3>🧥 Lab</h3>
-      </button>
-      <div class="family-drawer"></div>
-    </div>
-
     <!-- Glam & Runway Maximalism — NEW -->
     <div class="family-item">
       <button type="button" class="family-card" data-family="glam"
@@ -173,7 +158,16 @@
       <div class="family-drawer"></div>
     </div>
 
-    <!-- 11. Uncategorized / Idea Backlog -->
+    <div class="family-item">
+      <button type="button" class="family-card" data-family="lab"
+              hx-get="aesthetics/lab/index.html"
+              hx-target="next .family-drawer"
+              hx-swap="innerHTML">
+        <h3>🧥 Lab</h3>
+      </button>
+      <div class="family-drawer"></div>
+    </div>
+
     <div class="family-item">
       <button type="button" class="family-card" data-family="staging"
               hx-get="aesthetics/staging.html"

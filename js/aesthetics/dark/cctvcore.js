@@ -1,113 +1,345 @@
 // js/aesthetics/dark/cctvcore.js
 import * as THREE from 'three';
 
-export function createCCTVcore({ camera, domElement, box }) {
-const group = new THREE.Group();
-  group.name = 'cctv';
+function makeCinderblockTex() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const ctx = c.getContext('2d');
 
-  // Simple room corner — the "scene being filmed"
-  const floor = new THREE.Mesh(
-    new THREE.PlaneGeometry(3, 3),
-    new THREE.MeshStandardMaterial({ color: 0x1a221a, roughness: 0.9 })
-  );
-  floor.rotation.x = -Math.PI / 2;
-  floor.position.y = -0.6;
-  group.add(floor);
+  ctx.fillStyle = '#1d2b1d';
+  ctx.fillRect(0, 0, 256, 256);
 
-  const wall = new THREE.Mesh(
-    new THREE.PlaneGeometry(3, 1.6),
-    new THREE.MeshStandardMaterial({ color: 0x1a221a, roughness: 0.9 })
-  );
-  wall.position.set(0, 0.2, -1.5);
-  group.add(wall);
+  ctx.strokeStyle = '#0d140d';
+  ctx.lineWidth = 3;
+  const bh = 32;
+  const bw = 64;
+  for (let row = 0; row < 8; row++) {
+    const offset = (row % 2) * (bw / 2);
+    for (let col = -1; col < 5; col++) {
+      const shade = 26 + ((row * 19 + col * 37) % 14);
+      ctx.fillStyle = `rgb(${shade}, ${shade + 14}, ${shade})`;
+      ctx.fillRect(col * bw + offset + 2, row * bh + 2, bw - 4, bh - 4);
+    }
+  }
 
-  // A chair (the classic "found footage" object to establish scale)
-  const chairSeat = new THREE.Mesh(
-    new THREE.BoxGeometry(0.4, 0.05, 0.4),
-    new THREE.MeshStandardMaterial({ color: 0x2a332a, roughness: 0.8 })
-  );
-  chairSeat.position.set(0.4, -0.3, 0.2);
-  group.add(chairSeat);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(3, 2);
+  return tex;
+}
 
-  const chairBack = new THREE.Mesh(
-    new THREE.BoxGeometry(0.4, 0.5, 0.05),
-    new THREE.MeshStandardMaterial({ color: 0x2a332a, roughness: 0.8 })
-  );
-  chairBack.position.set(0.4, -0.05, 0.02);
-  group.add(chairBack);
+function makeLinoleumTex() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const ctx = c.getContext('2d');
 
-  // Night-vision green point light — the whole scene is lit green
-  const nvLight = new THREE.PointLight(0x66ff88, 2.0, 8);
-  nvLight.position.set(-1, 1.5, 1.5);
-  group.add(nvLight);
+  ctx.fillStyle = '#182418';
+  ctx.fillRect(0, 0, 256, 256);
 
-  const ambient = new THREE.AmbientLight(0x1a3a1a, 0.6);
-  group.add(ambient);
+  const size = 64;
+  for (let y = 0; y < 256; y += size) {
+    for (let x = 0; x < 256; x += size) {
+      const alt = ((x / size + y / size) % 2) === 0;
+      ctx.fillStyle = alt ? '#1f2e1f' : '#152015';
+      ctx.fillRect(x + 1, y + 1, size - 2, size - 2);
+    }
+  }
 
-  // HUD overlay — a separate scene rendered on top later, but we
-  // simulate it here with a couple of HUD meshes floating in front.
-  // "REC" tally dot
-  const recMat = new THREE.MeshBasicMaterial({ color: 0xff2a2a });
-  const recDot = new THREE.Mesh(new THREE.CircleGeometry(0.05, 16), recMat);
-  recDot.position.set(-1.35, 0.85, 0.5);
-  group.add(recDot);
+  // Subtle floor scuffs
+  ctx.fillStyle = 'rgba(10, 16, 10, 0.35)';
+  ctx.beginPath();
+  ctx.ellipse(110, 140, 38, 12, 0.4, 0, Math.PI * 2);
+  ctx.fill();
 
-  // Timestamp bar — a dark strip with timestamp text rendered via CanvasTexture
-  const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 64;
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#000000';
-  ctx.fillRect(0, 0, 512, 64);
-  ctx.fillStyle = '#88ff99';
-  ctx.font = 'bold 32px monospace';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('CAM 04  02:14:37', 20, 32);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(3, 3);
+  return tex;
+}
 
-  const tex = new THREE.CanvasTexture(canvas);
+function makeHudOverlay() {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 384;
+  const ctx = c.getContext('2d');
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
   tex.magFilter = THREE.NearestFilter;
   tex.minFilter = THREE.NearestFilter;
 
-  const tsBar = new THREE.Mesh(
-    new THREE.PlaneGeometry(1.6, 0.2),
-    new THREE.MeshBasicMaterial({ map: tex, transparent: false })
-  );
-  tsBar.position.set(0, -0.85, 0.5);
-  group.add(tsBar);
+  function draw(elapsedSeconds, blinkOn) {
+    ctx.clearRect(0, 0, 512, 384);
 
-  // Scan-line overlay — thin horizontal lines moving down the view
-  const scanlineMat = new THREE.MeshBasicMaterial({
-    color: 0x000000,
-    transparent: true,
-    opacity: 0.25,
-  });
-  const scanlines = [];
-  for (let i = 0; i < 6; i++) {
-    const line = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 0.02), scanlineMat.clone());
-    line.position.set(0, 1.2 - i * 0.4, 0.6);
-    line.userData.phase = i * 0.3;
-    group.add(line);
-    scanlines.push(line);
+    // Subtle full-screen CRT scanlines
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+    for (let y = 0; y < 384; y += 4) {
+      ctx.fillRect(0, y, 512, 1.5);
+    }
+
+    // Drifting VHS horizontal tracking bar
+    const trackY = ((elapsedSeconds * 55) % 420) - 20;
+    ctx.fillStyle = 'rgba(134, 239, 172, 0.08)';
+    ctx.fillRect(0, trackY, 512, 14);
+
+    // Outer viewfinder corner brackets
+    ctx.strokeStyle = 'rgba(134, 239, 172, 0.78)';
+    ctx.lineWidth = 3;
+    const pad = 20;
+    const len = 28;
+    [
+      [pad, pad, 1, 1],
+      [512 - pad, pad, -1, 1],
+      [pad, 384 - pad, 1, -1],
+      [512 - pad, 384 - pad, -1, -1],
+    ].forEach(([x, y, dx, dy]) => {
+      ctx.beginPath();
+      ctx.moveTo(x + dx * len, y);
+      ctx.lineTo(x, y);
+      ctx.lineTo(x, y + dy * len);
+      ctx.stroke();
+    });
+
+    // Center crosshair reticle
+    ctx.strokeStyle = 'rgba(134, 239, 172, 0.35)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(244, 192);
+    ctx.lineTo(268, 192);
+    ctx.moveTo(256, 180);
+    ctx.lineTo(256, 204);
+    ctx.stroke();
+
+    // Top-left REC tally badge
+    ctx.fillStyle = blinkOn ? '#ff2a2a' : '#450a0a';
+    ctx.beginPath();
+    ctx.arc(46, 44, 7, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#dcfce7';
+    ctx.font = 'bold 18px monospace';
+    ctx.fillText('REC', 62, 50);
+
+    // Top-right signal / IR mode readout
+    ctx.fillStyle = 'rgba(134, 239, 172, 0.85)';
+    ctx.font = '14px monospace';
+    ctx.fillText('IR NIGHT-VISION // 24FPS', 284, 48);
+
+    // Bottom dark timestamp bar
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.72)';
+    ctx.fillRect(28, 326, 456, 32);
+
+    const totalSec = 2 * 3600 + 14 * 60 + 37 + Math.floor(elapsedSeconds);
+    const hh = String(Math.floor(totalSec / 3600) % 24).padStart(2, '0');
+    const mm = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+    const ss = String(totalSec % 60).padStart(2, '0');
+
+    ctx.fillStyle = '#86efac';
+    ctx.font = 'bold 17px monospace';
+    ctx.fillText(`CAM 04  //  ${hh}:${mm}:${ss}`, 40, 347);
+    ctx.fillText('BASEMENT WING B', 320, 347);
+
+    tex.needsUpdate = true;
   }
+
+  draw(0, true);
+  return { tex, draw };
+}
+
+export function createCCTVcore({ camera, domElement, box } = {}) {
+  const group = new THREE.Group();
+  group.name = 'cctv';
+
+  const disposables = [];
+  const track = (item) => (disposables.push(item), item);
+
+  // Materials
+  const floorMat = track(
+    new THREE.MeshStandardMaterial({
+      map: track(makeLinoleumTex()),
+      roughness: 0.72,
+      metalness: 0.1,
+    })
+  );
+
+  const wallMat = track(
+    new THREE.MeshStandardMaterial({
+      map: track(makeCinderblockTex()),
+      roughness: 0.92,
+    })
+  );
+
+  const doorMat = track(
+    new THREE.MeshStandardMaterial({
+      color: 0x162216,
+      roughness: 0.65,
+      metalness: 0.35,
+    })
+  );
+
+  const metalMat = track(
+    new THREE.MeshStandardMaterial({
+      color: 0x263526,
+      roughness: 0.45,
+      metalness: 0.7,
+    })
+  );
+
+  const chairVinylMat = track(
+    new THREE.MeshStandardMaterial({
+      color: 0x1c261c,
+      roughness: 0.78,
+    })
+  );
+
+  const exitSignMat = track(
+    new THREE.MeshBasicMaterial({
+      color: 0x4ade80,
+    })
+  );
+
+  const tubeMat = track(
+    new THREE.MeshBasicMaterial({
+      color: 0xdcfce7,
+    })
+  );
+
+  // 1. Liminal Cinderblock Room Corner (Floor + Back & Left Walls)
+  const roomGroup = new THREE.Group();
+
+  const floor = new THREE.Mesh(track(new THREE.PlaneGeometry(2.8, 2.8)), floorMat);
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = -0.65;
+
+  const backWall = new THREE.Mesh(track(new THREE.BoxGeometry(2.8, 1.75, 0.08)), wallMat);
+  backWall.position.set(0, 0.22, -1.36);
+
+  const leftWall = new THREE.Mesh(track(new THREE.BoxGeometry(0.08, 1.75, 2.8)), wallMat);
+  leftWall.position.set(-1.36, 0.22, 0);
+
+  // Heavy Steel Security Door + Glowing EXIT Sign on Back Wall
+  const doorFrame = new THREE.Mesh(track(new THREE.BoxGeometry(0.76, 1.38, 0.06)), metalMat);
+  doorFrame.position.set(-0.55, 0.04, -1.31);
+  const doorSlab = new THREE.Mesh(track(new THREE.BoxGeometry(0.66, 1.32, 0.05)), doorMat);
+  doorSlab.position.set(-0.55, 0.02, -1.29);
+  const handle = new THREE.Mesh(track(new THREE.BoxGeometry(0.08, 0.025, 0.05)), metalMat);
+  handle.position.set(-0.3, -0.02, -1.25);
+
+  const exitBox = new THREE.Mesh(track(new THREE.BoxGeometry(0.32, 0.11, 0.06)), metalMat);
+  exitBox.position.set(-0.55, 0.84, -1.29);
+  const exitFace = new THREE.Mesh(track(new THREE.PlaneGeometry(0.28, 0.075)), exitSignMat);
+  exitFace.position.set(-0.55, 0.84, -1.258);
+
+  // Overhead Flickering Fluorescent Fixture
+  const fixtureHousing = new THREE.Mesh(track(new THREE.BoxGeometry(1.1, 0.05, 0.16)), metalMat);
+  fixtureHousing.position.set(0.15, 1.04, -0.35);
+  const fixtureTube = new THREE.Mesh(track(new THREE.CylinderGeometry(0.018, 0.018, 1.0, 10)), tubeMat);
+  fixtureTube.rotation.z = Math.PI / 2;
+  fixtureTube.position.set(0.15, 1.0, -0.35);
+
+  roomGroup.add(
+    floor,
+    backWall,
+    leftWall,
+    doorFrame,
+    doorSlab,
+    handle,
+    exitBox,
+    exitFace,
+    fixtureHousing,
+    fixtureTube
+  );
+
+  // 2. Tubular Metal Folding Chair (Found-Footage Scale Anchor)
+  const chair = new THREE.Group();
+  chair.position.set(0.38, -0.65, -0.15);
+  chair.rotation.y = -0.42;
+
+  const seat = new THREE.Mesh(track(new THREE.BoxGeometry(0.38, 0.04, 0.36)), chairVinylMat);
+  seat.position.y = 0.36;
+
+  const backRest = new THREE.Mesh(track(new THREE.BoxGeometry(0.38, 0.22, 0.04)), chairVinylMat);
+  backRest.position.set(0, 0.68, -0.17);
+  backRest.rotation.x = -0.08;
+
+  const legGeo = track(new THREE.CylinderGeometry(0.014, 0.014, 0.36, 8));
+  [
+    [-0.16, 0.18, 0.15],
+    [0.16, 0.18, 0.15],
+  ].forEach(([lx, ly, lz]) => {
+    const leg = new THREE.Mesh(legGeo, metalMat);
+    leg.position.set(lx, ly, lz);
+    chair.add(leg);
+  });
+
+  const backPostGeo = track(new THREE.CylinderGeometry(0.014, 0.014, 0.78, 8));
+  [-0.17, 0.17].forEach((bx) => {
+    const post = new THREE.Mesh(backPostGeo, metalMat);
+    post.position.set(bx, 0.39, -0.16);
+    chair.add(post);
+  });
+
+  roomGroup.add(chair);
+  group.add(roomGroup);
+
+  // 3. Night-Vision IR Lighting
+  const nvLight = new THREE.PointLight(0x4ade80, 2.6, 8, 1.3);
+  nvLight.position.set(-0.3, 0.92, 0.45);
+  const ambient = new THREE.AmbientLight(0x14331a, 0.7);
+  group.add(nvLight, ambient);
+
+  // 4. Floating Found-Footage Camcorder HUD Overlay (Live Ticking Timestamp + Scanlines)
+  const hud = makeHudOverlay();
+  track(hud.tex);
+  const hudPlane = new THREE.Mesh(
+    track(new THREE.PlaneGeometry(2.55, 1.9)),
+    track(
+      new THREE.MeshBasicMaterial({
+        map: hud.tex,
+        transparent: true,
+        depthWrite: false,
+      })
+    )
+  );
+  hudPlane.position.set(0, 0.08, 0.78);
+  group.add(hudPlane);
+
+  let lastSecond = -1;
 
   return {
     group,
     description:
-      'CCTV Core — found-footage liminal horror: night-vision green, a single grainy feed, timestamp overlay, REC tally, and VHS-style degradation.',
-    background:
-      'radial-gradient(circle at 50% 50%, #1a3a1a 0%, #0a1a0a 60%, #000000 100%)',
-    update(t) {
-      // REC tally blinks once per second
-      recMat.color.setHex(Math.floor(t) % 2 === 0 ? 0xff2a2a : 0x330000);
+      'CCTV Core — found-footage liminal horror: high-contrast IR night-vision green, cinderblock basement hallway, flickering fluorescent tube, empty folding chair, and a live ticking camcorder HUD.',
+    background: 'radial-gradient(circle at 50% 45%, #143018 0%, #071209 62%, #000000 100%)',
+    update(t, bounce = 0, spring = 0) {
+      const blinkOn = Math.floor(t * 2) % 2 === 0;
+      const currentSecond = Math.floor(t);
 
-      // Scanlines drift down
-      scanlines.forEach((line) => {
-        line.position.y = ((t * 0.15 + line.userData.phase) % 1.4) - 0.7;
-      });
+      // Update live timestamp & tracking bar smoothly
+      if (currentSecond !== lastSecond || Math.floor(t * 15) % 2 === 0) {
+        lastSecond = currentSecond;
+        hud.draw(t, blinkOn);
+      }
 
-      // Subtle camera shake — emulate a slightly unstable mount
-      group.position.x = Math.sin(t * 0.7) * 0.005;
-      group.position.y = Math.cos(t * 1.1) * 0.005;
-    },
-  };
+      // Occasional fluorescent light buzz / voltage dip
+      const buzz = Math.sin(t * 23) > 0.93 ? 0.45 : 1.0;
+      nvLight.intensity = 2.5 * buzz;
+      tubeMat.color.setHex(buzz < 1 ? 0x4ade80 : 0xdcfce7);
+
+      // Subtle unstable wall-mount micro-jitter
+      roomGroup.position.x = Math.sin(t * 0.7) * 0.005;
+      roomGroup.position.y = Math.cos(t * 1.1) * 0.005;
+
+      // Keep HUD billboard facing camera gently
+if (camera) {
+hudPlane.lookAt(camera.position);
+}
+group.scale.setScalar(1 + spring * 0.16);
+},
+dispose() {
+disposables.forEach((d) => d.dispose?.());
+},
+};
 }

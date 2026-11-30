@@ -1,7 +1,8 @@
-// js/dark-canvas.js
+// js/canvas/aesthetics/dark.js
 import { createExperienceViewer } from '../experience-viewer.js';
 
-import { createCornfield } from '../../aesthetics/dark/cornfield.js';
+import { createCornfield } from '../../aesthetics/dark/cornfield/index.js';
+import { createEery } from '../../aesthetics/dark/eery.js';
 import { createCarnival } from '../../aesthetics/dark/carnival.js';
 import { createWitch } from '../../aesthetics/dark/witch.js';
 import { createScammer } from '../../aesthetics/dark/scammer.js';
@@ -13,12 +14,12 @@ import { createEmo } from '../../aesthetics/dark/emo.js';
 import { createSurveillance } from '../../aesthetics/dark/surveillance.js';
 import { createCCTVcore } from '../../aesthetics/dark/cctvcore.js';
 
-
 createExperienceViewer({
   containerId: 'dark-canvas-container',
   defaultEra: 'cornfield',
   eraFactories: {
     cornfield: createCornfield,
+    eery: createEery,
     carnival: createCarnival,
     witch: createWitch,
     scammer: createScammer,
@@ -28,6 +29,6 @@ createExperienceViewer({
     grunge: createGrunge,
     emo: createEmo,
     surveillance: createSurveillance,
-    cctv: createCCTVcore
+    cctv: createCCTVcore,
   },
 });

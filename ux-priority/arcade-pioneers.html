@@ -1,0 +1,96 @@
+<div class="ux-priority-container">
+
+  <!-- Header Banner -->
+  <header class="ux-banner-card" role="banner">
+    <div class="ux-banner-header">
+      <span class="ux-icon" aria-hidden="true">🕹️</span>
+      <h2 class="ux-title">Arcade Pioneers: Coin-Op UX vs. PCB Velocity</h2>
+    </div>
+    <p class="ux-subtitle">
+      In the arcade era, UX meant earning a quarter within ten seconds of attract mode, while DX meant shipping reliable PCBs before trends shifted.
+    </p>
+    <nav class="ux-subnav" aria-label="UX/DX Priority Navigation">
+      <button type="button" class="ux-nav-link" hx-get="ux-priority/index.html" hx-target="closest .drawer-output" hx-swap="innerHTML">Overview &amp; Matrix</button>
+      <button type="button" class="ux-nav-link is-active" hx-get="ux-priority/arcade-pioneers.html" hx-target="closest .drawer-output" hx-swap="innerHTML">Arcade Pioneers</button>
+      <button type="button" class="ux-nav-link" hx-get="ux-priority/console-architects.html" hx-target="closest .drawer-output" hx-swap="innerHTML">Console &amp; Chip Architects</button>
+    </nav>
+  </header>
+
+  <!-- Studio Breakdowns -->
+  <section class="ux-section" aria-labelledby="arcade-studios-heading">
+    <h3 id="arcade-studios-heading" class="ux-section-title">I. Coin-Op Engineering Profiles</h3>
+    <div class="studio-grid">
+
+      <article class="studio-card">
+        <div class="card-header-row">
+          <h4>Atari</h4>
+          <span class="ratio-badge ratio-ux">UX &gt; DX</span>
+        </div>
+        <p class="studio-meta">Era: 1972–1984 &bull; Discrete Logic &amp; Vector Systems</p>
+        <p>
+          Before microprocessors became affordable for coin-op cabinets, Atari engineers soldered game rules directly into discrete TTL logic chips. There was no code editor or debugger—modifying gameplay meant physically rewiring circuits. That brutal DX friction existed solely to deliver zero-latency rotary paddles, crisp vector lines, and self-explanatory controls.
+        </p>
+      </article>
+
+      <article class="studio-card">
+        <div class="card-header-row">
+          <h4>Taito</h4>
+          <span class="ratio-badge ratio-ux">UX &gt; DX</span>
+        </div>
+        <p class="studio-meta">Era: 1978–1990s &bull; Custom Audio-Visual Pacing</p>
+        <p>
+          With <em>Space Invaders</em> and later the Taito F2/F3 systems, Taito engineered hardware around psychological tension. The iconic four-note heartbeat accelerating as enemies dropped wasn't a sound effect—it was a hardware-driven UX feedback loop communicating danger without a single line of tutorial text.
+        </p>
+      </article>
+
+      <article class="studio-card">
+        <div class="card-header-row">
+          <h4>Namco</h4>
+          <span class="ratio-badge ratio-ux">UX &gt; DX</span>
+        </div>
+        <p class="studio-meta">Era: 1980–1990s &bull; Bespoke Tile &amp; 3D Boards</p>
+        <p>
+          Namco treated every flagship arcade game as a custom hardware-software marriage. From the Namco Pac-Man board's high-contrast maze readability to System 22's texture-mapped 3D pipelines, engineers prioritized 60fps tactile responsiveness and approachable visual signposting.
+        </p>
+      </article>
+
+      <article class="studio-card">
+        <div class="card-header-row">
+          <h4>Jaleco</h4>
+          <span class="ratio-badge ratio-dx">DX &gt; UX</span>
+        </div>
+        <p class="studio-meta">Status: Defunct (2014) &bull; Mega System 1 Architecture</p>
+        <p>
+          Jaleco prioritized practical, cost-controlled developer pipelines through standardized arcade architectures like the <strong>Mega System 1</strong>. By sharing common Motorola 68000 tooling and interchangeable ROM boards across genres, small teams could ship arcade titles and Famicom ports rapidly, trading bespoke UI polish for reliable production output.
+        </p>
+      </article>
+
+      <article class="studio-card">
+        <div class="card-header-row">
+          <h4>Data East</h4>
+          <span class="ratio-badge ratio-dx">DX &gt; UX</span>
+        </div>
+        <p class="studio-meta">Status: Defunct (2003) &bull; Rapid Hardware Iteration</p>
+        <p>
+          Data East thrived on high-velocity experimentation—from the DECO Cassette System (an early interchangeable arcade software platform) to standardized 16-bit boards. The architecture favored fast developer turnaround and quirky mechanical concepts over uniform interface conventions.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Bottom Page Progression -->
+  <nav class="ux-bottom-pager" aria-label="Section Pagination">
+    <button type="button" class="ux-nav-link" hx-get="ux-priority/index.html" hx-target="closest .drawer-output" hx-swap="innerHTML">&larr; Back to Matrix</button>
+    <button type="button" class="ux-nav-link" hx-get="ux-priority/console-architects.html" hx-target="closest .drawer-output" hx-swap="innerHTML">Console &amp; Chip Architects &rarr;</button>
+  </nav>
+
+  <!-- Company Usage Policy -->
+  <footer class="ux-policy-notice" role="contentinfo">
+    <h3>Company &amp; Trademark Usage Policy</h3>
+    <p>
+      All company names, hardware systems, and game titles referenced on this page are trademarks of their respective owners. Presented strictly for historical and educational analysis within the VibeOS portfolio case study.
+    </p>
+  </footer>
+
+</div>

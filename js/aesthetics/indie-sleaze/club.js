@@ -1,7 +1,7 @@
 // js/aesthetics/indie-sleaze/club.js
 import * as THREE from 'three';
 
-function makeTex(w, h, draw, repeat = [1, 1]) {
+function makeTex(w, h, draw, repeat = new Array(1, 1)) {
   const canvas = document.createElement('canvas');
   canvas.width = w;
   canvas.height = h;
@@ -35,41 +35,68 @@ export function createClubSleaze({ camera, domElement, box } = {}) {
 
   // 2. Sticky Scuffed Warehouse Floor (matte concrete + glossy spill patches)
   const spillTex = track(
-    makeTex(256, 256, (ctx) => {
-      ctx.fillStyle = '#d4d4d8';
-      ctx.fillRect(0, 0, 256, 256);
-      for (let i = 0; i < 18; i++) {
-        ctx.fillStyle = i % 2 === 0 ? 'rgba(20, 20, 25, 0.75)' : 'rgba(110, 110, 120, 0.4)';
-        ctx.beginPath();
-        ctx.ellipse((i * 59) % 240, (i * 97) % 240, 18 + (i % 4) * 10, 10 + (i % 3) * 8, i, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }, [4, 4])
+    makeTex(
+      256,
+      256,
+      (ctx) => {
+        ctx.fillStyle = '#d4d4d8';
+        ctx.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 18; i++) {
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(20, 20, 25, 0.75)' : 'rgba(110, 110, 120, 0.4)';
+          ctx.beginPath();
+          ctx.ellipse(
+            (i * 59) % 240,
+            (i * 97) % 240,
+            18 + (i % 4) * 10,
+            10 + (i % 3) * 8,
+            i,
+            0,
+            Math.PI * 2
+          );
+          ctx.fill();
+        }
+      },
+      [4, 4]
+    )
   );
+
   const floor = new THREE.Mesh(
     track(new THREE.PlaneGeometry(22, 22)),
-    track(new THREE.MeshStandardMaterial({ color: 0x100c0e, roughness: 0.75, roughnessMap: spillTex, metalness: 0.25 }))
+    track(
+      new THREE.MeshStandardMaterial({
+        color: 0x100c0e,
+        roughness: 0.75,
+        roughnessMap: spillTex,
+        metalness: 0.25,
+      })
+    )
   );
   floor.rotation.x = -Math.PI / 2;
   group.add(floor);
 
   // 3. Exposed Brick Wall, Wheatpaste Flyers & Red Neon Tube Bar
   const brickTex = track(
-    makeTex(512, 256, (ctx) => {
-      ctx.fillStyle = '#1c0c0a';
-      ctx.fillRect(0, 0, 512, 256);
-      const bh = 24;
-      const bw = 60;
-      for (let row = 0; row < 11; row++) {
-        const offset = (row % 2) * (bw / 2);
-        for (let col = -1; col < 10; col++) {
-          const shade = 38 + ((row * 17 + col * 31) % 28);
-          ctx.fillStyle = `rgb(${shade + 22}, ${Math.floor(shade * 0.48)}, ${Math.floor(shade * 0.36)})`;
-          ctx.fillRect(col * bw + offset + 2, row * bh + 2, bw - 4, bh - 4);
+    makeTex(
+      512,
+      256,
+      (ctx) => {
+        ctx.fillStyle = '#1c0c0a';
+        ctx.fillRect(0, 0, 512, 256);
+        const bh = 24;
+        const bw = 60;
+        for (let row = 0; row < 11; row++) {
+          const offset = (row % 2) * (bw / 2);
+          for (let col = -1; col < 10; col++) {
+            const shade = 38 + ((row * 17 + col * 31) % 28);
+            ctx.fillStyle = `rgb(${shade + 22}, ${Math.floor(shade * 0.48)}, ${Math.floor(shade * 0.36)})`;
+            ctx.fillRect(col * bw + offset + 2, row * bh + 2, bw - 4, bh - 4);
+          }
         }
-      }
-    }, [3, 2])
+      },
+      [3, 2]
+    )
   );
+
   const wall = new THREE.Mesh(
     track(new THREE.BoxGeometry(22, 8, 0.4)),
     track(new THREE.MeshStandardMaterial({ map: brickTex, roughness: 0.92 }))
@@ -79,7 +106,12 @@ export function createClubSleaze({ camera, domElement, box } = {}) {
 
   // Crooked wheatpaste gig posters & red neon sign
   const posterColors = [0xfef08a, 0xf43f5e, 0xe2e8f0, 0x38bdf8];
-  [[-4.4, 3.3, -0.09], [-3.2, 2.7, 0.08], [3.6, 3.1, -0.07], [4.7, 2.5, 0.11]].forEach(([px, py, rz], i) => {
+  [
+    [-4.4, 3.3, -0.09],
+    [-3.2, 2.7, 0.08],
+    [3.6, 3.1, -0.07],
+    [4.7, 2.5, 0.11],
+  ].forEach(([px, py, rz], i) => {
     const poster = new THREE.Mesh(
       track(new THREE.PlaneGeometry(0.95, 1.3)),
       track(new THREE.MeshStandardMaterial({ color: posterColors[i], roughness: 0.85 }))
@@ -90,7 +122,11 @@ export function createClubSleaze({ camera, domElement, box } = {}) {
   });
 
   const neonMat = track(
-    new THREE.MeshStandardMaterial({ color: 0xff2a55, emissive: 0xff1e42, emissiveIntensity: 2.2 })
+    new THREE.MeshStandardMaterial({
+      color: 0xff2a55,
+      emissive: 0xff1e42,
+      emissiveIntensity: 2.2,
+    })
   );
   const neonBar = new THREE.Mesh(track(new THREE.CylinderGeometry(0.035, 0.035, 3.6, 12)), neonMat);
   neonBar.rotation.z = Math.PI / 2;
@@ -109,7 +145,13 @@ export function createClubSleaze({ camera, domElement, box } = {}) {
   const cordGeo = track(new THREE.CylinderGeometry(0.012, 0.012, 2.5, 6));
   const cordMat = track(new THREE.MeshBasicMaterial({ color: 0x1e1b18 }));
   const bulbGeo = track(new THREE.SphereGeometry(0.11, 12, 12));
-  const bulbMat = track(new THREE.MeshStandardMaterial({ color: 0xffdf99, emissive: 0xffaa44, emissiveIntensity: 1.8 }));
+  const bulbMat = track(
+    new THREE.MeshStandardMaterial({
+      color: 0xffdf99,
+      emissive: 0xffaa44,
+      emissiveIntensity: 1.8,
+    })
+  );
   const bulbs = [-5, -2.5, 0, 2.5, 5].map((x, i) => {
     const pivot = new THREE.Group();
     pivot.position.set(x, 8, -2.8);
@@ -138,7 +180,9 @@ export function createClubSleaze({ camera, domElement, box } = {}) {
   // Dual turntables + spinning vinyl
   const deckGeo = track(new THREE.BoxGeometry(0.68, 0.06, 0.56));
   const vinylGeo = track(new THREE.CylinderGeometry(0.22, 0.22, 0.015, 24));
-  const deckMat = track(new THREE.MeshStandardMaterial({ color: 0x27272a, metalness: 0.5, roughness: 0.4 }));
+  const deckMat = track(
+    new THREE.MeshStandardMaterial({ color: 0x27272a, metalness: 0.5, roughness: 0.4 })
+  );
   const vinylMat = track(new THREE.MeshStandardMaterial({ color: 0x09090b, roughness: 0.25 }));
   const platters = [-0.85, 0.85].map((dx) => {
     const deck = new THREE.Mesh(deckGeo, deckMat);
@@ -213,22 +257,136 @@ export function createClubSleaze({ camera, domElement, box } = {}) {
     })
   );
   const hazeMat = track(
-    new THREE.MeshBasicMaterial({ map: hazeTex, transparent: true, opacity: 0.14, depthWrite: false, blending: THREE.AdditiveBlending })
+    new THREE.MeshBasicMaterial({
+      map: hazeTex,
+      transparent: true,
+      opacity: 0.14,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    })
   );
   const haze = new THREE.Mesh(track(new THREE.PlaneGeometry(14, 7)), hazeMat);
   haze.position.set(0, 3.2, -5.9);
   group.add(haze);
 
+    // 7. First-Person Walkthrough Controls (Wired to experience-viewer.js lifecycle)
+  let yaw = 0;
+  let pitch = 0;
+  let isDragging = false;
+  let prevX = 0;
+  let prevY = 0;
+  let boundEl = null;
+  let lastTime = performance.now();
+
+  const forwardVec = new THREE.Vector3();
+  const rightVec = new THREE.Vector3();
+
+  const onPointerDown = (e) => {
+    isDragging = true;
+    prevX = e.clientX;
+    prevY = e.clientY;
+  };
+
+  const onPointerUp = () => {
+    isDragging = false;
+  };
+
+  const onPointerMove = (e) => {
+    const isLocked = document.pointerLockElement === boundEl;
+    if (!isDragging && !isLocked) return;
+
+    const dx = isLocked ? e.movementX : e.clientX - prevX;
+    const dy = isLocked ? e.movementY : e.clientY - prevY;
+    prevX = e.clientX;
+    prevY = e.clientY;
+
+    yaw -= dx * 0.004;
+    pitch = THREE.MathUtils.clamp(pitch - dy * 0.004, -1.54, 1.54);
+  };
+
+  function resetCamera(cam = camera) {
+    if (!cam) return;
+    yaw = 0;
+    pitch = 0;
+    cam.position.set(0, 1.65, 3.8);
+    cam.rotation.order = 'YXZ';
+    cam.rotation.set(pitch, yaw, 0);
+  }
+
+  function attachMobileControls(target = domElement) {
+    detachControls();
+    boundEl = target || window;
+    if (boundEl && boundEl.style) {
+      boundEl.style.touchAction = 'none';
+    }
+    boundEl.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerUp);
+    window.addEventListener('pointermove', onPointerMove);
+  }
+
+  function detachControls() {
+    if (boundEl) {
+      boundEl.removeEventListener('pointerdown', onPointerDown);
+      boundEl = null;
+    }
+    window.removeEventListener('pointerup', onPointerUp);
+    window.removeEventListener('pointercancel', onPointerUp);
+    window.removeEventListener('pointermove', onPointerMove);
+    isDragging = false;
+  }
+
+  function updateFirstPerson(keys = {}, cam = camera) {
+    if (!cam) return;
+
+    const now = performance.now();
+    const dt = Math.min((now - lastTime) / 1000, 0.1);
+    lastTime = now;
+
+    // Arrow keys = Look around (matches touch/drag)
+    const lookYaw = (keys['ArrowLeft'] ? 1 : 0) - (keys['ArrowRight'] ? 1 : 0);
+    const lookPitch = (keys['ArrowUp'] ? 1 : 0) - (keys['ArrowDown'] ? 1 : 0);
+    const lookSpeed = 1.9 * dt;
+
+    yaw += lookYaw * lookSpeed;
+    pitch = THREE.MathUtils.clamp(pitch + lookPitch * lookSpeed, -1.54, 1.54);
+
+    cam.rotation.order = 'YXZ';
+    cam.rotation.y = yaw;
+    cam.rotation.x = pitch;
+
+    // WASD = Move around
+    const moveForward = (keys['KeyW'] ? 1 : 0) - (keys['KeyS'] ? 1 : 0);
+    const moveRight = (keys['KeyD'] ? 1 : 0) - (keys['KeyA'] ? 1 : 0);
+
+    if (moveForward !== 0 || moveRight !== 0) {
+      forwardVec.set(-Math.sin(yaw), 0, -Math.cos(yaw)).normalize();
+      rightVec.set(Math.cos(yaw), 0, -Math.sin(yaw)).normalize();
+
+      const moveSpeed = 3.6 * dt;
+      cam.position.addScaledVector(forwardVec, moveForward * moveSpeed);
+      cam.position.addScaledVector(rightVec, moveRight * moveSpeed);
+
+      cam.position.y = 1.65;
+      cam.position.x = THREE.MathUtils.clamp(cam.position.x, -9.5, 9.5);
+      cam.position.z = THREE.MathUtils.clamp(cam.position.z, -4.3, 9.5);
+    }
+  }
+
   return {
     group,
+    isFirstPerson: true,
+    resetCamera,
+    attachMobileControls,
+    detachControls,
+    updateFirstPerson,
     background: 'radial-gradient(circle at 50% 40%, #1a0e14 0%, #050305 75%)',
     description:
-      '2008 warehouse bloghouse nightlife — exposed brick, wheatpaste gig flyers, sticky spilled-drink floors, glowing DJ laptops, bare swaying bulbs, and harsh disposable-camera flashes.',
+      '2008 warehouse bloghouse nightlife — walk the sticky dancefloor with WASD and look around with arrow keys or touch-drag toward exposed brick, wheatpaste gig flyers, glowing DJ laptops, bare swaying bulbs, and harsh disposable-camera flashes.',
     update(t, bounce = 0, spring = 0) {
       const strobeOn = Math.sin(t * 18) > 0.72 ? 1 : 0.12;
       strobe.intensity = 14 * strobeOn;
 
-      // Sharp disposable-camera flash burst every ~3.4s
       const flashCycle = (t * 0.6) % 2.1;
       const flashPop = flashCycle < 0.08 ? 1 - flashCycle / 0.08 : 0;
       camFlash.intensity = flashPop * 28;
@@ -253,6 +411,7 @@ export function createClubSleaze({ camera, domElement, box } = {}) {
       group.rotation.z = spring * 0.008;
     },
     dispose() {
+      detachControls();
       disposables.forEach((d) => d.dispose?.());
     },
   };

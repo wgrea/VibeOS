@@ -1,0 +1,235 @@
+<div class="vibeos-window-content design-process-container">
+
+  <!-- Header Section -->
+  <header class="process-header">
+    <div class="process-badge">
+      <span class="process-badge-dot" aria-hidden="true"></span>
+      <span>SYSTEM PROCESS LOG</span>
+    </div>
+    <h2 class="process-title">⚙️ Under the Hood: How Operating System Ideas Power VibeOS</h2>
+    <div class="process-pipeline-trail">
+      <code>Load Only What You Click</code> ➔ <code>Pause &amp; Clean Up</code> ➔ <code>Live Event Signals</code>
+    </div>
+
+    <nav class="pipeline-nav" aria-label="Design Process Navigation">
+      <button type="button" class="btn-retro" hx-get="design-process/index.html" hx-target="closest .drawer-output" hx-swap="innerHTML">
+        🎨 Vision &amp; Disciplines
+      </button>
+      <button type="button" class="btn-retro" hx-get="design-process/taxonomy.html" hx-target="closest .drawer-output" hx-swap="innerHTML">
+        📊 Taxonomy &amp; Differentiation
+      </button>
+      <button type="button" class="btn-retro is-active" hx-get="design-process/os-architecture.html" hx-target="closest .drawer-output" hx-swap="innerHTML">
+        ⚙️ Under the Hood (OS &amp; CS)
+      </button>
+      <button type="button" class="btn-retro" hx-get="design-process/faq.html" hx-target="closest .drawer-output" hx-swap="innerHTML">
+        💬 Philosophy &amp; FAQ
+      </button>
+    </nav>
+  </header>
+
+  <!-- Section 1: Interactive Three.js OS Fundamentals Visualizers -->
+  <article class="card">
+    <h3>🧊 See It in 3D: Six OS Ideas That Power VibeOS</h3>
+    <p>
+      Operating systems are built to juggle many apps safely without slowing down. Each live 3D scene below shows how VibeOS borrows a practical rule from operating systems—and lets you toggle on the low-level browser work hidden behind the scenes.
+    </p>
+
+    <div class="process-grid">
+      <!-- Mini-Scene 1: Pre-Paging vs. Demand Paging -->
+      <div class="card process-subcard">
+        <div class="os-card-top">
+          <h4>1. Load on Demand (Demand Paging)</h4>
+          <button type="button" class="btn-noise-toggle" data-noise-target="paging" aria-pressed="false">
+            Toggle Low-Level Noise
+          </button>
+        </div>
+        <div class="os-three-viewport" data-os-demo="paging" aria-label="3D animation showing core files loading first and extra scenes loading only when needed"></div>
+        <p class="os-noise-note" data-noise-note="paging" hidden>
+          <strong>Hidden Browser Work:</strong> Memory address lookups and virtual page tables—handled automatically by your browser.
+        </p>
+        <p>
+          <strong>How VibeOS uses it:</strong> The pink center block is the basic menu and colors that load right away. The blue outer shapes only appear when you click a specific aesthetic, keeping startup fast.
+        </p>
+      </div>
+
+      <!-- Mini-Scene 2: Process Lifecycle & Disposal -->
+      <div class="card process-subcard">
+        <div class="os-card-top">
+          <h4>2. Active, Paused &amp; Closed States</h4>
+          <button type="button" class="btn-noise-toggle" data-noise-target="lifecycle" aria-pressed="false">
+            Toggle Low-Level Noise
+          </button>
+        </div>
+        <div class="os-three-viewport" data-os-demo="lifecycle" aria-label="3D animation showing active, paused, and closed app states"></div>
+        <p class="os-noise-note" data-noise-note="lifecycle" hidden>
+          <strong>Hidden Browser Work:</strong> CPU task switching and raw graphics memory pointers—abstracted behind clean open/close hooks.
+        </p>
+        <p>
+          <strong>How VibeOS uses it:</strong> Open windows run at full speed (green), background windows pause (orange), and closed windows wipe their 3D shapes from memory (wireframe) so the browser stays responsive.
+        </p>
+      </div>
+
+      <!-- Mini-Scene 3: Event-Driven IPC -->
+      <div class="card process-subcard">
+        <div class="os-card-top">
+          <h4>3. Cross-App Messaging (IPC)</h4>
+          <button type="button" class="btn-noise-toggle" data-noise-target="ipc" aria-pressed="false">
+            Toggle Low-Level Noise
+          </button>
+        </div>
+        <div class="os-three-viewport" data-os-demo="ipc" aria-label="3D animation showing signals traveling from a central hub to outer panels"></div>
+        <p class="os-noise-note" data-noise-note="ipc" hidden>
+          <strong>Hidden Browser Work:</strong> Hardware interrupt signals and low-level system queues—simplified into standard click and swap events.
+        </p>
+        <p>
+          <strong>How VibeOS uses it:</strong> Clicking a button sends a central signal telling other open drawers to close or update automatically, without tangling different parts of the code together.
+        </p>
+      </div>
+
+      <!-- Mini-Scene 4: Process Isolation -->
+      <div class="card process-subcard">
+        <div class="os-card-top">
+          <h4>4. Crash Protection (Process Isolation)</h4>
+          <button type="button" class="btn-noise-toggle" data-noise-target="isolation" aria-pressed="false">
+            Toggle Low-Level Noise
+          </button>
+        </div>
+        <div class="os-three-viewport" data-os-demo="isolation" aria-label="3D visualization of Process Isolation containing a fault in one module"></div>
+        <p class="os-noise-note" data-noise-note="isolation" hidden>
+          <strong>Hidden Browser Work:</strong> Separate browser tabs/processes, strict JavaScript module scopes, and protected memory boundaries—preventing one crash from spreading.
+        </p>
+        <p>
+          <strong>How VibeOS uses it:</strong> In a real OS, one frozen app shouldn't crash your whole computer. By keeping each aesthetic in its own separate JavaScript file inside <code>js/aesthetics/</code>, a bug in one 3D scene won't break the rest of VibeOS.
+        </p>
+      </div>
+
+      <!-- Mini-Scene 5: I/O Streams -->
+      <div class="card process-subcard">
+        <div class="os-card-top">
+          <h4>5. Unified Controls (Input / Output Streams)</h4>
+          <button type="button" class="btn-noise-toggle" data-noise-target="io" aria-pressed="false">
+            Toggle Low-Level Noise
+          </button>
+        </div>
+        <div class="os-three-viewport" data-os-demo="io" aria-label="3D visualization of multiple inputs funneling into unified outputs"></div>
+        <p class="os-noise-note" data-noise-note="io" hidden>
+          <strong>Hidden Browser Work:</strong> Raw USB/touch hardware drivers, audio buffer polling, and OS event queues—unified into clean browser pointer, key, and Web Audio events.
+        </p>
+        <p>
+          <strong>How VibeOS uses it:</strong> Operating systems turn mice, keyboards, and speakers into standard signals. VibeOS routes arrow keys, WASD, mouse drag, and mobile touch controls into the same camera and Web Audio synth tools.
+        </p>
+      </div>
+
+      <!-- Mini-Scene 6: Permissions -->
+      <div class="card process-subcard">
+        <div class="os-card-top">
+          <h4>6. View-Only vs. Edit Access (Permissions)</h4>
+          <button type="button" class="btn-noise-toggle" data-noise-target="permissions" aria-pressed="false">
+            Toggle Low-Level Noise
+          </button>
+        </div>
+        <div class="os-three-viewport" data-os-demo="permissions" aria-label="3D visualization comparing locked read-only view against editable lab mode"></div>
+        <p class="os-noise-note" data-noise-note="permissions" hidden>
+          <strong>Hidden Browser Work:</strong> OS file-system access flags, user privilege rings, and browser sandboxing—simplified into read-only views vs. interactive lab tools.
+        </p>
+        <p>
+          <strong>How VibeOS uses it:</strong> Operating systems separate guest viewing from admin editing. Public roadmap pages like <code>aesthetics/staging.html</code> stay read-only, while creative labs like the <em>Outfit Customizer</em> and <em>DJ Pad</em> unlock full user editing.
+        </p>
+      </div>
+
+    </div>
+  </article>
+
+
+  <!-- Section 2: What OS Knowledge Other Disciplines Need (vs. What They Don't) -->
+  <article class="card">
+    <h3>🧭 What Designers &amp; Builders Actually Need to Know</h3>
+    <p>
+      You do not need a full Computer Science degree in operating systems to build great web apps. Only a few practical concepts help you design smoother products—while the deep hardware details stay safely hidden inside your browser.
+    </p>
+
+    <div class="process-grid">
+      <div class="card process-subcard">
+        <h4>Information Architecture (IA)</h4>
+        <ul>
+          <li><strong>Worth Knowing:</strong> Clean folder trees and predictable file paths so pages never collide or break (like how <code>aesthetics/</code> and <code>js/</code> mirror each other).</li>
+          <li><strong>Skip:</strong> How hard drives physically store data blocks on a disk.</li>
+        </ul>
+      </div>
+
+      <div class="card process-subcard">
+        <h4>UX Design &amp; Engineering</h4>
+        <ul>
+          <li><strong>Worth Knowing:</strong> Loading heavy features only when clicked and clearing unused memory so pages never freeze or lag.</li>
+          <li><strong>Skip:</strong> Raw memory address tables and CPU cache math.</li>
+        </ul>
+      </div>
+
+      <div class="card process-subcard">
+        <h4>Interaction Design (IxD)</h4>
+        <ul>
+          <li><strong>Worth Knowing:</strong> Clear app states (open, paused, closed) and ignoring accidental rapid double-clicks so animations don't glitch.</li>
+          <li><strong>Skip:</strong> Low-level hardware interrupt codes and BIOS polling.</li>
+        </ul>
+      </div>
+
+      <div class="card process-subcard">
+        <h4>Visual &amp; Motion Design</h4>
+        <ul>
+          <li><strong>Worth Knowing:</strong> Keeping animations smooth (60 frames per second) and storing colors/fonts in one shared theme file (<code>css/tokens.css</code>).</li>
+          <li><strong>Skip:</strong> Graphics card bus wiring and raw pixel memory addresses.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- Section 3: Core OS Systems & UI Translation -->
+  <article class="card">
+    <h3>🖥️ How These Rules Work Inside VibeOS</h3>
+    
+    <div class="process-grid">
+      <div class="card process-subcard">
+        <h4>1. Window &amp; Drawer Lifecycle 🔄</h4>
+        <ul>
+          <li><strong>Open (Running):</strong> The active section expands while other top buttons tuck away to keep the screen focused.</li>
+          <li><strong>Saved (Persisted):</strong> Your open tab is remembered in <code>sessionStorage</code> even if you refresh the browser.</li>
+          <li><strong>Closed (Terminated):</strong> Clicking the button again clears the drawer and frees up 3D graphics memory.</li>
+        </ul>
+      </div>
+
+      <div class="card process-subcard">
+        <h4>2. Shared Theme Registry 🗂️</h4>
+        <p>
+          Just like an operating system keeps display settings in one control panel, <code>css/tokens.css</code> stores VibeOS's colors, borders, and rounded corners in one place:
+        </p>
+        <pre class="process-code-block"><code>/* css/tokens.css */
+:root {
+  --neon-pink: #ff007f;
+  --neon-cyan: #00f0ff;
+  --bg-card: #181628;
+  --border-outer: #2d284d;
+  --radius-box: 16px;
+}</code></pre>
+      </div>
+    </div>
+
+    <div class="card process-subcard">
+      <h4>3. Simple Folder Routing &amp; Shared 3D Controller 🚦</h4>
+      <p>
+        Organizing views into plain folders (<code>aesthetics/</code>, <code>ux-priority/</code>, and <code>design-process/</code>) lets VibeOS load pages without a database, while one shared controller (<code>js/aesthetics/controller.js</code>) handles starting and stopping every 3D scene cleanly.
+      </p>
+    </div>
+  </article>
+
+
+  <!-- Bottom Progression -->
+  <nav class="process-bottom-pager" aria-label="Section Pagination">
+    <button type="button" class="btn-retro" hx-get="design-process/taxonomy.html" hx-target="closest .drawer-output" hx-swap="innerHTML">
+      &larr; Taxonomy &amp; Differentiation
+    </button>
+    <button type="button" class="btn-retro" hx-get="design-process/faq.html" hx-target="closest .drawer-output" hx-swap="innerHTML">
+      Next: Philosophy &amp; FAQ &rarr;
+    </button>
+  </nav>
+
+</div>

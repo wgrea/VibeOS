@@ -198,7 +198,6 @@ export function createNeoGeoStreet() {
 
   return {
     group,
-    draggable: cart,
     description:
       'Capturing both the street-fighter swagger and toyetic charm of 1990s arcade games, 90s Arcade-Pop pairs oversized gold-striped Neo Geo cartridges, red trucker caps, and four-button fightsticks with glossy cartoon bombs and sizzling fuse sparks.',
     background: 'radial-gradient(circle at 50% 25%, #f97316 0%, #dc2626 50%, #1e1b4b 100%)',

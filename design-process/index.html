@@ -1,0 +1,118 @@
+<div class="vibeos-window-content design-process-container">
+
+  <!-- Header Section -->
+  <header class="process-header">
+    <div class="process-badge">
+      <span class="process-badge-dot" aria-hidden="true"></span>
+      <span>SYSTEM PROCESS LOG</span>
+    </div>
+    <h2 class="process-title">✏️ Design Process &amp; Architecture</h2>
+    <div class="process-pipeline-trail">
+      <code>Code-as-FigJam</code> ➔ <code>CSS Tokens</code> ➔ <code>HTMX State</code> ➔ <code>Three.js Demand Paging</code>
+    </div>
+
+    <!-- Sub-Page Navigation -->
+    <nav class="pipeline-nav" aria-label="Design Process Navigation">
+      <button type="button" class="btn-retro is-active" hx-get="design-process/index.html" hx-target="closest .drawer-output" hx-swap="innerHTML">
+        🎨 Vision &amp; Disciplines
+      </button>
+      <button type="button" class="btn-retro" hx-get="design-process/taxonomy.html" hx-target="closest .drawer-output" hx-swap="innerHTML">
+        📊 Taxonomy &amp; Differentiation
+      </button>
+      <button type="button" class="btn-retro" hx-get="design-process/os-architecture.html" hx-target="closest .drawer-output" hx-swap="innerHTML">
+        ⚙️ Under the Hood (OS &amp; CS)
+      </button>
+      <button type="button" class="btn-retro" hx-get="design-process/faq.html" hx-target="closest .drawer-output" hx-swap="innerHTML">
+        💬 Philosophy &amp; FAQ
+      </button>
+    </nav>
+  </header>
+
+  <!-- Section 1: Vision & Prototyping Workflow -->
+  <article class="card">
+    <h3>✨ Vision &amp; Prototyping Workflow: Code as FigJam</h3>
+    <p>
+      Most aesthetic archives treat visual styles as flat moodboards. VibeOS turns aesthetic exploration into a <strong>spatial, interactive operating system</strong>—combining UI history (1920s–2020s), retro game menu pacing, Web Audio synthesis, and Three.js environments so visitors experience <em>why</em> an era feels the way it does.
+    </p>
+    <p>
+      Instead of maintaining separate static canvases in traditional whiteboarding tools, VibeOS treats <strong>HTML, CSS, and static folders directly as a spatial FigJam board</strong>. Ideas start as raw semantic markup and lightweight staging files (<code>aesthetics/staging.html</code>), allowing layout grids, graphic tokens, and 3D camera behaviors to be stress-tested immediately in the browser.
+    </p>
+  </article>
+
+  <!-- Section 2: How Five Core Disciplines Were Applied -->
+  <article class="card">
+    <h3>🧩 Disciplines Applied Across VibeOS</h3>
+    <p>
+      Building VibeOS required coordinating five distinct disciplines so visual experimentation never broke usability or code maintainability:
+    </p>
+
+    <div class="process-grid">
+      <div class="card process-subcard">
+        <h4>1. Information Architecture (IA)</h4>
+        <p>
+          Structured 15+ aesthetic families, historical eras, and interactive labs into a flat, zero-database folder hierarchy with strict taxonomy rules—separating cohesive sensory styles from broad genre noise.
+        </p>
+      </div>
+
+      <div class="card process-subcard">
+        <h4>2. UX Design &amp; Engineering</h4>
+        <p>
+          Solved scaling friction as content grew—introducing single-row horizontal scroll rails, clamped aesthetic descriptions, focus-mode navigation, and <code>sessionStorage</code> route persistence across refreshes.
+        </p>
+      </div>
+
+      <div class="card process-subcard">
+        <h4>3. Interaction Design (IxD)</h4>
+        <p>
+          Designed tactile, responsive feedback loops—including scroll-to-orbit 3D viewports, WASD/arrow-key controls, real-time garment closure toggles, and low-latency Web Audio synth pads.
+        </p>
+      </div>
+
+      <div class="card process-subcard">
+        <h4>4. Visual &amp; Motion Design</h4>
+        <p>
+          Paired CSS design tokens (typography, surface gloss, color grammar) with Three.js lighting, PBR materials, and camera framing to translate static graphic rules into living spatial motion.
+        </p>
+      </div>
+
+      <div class="card process-subcard">
+        <h4>5. Operating Systems Knowledge</h4>
+        <p>
+          Applied OS architecture patterns directly to frontend engineering—using demand paging for heavy Three.js modules, explicit window/drawer lifecycles, and event-driven IPC between UI components.
+        </p>
+      </div>
+    </div>
+  </article>
+
+  <!-- Section 3: Biggest Challenge (Mobile vs. Desktop & Camera Framing) -->
+  <article class="card">
+    <h3>📱 Biggest Challenge: Mobile Responsiveness vs. Desktop Depth</h3>
+    <p>
+      The hardest engineering and UX hurdle was making the <strong>Outfit Customizer</strong>—and VibeOS as a whole—genuinely usable on mobile screens while preserving the <strong>desktop version as the flagship experience</strong>.
+    </p>
+    <ul>
+      <li>
+        <strong>Adapting Dense Controls for Touch:</strong> On desktop, users have generous screen real estate to inspect 3D silhouettes, materials, and closures alongside open control panels. On mobile, dense sidebars had to be refactored into collapsible drawers (such as the mobile drawer pattern used in <code>lab/dj/pads/mobileDrawer.js</code>) so controls never obscure the 3D viewport.
+      </li>
+      <li>
+        <strong>Iterating on 3D Camera Angles (Outfit Lab &rarr; DJ Keyboard &rarr; Train Table):</strong> Refining viewport framing in the Outfit Customizer revealed how sensitive Three.js scenes are to camera pitch and aspect ratio. Improving the camera angle on the <strong>DJ Keyboard</strong> page taught me how to frame wide horizontal hardware cleanly on both narrow and wide screens—which directly enabled dialing in the optimal perspective for the <strong>Toyurism train table</strong> scene.
+      </li>
+    </ul>
+  </article>
+
+  <!-- Section 4: Origin Story Placeholder -->
+  <article class="card">
+    <h3>📖 Origin Story: Why I Built VibeOS <em>(Coming Soon)</em></h3>
+    <p>
+      <em>Drafting note:</em> This section will cover the personal backstory behind VibeOS—how years of tracking UI eras, retro game menus, and digital subcultures sparked the idea to build a playable mockup operating system rather than a traditional portfolio gallery.
+    </p>
+  </article>
+
+  <!-- Bottom Progression -->
+  <nav class="process-bottom-pager" aria-label="Section Pagination">
+    <button type="button" class="btn-retro" hx-get="design-process/taxonomy.html" hx-target="closest .drawer-output" hx-swap="innerHTML">
+      Next: Taxonomy &amp; Differentiation &rarr;
+    </button>
+  </nav>
+
+</div>

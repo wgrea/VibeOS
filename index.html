@@ -25,8 +25,12 @@
   <!-- Centralized Stylesheet -->
   <!-- Inside <head> of root index.html -->
     <!-- Keeps the style of the page -->
+<!-- Inside <head> of root index.html -->
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="aesthetics/styles/index.css">
+<link rel="stylesheet" href="css/ux-priority/ux-priority.css">
+<link rel="stylesheet" href="css/design-process/design-process.css">
+
 </head>
 <body>
 
@@ -61,23 +65,24 @@
   </div>
 
 <!-- Inside index.html <section class="os-workspace"> -->
-  <!-- 3. UX/DX Priority -->
-  <div class="nav-item">
-    <button 
-      class="vibe-btn btn-purple"
-      hx-get="uxpriority.html"
-      hx-target="next .drawer-output"
-      hx-swap="innerHTML">
-      UX/DX Priority
-    </button>
-    <div class="drawer-output"></div>
-  </div>
+<!-- 3. UX/DX Priority -->
+<div class="nav-item">
+  <button 
+    class="vibe-btn btn-purple"
+    hx-get="ux-priority/index.html"
+    hx-target="next .drawer-output"
+    hx-swap="innerHTML">
+    UX/DX Priority
+  </button>
+  <div class="drawer-output"></div>
+</div>
+
 
   <!-- 5. Design Process (Placed right after UX/DX Priority, not persistent) -->
   <div class="nav-item">
     <button 
       class="vibe-btn btn-doc"
-      hx-get="design-process.html"
+      hx-get="design-process/index.html"
       hx-target="next .drawer-output"
       hx-swap="innerHTML">
       📁 Design Process
@@ -92,16 +97,24 @@
 
 <!-- 2. Load Three.js Controllers from Root. -->
 <script type="module" src="js/aesthetics/controller.js"></script>
+<script type="module" src="js/meta/index.js"></script>
+
 <script>
 const footerNav = document.querySelector('.os-footer-nav');
 
-function syncFooterVisibility() {
-  if (!footerNav) return;
-  const anyWorkspaceOpen = Array.from(
-    document.querySelectorAll('.os-workspace .drawer-output')
-  ).some((drawer) => drawer.innerHTML.trim() !== '');
+function syncWorkspaceFocus() {
+  const navItems = Array.from(document.querySelectorAll('.os-workspace .nav-item'));
+  const activeItem = navItems.find(
+    (item) => item.querySelector('.drawer-output')?.innerHTML.trim() !== ''
+  );
 
-  footerNav.style.display = anyWorkspaceOpen ? 'none' : '';
+  navItems.forEach((item) => {
+    item.style.display = activeItem && item !== activeItem ? 'none' : '';
+  });
+
+  if (footerNav) {
+    footerNav.style.display = activeItem ? 'none' : '';
+  }
 }
 
 document.body.addEventListener('htmx:beforeRequest', (evt) => {
@@ -126,11 +139,11 @@ document.body.addEventListener('htmx:beforeRequest', (evt) => {
       sessionStorage.setItem('vibeos_top_route', route);
       sessionStorage.removeItem('vibeos_sub_route');
     }
-    syncFooterVisibility();
+    syncWorkspaceFocus();
     return;
   }
 
-  // 2. Any nested aesthetic family trigger inside .drawer-output
+  // 2. Any nested trigger inside .drawer-output
   if (triggerEl.closest('.drawer-output')) {
     const subRoute = triggerEl.getAttribute('hx-get') || triggerEl.getAttribute('data-hx-get');
     const familyCard = triggerEl.closest('.family-card') || triggerEl;
@@ -161,16 +174,15 @@ document.body.addEventListener('htmx:beforeRequest', (evt) => {
 let pendingSubRoute = sessionStorage.getItem('vibeos_sub_route');
 
 document.body.addEventListener('htmx:afterSettle', () => {
-  syncFooterVisibility();
+  syncWorkspaceFocus();
 
-  // Wait until HTMX has fully settled and bound events on the newly loaded aesthetics/index.html
   if (pendingSubRoute) {
     const subBtn = document.querySelector(
       `.drawer-output [hx-get="${pendingSubRoute}"], .drawer-output [data-hx-get="${pendingSubRoute}"]`
     );
     if (subBtn) {
       pendingSubRoute = null;
-      subBtn.click(); // Native .click() triggers both HTMX and any custom JS listeners
+      subBtn.click();
     }
   }
 });
@@ -187,6 +199,7 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 });
 </script>
+
 
 </body>
 </html>

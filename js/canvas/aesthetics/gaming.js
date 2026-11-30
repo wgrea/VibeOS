@@ -7,6 +7,7 @@ import { createViceCity } from '../../aesthetics/gaming/vice-city.js';
 import { createSanAndreas } from '../../aesthetics/gaming/san-andreas.js';
 import { createPhysicalMedia } from '../../aesthetics/gaming/physical-media.js';
 import { create2019Ambience } from '../../aesthetics/gaming/2019-ambience.js';
+import { createLibertyCore } from '../../aesthetics/gaming/liberty-core.js';
 
 createExperienceViewer({
   containerId: 'gaming-canvas-container',
@@ -14,11 +15,13 @@ createExperienceViewer({
   eraFactories: {
     'neo-geo-street': createNeoGeoStreet,
     '2000s-fps': create2000sFps,
-        'vice-city': createViceCity,
+    'vice-city': createViceCity,
     'san-andreas': createSanAndreas,
     'physical-media': createPhysicalMedia,
     '2019-ambience': create2019Ambience,
+    'liberty-core': createLibertyCore,
   },
+
 });
 // --- Gaming Canvas Audio Controller (Scoped Strictly to Gaming) ---
 const ERA_TUNES = {

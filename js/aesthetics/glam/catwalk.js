@@ -201,22 +201,140 @@ export function createCatwalk({ camera, domElement, box }) {
   const flashMat = trackMat(new THREE.PointsMaterial({ color: 0xffffff, size: 0.14, transparent: true, opacity: 0.65 }));
   group.add(new THREE.Points(flashGeo, flashMat));
 
-  return {
+  // --- First-Person Walkthrough Controls (WASD = Move, Arrow Keys + Touch/Drag = Look) ---
+  let yaw = 0;
+  let pitch = 0;
+  let isDragging = false;
+  let prevX = 0;
+  let prevY = 0;
+  let boundEl = null;
+  let lastTime = performance.now();
+
+  const forwardVec = new THREE.Vector3();
+  const rightVec = new THREE.Vector3();
+
+  const onPointerDown = (e) => {
+    isDragging = true;
+    prevX = e.clientX;
+    prevY = e.clientY;
+  };
+
+  const onPointerUp = () => {
+    isDragging = false;
+  };
+
+  const onPointerMove = (e) => {
+    const isLocked = document.pointerLockElement === boundEl;
+    if (!isDragging && !isLocked) return;
+
+    const dx = isLocked ? e.movementX : e.clientX - prevX;
+    const dy = isLocked ? e.movementY : e.clientY - prevY;
+    prevX = e.clientX;
+    prevY = e.clientY;
+
+    yaw -= dx * 0.004;
+    pitch = THREE.MathUtils.clamp(pitch - dy * 0.004, -1.54, 1.54);
+  };
+
+  function getEyeHeight(x) {
+    // Step up onto the raised chrome catwalk (width 2.4 -> |x| <= 1.2)
+    return Math.abs(x) <= 1.2 ? 1.75 : 1.65;
+  }
+
+  function resetCamera(cam = camera) {
+    if (!cam) return;
+    yaw = 0;
+    pitch = 0;
+    cam.position.set(0, 1.75, 4.4);
+    cam.rotation.order = 'YXZ';
+    cam.rotation.set(pitch, yaw, 0);
+  }
+
+  function attachMobileControls(target = domElement) {
+    detachControls();
+    boundEl = target || window;
+    if (boundEl && boundEl.style) {
+      boundEl.style.touchAction = 'none';
+    }
+    boundEl.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerUp);
+    window.addEventListener('pointermove', onPointerMove);
+  }
+
+  function detachControls() {
+    if (boundEl) {
+      boundEl.removeEventListener('pointerdown', onPointerDown);
+      boundEl = null;
+    }
+    window.removeEventListener('pointerup', onPointerUp);
+    window.removeEventListener('pointercancel', onPointerUp);
+    window.removeEventListener('pointermove', onPointerMove);
+    isDragging = false;
+  }
+
+  function updateFirstPerson(keys = {}, cam = camera) {
+    if (!cam) return;
+
+    const now = performance.now();
+    const dt = Math.min((now - lastTime) / 1000, 0.1);
+    lastTime = now;
+
+    // Arrow keys = Look around (matches touch/drag)
+    const lookYaw = (keys['ArrowLeft'] ? 1 : 0) - (keys['ArrowRight'] ? 1 : 0);
+    const lookPitch = (keys['ArrowUp'] ? 1 : 0) - (keys['ArrowDown'] ? 1 : 0);
+    const lookSpeed = 1.9 * dt;
+
+    yaw += lookYaw * lookSpeed;
+    pitch = THREE.MathUtils.clamp(pitch + lookPitch * lookSpeed, -1.54, 1.54);
+
+    cam.rotation.order = 'YXZ';
+    cam.rotation.y = yaw;
+    cam.rotation.x = pitch;
+
+    // WASD = Move around
+    const moveForward = (keys['KeyW'] ? 1 : 0) - (keys['KeyS'] ? 1 : 0);
+    const moveRight = (keys['KeyD'] ? 1 : 0) - (keys['KeyA'] ? 1 : 0);
+
+    if (moveForward !== 0 || moveRight !== 0) {
+      forwardVec.set(-Math.sin(yaw), 0, -Math.cos(yaw)).normalize();
+      rightVec.set(Math.cos(yaw), 0, -Math.sin(yaw)).normalize();
+
+      const moveSpeed = 3.6 * dt;
+      cam.position.addScaledVector(forwardVec, moveForward * moveSpeed);
+      cam.position.addScaledVector(rightVec, moveRight * moveSpeed);
+
+      // Keep inside the velvet ropes/risers and in front of the VIBE // ATELIER backdrop
+      cam.position.x = THREE.MathUtils.clamp(cam.position.x, -2.1, 2.1);
+      cam.position.z = THREE.MathUtils.clamp(cam.position.z, -6.2, 6.5);
+      cam.position.y = getEyeHeight(cam.position.x);
+    }
+  }
+
+
+   return {
     group,
+    isFirstPerson: true,
+    resetCamera,
+    attachMobileControls,
+    detachControls,
+    updateFirstPerson,
     background: 'radial-gradient(circle at 50% 25%, #1a1424 0%, #050508 70%)',
-    description: 'Chrome catwalk, draped velvet stanchions, backlit atelier portal, mirror ball, and runway spots.',
+    description:
+      'Chrome catwalk, draped velvet stanchions, backlit atelier portal, mirror ball, and runway spots — walk the runway with WASD and look around with arrow keys or touch-drag.',
     update(t, bounce, spring) {
       ball.rotation.y = t * 0.4;
       ball.rotation.x = Math.sin(t * 0.3) * 0.15;
       spotA.intensity = 2.4 + Math.sin(t * 2.1) * 0.4;
-      spotB.intensity = 2.4 + Math.cos(t * 1.7) * 0.4;
-      flashMat.opacity = Math.pow(Math.sin(t * 11) * 0.5 + 0.5, 4) * 0.9;
-      group.rotation.z = spring * 0.004;
+      spotB.intensity = 2.4 + Math.cos(t * 2.1) * 0.4;
+      flashMat.opacity = 0.45 + Math.abs(Math.sin(t * 6.5)) * 0.45;
+      group.rotation.z = spring * 0.008;
     },
     dispose() {
-      geometries.forEach((g) => g.dispose());
-      materials.forEach((m) => m.dispose());
-      textures.forEach((tx) => tx.dispose());
+      detachControls();
+      geometries.forEach((g) => g.dispose?.());
+      materials.forEach((m) => m.dispose?.());
+      textures.forEach((tx) => tx.dispose?.());
     },
   };
 }

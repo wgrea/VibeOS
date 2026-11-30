@@ -1,0 +1,66 @@
+<div class="vibeos-window-content design-process-container">
+
+  <!-- Header Section -->
+  <header class="process-header">
+    <div class="process-badge">
+      <span class="process-badge-dot" aria-hidden="true"></span>
+      <span>SYSTEM PROCESS LOG</span>
+    </div>
+    <h2 class="process-title">📊 Taxonomy, Backlog &amp; Differentiation</h2>
+    <div class="process-pipeline-trail">
+      <code>Curation Filter</code> ➔ <code>Public Staging</code> ➔ <code>Interactive WebGL Primitives</code>
+    </div>
+
+    <nav class="pipeline-nav" aria-label="Design Process Navigation">
+      <button type="button" class="btn-retro" hx-get="design-process/index.html" hx-target="closest .drawer-output" hx-swap="innerHTML">
+        🎨 Vision &amp; Prototyping
+      </button>
+      <button type="button" class="btn-retro is-active" hx-get="design-process/taxonomy.html" hx-target="closest .drawer-output" hx-swap="innerHTML">
+        📊 Taxonomy &amp; Differentiation
+      </button>
+      <button type="button" class="btn-retro" hx-get="design-process/os-architecture.html" hx-target="closest .drawer-output" hx-swap="innerHTML">
+        ⚙️ Under the Hood (OS &amp; CS)
+      </button>
+    </nav>
+  </header>
+
+  <!-- Section 1: Aesthetic Cohesion vs. Genre Noise -->
+  <article class="card">
+    <h3>🧭 Aesthetic Cohesion vs. Broad Genre Noise</h3>
+    <ul>
+      <li>
+        <strong>Sensory Specificity:</strong> A true aesthetic delivers a distinct sensory mood, color grammar, and tactile feel—whereas broad musical or cultural genres alone lack enough visual specificity to create an unmistakable "vibe."
+      </li>
+      <li>
+        <strong>Why the Backlog is Visible:</strong> Keeping <code>aesthetics/staging.html</code> accessible lets visitors and recruiters see the curation filter in action—how raw concepts are evaluated, grouped into families, and graduated into interactive prototypes.
+      </li>
+    </ul>
+  </article>
+
+  <!-- Section 2: Differentiation from Static Galleries -->
+  <article class="card">
+    <h3>🚀 How VibeOS Stands Out from Static Aesthetic Galleries</h3>
+    <ul>
+      <li>
+        <strong>Interactive 3D Primitives over Static Moodboards:</strong> Instead of passive image grids, every sub-aesthetic is expressed through live WebGL geometry, custom lighting, and interactive camera controls.
+      </li>
+      <li>
+        <strong>Real-Time Parameterization:</strong> Interactive workspaces like the <em>Outfit &amp; Material Lab</em> let users manipulate surface shininess, silhouettes, closures, and palettes directly in the browser.
+      </li>
+      <li>
+        <strong>Systems-First Information Architecture:</strong> Built with zero-database static HTML fragments (HTMX) and modular ES factories, pairing clean frontend architecture with expressive visual exploration.
+      </li>
+    </ul>
+  </article>
+
+  <!-- Bottom Progression -->
+  <nav class="process-bottom-pager" aria-label="Section Pagination">
+    <button type="button" class="btn-retro" hx-get="design-process/index.html" hx-target="closest .drawer-output" hx-swap="innerHTML">
+      &larr; Vision &amp; Prototyping
+    </button>
+    <button type="button" class="btn-retro" hx-get="design-process/os-architecture.html" hx-target="closest .drawer-output" hx-swap="innerHTML">
+      Next: Under the Hood (OS &amp; CS) &rarr;
+    </button>
+  </nav>
+
+</div>

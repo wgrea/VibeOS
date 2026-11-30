@@ -1,0 +1,161 @@
+<div class="ux-priority-container">
+
+  <!-- Header Banner -->
+  <header class="ux-banner-card" role="banner">
+    <div class="ux-banner-header">
+      <span class="ux-icon" aria-hidden="true">🚀</span>
+      <h2 class="ux-title">UX/DX Priority: Architectural Tension &amp; Balance</h2>
+    </div>
+    <p class="ux-subtitle">
+      Analyzing how classic, modern, and defunct studios balanced player feel (UX) against hardware constraints and developer tooling (DX)—decades before those acronyms existed.
+    </p>
+    <nav class="ux-subnav" aria-label="UX/DX Priority Navigation">
+      <button type="button" class="ux-nav-link is-active" hx-get="ux-priority/index.html" hx-target="closest .drawer-output" hx-swap="innerHTML">Overview &amp; Matrix</button>
+      <button type="button" class="ux-nav-link" hx-get="ux-priority/arcade-pioneers.html" hx-target="closest .drawer-output" hx-swap="innerHTML">Arcade Pioneers</button>
+      <button type="button" class="ux-nav-link" hx-get="ux-priority/console-architects.html" hx-target="closest .drawer-output" hx-swap="innerHTML">Console &amp; Chip Architects</button>
+    </nav>
+  </header>
+
+  <!-- Section I: The Historical Trade-Off Matrix -->
+  <section class="ux-section" aria-labelledby="matrix-heading">
+    <h3 id="matrix-heading" class="ux-section-title">I. The Historical Trade-Off Matrix</h3>
+    <p class="ux-section-desc">
+      Before standardized engines, every custom arcade board or cartridge mapper forced an architectural choice between developer velocity and player immediacy.
+    </p>
+
+    <div class="ux-table-wrapper">
+      <table class="ux-matrix-table">
+        <thead>
+          <tr>
+            <th>Studio / Group</th>
+            <th>Status</th>
+            <th>The Ratio</th>
+            <th>Architectural Mechanism</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="studio-name">Atari</td>
+            <td>Historical / Split</td>
+            <td><span class="ratio-badge ratio-ux">UX &gt; DX</span></td>
+            <td>Wired gameplay rules into discrete TTL logic gates with zero CPU abstraction for instant analog feedback.</td>
+          </tr>
+          <tr>
+            <td class="studio-name">Nintendo</td>
+            <td>Active</td>
+            <td><span class="ratio-badge ratio-ux">UX &gt; DX</span></td>
+            <td>Endured strict assembly limits and custom cartridge chips to guarantee zero-latency controls and tactile physics.</td>
+          </tr>
+          <tr>
+            <td class="studio-name">Taito</td>
+            <td>Subsidiary</td>
+            <td><span class="ratio-badge ratio-ux">UX &gt; DX</span></td>
+            <td>Tuned bespoke arcade sound and display hardware around escalating audio tension and screen readability.</td>
+          </tr>
+          <tr>
+            <td class="studio-name">Namco</td>
+            <td>Merged</td>
+            <td><span class="ratio-badge ratio-ux">UX &gt; DX</span></td>
+            <td>Designed custom sprite/tile boards around specific spatial game loops and immediate visual feedback.</td>
+          </tr>
+          <tr>
+            <td class="studio-name">Compile</td>
+            <td>Defunct</td>
+            <td><span class="ratio-badge ratio-ux">UX &gt; DX</span></td>
+            <td>Reused core puzzle/shooter engines while obsessing over snappy menus and instant-restart pacing.</td>
+          </tr>
+          <tr>
+            <td class="studio-name">Hudson Soft</td>
+            <td>Defunct</td>
+            <td><span class="ratio-badge ratio-balanced">UX = DX</span></td>
+            <td>Co-engineered the PC Engine chipset and HuCard format to pair clean dev pipelines with plug-and-play speed.</td>
+          </tr>
+          <tr>
+            <td class="studio-name">Sunsoft</td>
+            <td>Active</td>
+            <td><span class="ratio-badge ratio-balanced">UX = DX</span></td>
+            <td>Built custom NES memory mappers and DPCM bass drivers to elevate 8-bit audio and parallax scrolling.</td>
+          </tr>
+          <tr>
+            <td class="studio-name">Capcom</td>
+            <td>Active</td>
+            <td><span class="ratio-badge ratio-balanced">UX = DX</span></td>
+            <td>Standardized CPS arcade boards and reusable hitbox engines for rapid dev iteration and frame-accurate play.</td>
+          </tr>
+          <tr>
+            <td class="studio-name">Humongous Ent.</td>
+            <td>Defunct</td>
+            <td><span class="ratio-badge ratio-balanced">UX = DX</span></td>
+            <td>Adapted the SCUMM scripting engine so artists built worlds rapidly while kids got friction-free exploration.</td>
+          </tr>
+          <tr>
+            <td class="studio-name">Sega</td>
+            <td>Active</td>
+            <td><span class="ratio-badge ratio-dx">DX &gt; UX</span></td>
+            <td>Built modular arcade boards (System 16, Model 2) for high-speed hardware throughput and fast multi-porting.</td>
+          </tr>
+          <tr>
+            <td class="studio-name">Konami</td>
+            <td>Active</td>
+            <td><span class="ratio-badge ratio-dx">DX &gt; UX</span></td>
+            <td>Standardized sound drivers and engine templates across teams to ship high-volume multi-platform titles.</td>
+          </tr>
+          <tr>
+            <td class="studio-name">Jaleco</td>
+            <td>Defunct</td>
+            <td><span class="ratio-badge ratio-dx">DX &gt; UX</span></td>
+            <td>Relied on cost-effective, standardized arcade PCBs (Mega System 1) for fast small-team production.</td>
+          </tr>
+          <tr>
+            <td class="studio-name">Data East</td>
+            <td>Defunct</td>
+            <td><span class="ratio-badge ratio-dx">DX &gt; UX</span></td>
+            <td>Iterated rapidly on off-the-shelf arcade hardware to ship experimental titles with minimal UI overhead.</td>
+          </tr>
+          <tr>
+            <td class="studio-name">Treasure</td>
+            <td>Active (Small)</td>
+            <td><span class="ratio-badge ratio-dx">DX &gt; UX</span></td>
+            <td>Pushed console CPUs with low-level assembly and multi-jointed sprite math over gentle player onboarding.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section II: Deep-Dive Directory Cards -->
+  <section class="ux-section" aria-labelledby="directory-heading">
+    <h3 id="directory-heading" class="ux-section-title">II. Studio UX Philosophies &amp; Mechanical DNA</h3>
+    <div class="studio-grid">
+      <article class="studio-card">
+        <div class="card-badge ratio-ux">Coin-Op &amp; Discrete Logic</div>
+        <h4>Arcade Pioneers</h4>
+        <p>
+          How <strong>Atari</strong>, <strong>Taito</strong>, <strong>Namco</strong>, <strong>Jaleco</strong>, and <strong>Data East</strong> engineered coin-op cabinets around attract-mode readability, cabinet ergonomics, and PCB standardization.
+        </p>
+        <button type="button" class="card-link-btn" hx-get="ux-priority/arcade-pioneers.html" hx-target="closest .drawer-output" hx-swap="innerHTML">Explore Arcade Pioneers &rarr;</button>
+      </article>
+
+      <article class="studio-card">
+        <div class="card-badge ratio-balanced">Silicon &amp; Custom Mappers</div>
+        <h4>Console &amp; Chip Architects</h4>
+        <p>
+          How <strong>Nintendo</strong>, <strong>Sega</strong>, <strong>Hudson Soft</strong>, <strong>Sunsoft</strong>, <strong>Capcom</strong>, and smaller groups like <strong>Treasure</strong> bent cartridge hardware and scripting tools to their will.
+        </p>
+        <button type="button" class="card-link-btn" hx-get="ux-priority/console-architects.html" hx-target="closest .drawer-output" hx-swap="innerHTML">Explore Console Architects &rarr;</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- Company Usage Policy -->
+  <footer class="ux-policy-notice" role="contentinfo">
+    <h3>Company &amp; Trademark Usage Policy</h3>
+    <p>
+      All company names, hardware architectures, and software titles referenced across these pages (including Atari, Nintendo, Sega, Hudson Soft, Taito, Jaleco, Sunsoft, Capcom, Konami, Namco, Treasure, Compile, Data East, and Humongous Entertainment) are trademarks or registered trademarks of their respective owners.
+    </p>
+    <p>
+      VibeOS is an independent, non-commercial portfolio and educational case study. Studio classifications (UX vs. DX) represent historical software and hardware engineering analysis and are not affiliated with, endorsed by, or sponsored by any listed organization.
+    </p>
+  </footer>
+
+</div>

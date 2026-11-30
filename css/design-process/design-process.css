@@ -1,0 +1,254 @@
+/* ==========================================================================
+   VibeOS: Design Process & Architecture Component Styles
+   Path: css/components/design-process.css
+   ========================================================================== */
+
+.design-process-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg, 1.5rem);
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3.5rem;
+  color: var(--text-main, #f4f6fb);
+  text-align: left;
+}
+
+/* Header & Pipeline Trail */
+.process-header {
+  border-bottom: 2px dashed var(--neon-pink, #ff007f);
+  padding-bottom: var(--spacing-md, 1rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs, 0.5rem);
+}
+
+.process-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--spacing-xs, 0.5rem);
+  background: rgba(255, 0, 127, 0.15);
+  border: 1px solid var(--neon-pink, #ff007f);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill, 999px);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-main, #f4f6fb);
+  letter-spacing: 0.04em;
+}
+
+.process-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--neon-cyan, #00f0ff);
+  box-shadow: 0 0 8px var(--neon-cyan, #00f0ff);
+}
+
+.process-title {
+  margin: var(--spacing-xs, 0.4rem) 0 0;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  color: var(--neon-pink, #ff007f);
+  letter-spacing: 1px;
+}
+
+.process-pipeline-trail {
+  color: var(--text-muted, #9aa5be);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.process-pipeline-trail code,
+.design-process-container p code,
+.design-process-container li code {
+  background: rgba(0, 240, 255, 0.1);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  color: var(--neon-cyan, #00f0ff);
+  padding: 0.12rem 0.4rem;
+  border-radius: 5px;
+  font-size: 0.88em;
+}
+
+/* Sub-Page Navigation & Bottom Pagination */
+.pipeline-nav,
+.process-bottom-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-sm, 0.75rem);
+  margin-top: var(--spacing-sm, 0.75rem);
+}
+
+.process-bottom-pager {
+  justify-content: space-between;
+  padding-top: var(--spacing-md, 1rem);
+  border-top: 1px solid var(--border-outer, #2d284d);
+}
+
+.pipeline-nav .btn-retro.is-active,
+.pipeline-nav .btn-retro.active {
+  border-color: var(--neon-pink, #ff007f);
+  background: rgba(255, 0, 127, 0.18);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(255, 0, 127, 0.3);
+}
+
+/* Cards & Subcards */
+.design-process-container .card {
+  background: var(--bg-card, #181628);
+  border: 1px solid var(--border-outer, #2d284d);
+  border-radius: var(--radius-box, 16px);
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.design-process-container .card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #ffffff;
+}
+
+.design-process-container .card p,
+.design-process-container .card li {
+  margin: 0;
+  line-height: 1.65;
+  color: var(--text-muted, #b4bdd4);
+  font-size: 0.96rem;
+}
+
+.design-process-container .card ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.design-process-container .card strong {
+  color: #ffffff;
+}
+
+/* Grid & Nested Subcards (OS Architecture) */
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--spacing-md, 1rem);
+}
+
+.process-subcard {
+  background: rgba(12, 11, 22, 0.65);
+  border: 1px solid var(--border-outer, #2d284d);
+  border-radius: 12px;
+  padding: 1.15rem;
+}
+
+.process-subcard h4,
+.concept-block h4 {
+  margin: 0 0 0.4rem;
+  font-size: 1.02rem;
+  color: var(--neon-pink, #ff007f);
+}
+
+.concept-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+}
+
+.concept-block + .concept-block {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 1rem;
+}
+
+/* Code Snippet Block */
+.process-code-block {
+  margin: 0.4rem 0 0;
+  background: var(--bg-dark, #0d0c18);
+  border: 1px solid var(--border-outer, #2d284d);
+  padding: var(--spacing-sm, 0.85rem);
+  color: var(--neon-green, #39ff14);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  border-radius: var(--radius-box, 12px);
+  overflow-x: auto;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 640px) {
+  .design-process-container {
+    padding: 1rem 0.85rem 2.5rem;
+  }
+
+  .process-bottom-pager {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* Three.js OS Fundamentals Mini-Viewports */
+.os-three-viewport {
+  width: 100%;
+  height: 180px;
+  border-radius: 10px;
+  border: 1px solid var(--border-outer, #2d284d);
+  background: radial-gradient(circle at center, #181c2e 0%, #0a0c14 100%);
+  overflow: hidden;
+  position: relative;
+}
+
+.os-three-viewport canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Low-Level Noise Toggle Header & Callout */
+.os-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.os-card-top h4 {
+  margin: 0;
+}
+
+.btn-noise-toggle {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 159, 28, 0.45);
+  background: rgba(255, 159, 28, 0.1);
+  color: var(--neon-orange, #ff9f1c);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-noise-toggle:hover,
+.btn-noise-toggle:focus-visible {
+  background: rgba(255, 159, 28, 0.22);
+  border-color: var(--neon-orange, #ff9f1c);
+}
+
+.btn-noise-toggle[aria-pressed="true"] {
+  background: rgba(255, 0, 127, 0.2);
+  border-color: var(--neon-pink, #ff007f);
+  color: #ffffff;
+}
+
+.os-noise-note {
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border-left: 3px solid var(--neon-orange, #ff9f1c);
+  background: rgba(255, 159, 28, 0.08);
+  font-size: 0.85rem !important;
+  color: #ffd699 !important;
+}

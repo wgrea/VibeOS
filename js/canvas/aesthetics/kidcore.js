@@ -30,6 +30,7 @@ createExperienceViewer({
 // --- Kidcore Canvas Audio Controller (Scoped Strictly to Kidcore) ---
 const KIDCORE_TUNES = {
   toyurism: '/tunes/toyurism.mp3',
+  kawaii: '/tunes/kawaii.mp3',
 };
 
 if (!window.__vibeAudio) {

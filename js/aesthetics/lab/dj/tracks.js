@@ -25,6 +25,21 @@ export const TRACKS = [
     locationLabel: 'Kidcore / Toyurism',
     jukeboxOnly: false
   },
+        {
+    id: 'kawaii',
+    title: 'Spring In Japan',
+    src: './tunes/kawaii.mp3',
+    location: 'kidcore',
+    locationLabel: 'Kidcore / Kawaii',
+    jukeboxOnly: false
+  },
+          {
+    id: 'Jukebox Only',
+    title: 'Spring In Japan (Electro Classical)',
+    src: './tunes/springinjapanelectroclassicaljukeboxonly.mp3',
+    location: 'Jukebox Only',
+    jukeboxOnly: true
+  },
     {
     id: 'poolcore',
     title: 'Sushi',
@@ -33,5 +48,6 @@ export const TRACKS = [
     locationLabel: 'Webcore / Poolcore',
     jukeboxOnly: false
   },
+
 
 ];

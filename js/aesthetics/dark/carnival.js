@@ -4,187 +4,277 @@ import * as THREE from 'three';
 export function createCarnival() {
   const group = new THREE.Group();
 
-  // Materials: Dried-Blood Crimson, Tarnished Brass/Gold, Wrought Iron, Sickly Carnival Lime Glow
+  // Materials: Dried-Blood Crimson, Aged Bone Canvas, Tarnished Gold, Wrought Iron, Eerie Lime Glow
   const crimsonMat = new THREE.MeshStandardMaterial({
-    color: 0x991b1b,
-    roughness: 0.48,
-    metalness: 0.2,
+    color: 0x881337,
+    roughness: 0.55,
+    metalness: 0.15,
+    side: THREE.DoubleSide,
+  });
+
+  const boneCanvasMat = new THREE.MeshStandardMaterial({
+    color: 0xd6cfc2,
+    roughness: 0.72,
+    metalness: 0.05,
+    side: THREE.DoubleSide,
   });
 
   const tarnishedGoldMat = new THREE.MeshStandardMaterial({
     color: 0xd97706,
-    metalness: 0.72,
-    roughness: 0.32,
+    metalness: 0.78,
+    roughness: 0.28,
   });
 
   const ironMat = new THREE.MeshStandardMaterial({
-    color: 0x18181b,
-    metalness: 0.8,
-    roughness: 0.45,
+    color: 0x141418,
+    metalness: 0.85,
+    roughness: 0.42,
   });
 
   const eerieGlowMat = new THREE.MeshStandardMaterial({
     color: 0x84cc16,
     emissive: 0x65a30d,
-    emissiveIntensity: 0.9,
-    roughness: 0.25,
+    emissiveIntensity: 1.15,
+    roughness: 0.2,
   });
 
-  const bulbMat = new THREE.MeshBasicMaterial({
+  const warmBulbMat = new THREE.MeshStandardMaterial({
     color: 0xfef08a,
+    emissive: 0xf59e0b,
+    emissiveIntensity: 1.4,
+    roughness: 0.2,
   });
 
-  // 1. Grounded A-Frame Support Tower & Dark Midway Base
-  const baseGroup = new THREE.Group();
-  baseGroup.position.y = -0.15;
+  // Lighting so striped canvas and gold hardware pop cleanly
+  const ambientLight = new THREE.AmbientLight(0x2e1065, 0.9);
+  group.add(ambientLight);
 
-  const platform = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.95, 1.05, 0.08, 24),
+  const ringSpotlight = new THREE.PointLight(0xfde68a, 3.2, 6, 1.5);
+  ringSpotlight.position.set(0, 0.65, 0.2);
+  group.add(ringSpotlight);
+
+  const eerieUnderlight = new THREE.PointLight(0x84cc16, 2.2, 4.5, 1.6);
+  eerieUnderlight.position.set(0, -0.55, 0);
+  group.add(eerieUnderlight);
+
+  // 1. Raised Circus Performance Ring (Center Stage)
+  const ringBase = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.18, 1.26, 0.14, 32),
     ironMat
   );
-  platform.position.y = -0.92;
-  baseGroup.add(platform);
+  ringBase.position.y = -0.98;
+  group.add(ringBase);
 
-  const legGeo = new THREE.CylinderGeometry(0.035, 0.045, 1.15, 10);
-  const legConfigs = [
-    { x: -0.34, z: 0.22, rotZ: -0.3 },
-    { x: 0.34, z: 0.22, rotZ: 0.3 },
-    { x: -0.34, z: -0.22, rotZ: -0.3 },
-    { x: 0.34, z: -0.22, rotZ: 0.3 },
-  ];
-
-  legConfigs.forEach((cfg) => {
-    const leg = new THREE.Mesh(legGeo, ironMat);
-    leg.position.set(cfg.x, -0.42, cfg.z);
-    leg.rotation.z = cfg.rotZ;
-    baseGroup.add(leg);
-  });
-
-  // Central axle bar connecting front and back A-frames
-  const axle = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.05, 0.05, 0.56, 14),
+  // Tarnished Gold Ring Curb
+  const ringCurb = new THREE.Mesh(
+    new THREE.TorusGeometry(1.18, 0.038, 12, 48),
     tarnishedGoldMat
   );
-  axle.rotation.x = Math.PI / 2;
-  axle.position.y = 0.08;
-  baseGroup.add(axle);
+  ringCurb.rotation.x = Math.PI / 2;
+  ringCurb.position.y = -0.91;
+  group.add(ringCurb);
 
-  group.add(baseGroup);
-
-  // 2. Creaking Haunted Ferris Wheel Assembly
-  const wheel = new THREE.Group();
-  wheel.position.y = 0.08;
-
-  // Dual front/back rims for real 3D depth
-  const rimOffsets = [-0.14, 0.14];
-  rimOffsets.forEach((zOff) => {
-    const outerRim = new THREE.Mesh(
-      new THREE.TorusGeometry(0.84, 0.032, 12, 42),
-      crimsonMat
-    );
-    outerRim.position.z = zOff;
-
-    const innerRim = new THREE.Mesh(
-      new THREE.TorusGeometry(0.44, 0.024, 10, 32),
-      tarnishedGoldMat
-    );
-    innerRim.position.z = zOff;
-
-    wheel.add(outerRim, innerRim);
+  // Striped Circus Ring Floor Discs
+  const floorMat = new THREE.MeshStandardMaterial({
+    color: 0x1f1726,
+    roughness: 0.85,
   });
+  const floorDisc = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.14, 1.14, 0.02, 32),
+    floorMat
+  );
+  floorDisc.position.y = -0.905;
+  group.add(floorDisc);
 
-  // Glowing cursed marquee center medallion
-  const centerHub = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.18, 0.18, 0.34, 16),
+  const innerRingAccent = new THREE.Mesh(
+    new THREE.TorusGeometry(0.62, 0.015, 8, 36),
     crimsonMat
   );
-  centerHub.rotation.x = Math.PI / 2;
-  wheel.add(centerHub);
+  innerRingAccent.rotation.x = Math.PI / 2;
+  innerRingAccent.position.y = -0.892;
+  group.add(innerRingAccent);
 
-  const centerCore = new THREE.Mesh(
-    new THREE.OctahedronGeometry(0.14, 0),
-    eerieGlowMat
-  );
-  centerCore.position.z = 0.18;
-  wheel.add(centerCore);
-
-  // 8 Radial Spokes, Flickering Carnival Bulbs, & Swinging Passenger Gondolas
-  const gondolaCount = 8;
-  const gondolas = [];
-  const bulbs = [];
-  const spokeGeo = new THREE.CylinderGeometry(0.014, 0.014, 1.68, 8);
+  // Chasing Marquee Bulbs Around the Ring Curb
+  const ringBulbs = [];
+  const ringBulbCount = 16;
   const bulbGeo = new THREE.SphereGeometry(0.026, 8, 8);
-
-  for (let i = 0; i < gondolaCount; i++) {
-    const angle = (i / gondolaCount) * Math.PI * 2;
-
-    // Front & back spokes
-    rimOffsets.forEach((zOff) => {
-      const spoke = new THREE.Mesh(spokeGeo, tarnishedGoldMat);
-      spoke.position.z = zOff;
-      spoke.rotation.z = angle;
-      wheel.add(spoke);
-    });
-
-    // Rim carnival light bulb (every other bulb flickers eerie lime vs warm yellow)
-    const bulb = new THREE.Mesh(bulbGeo, i % 2 === 0 ? eerieGlowMat : bulbMat);
-    bulb.position.set(Math.cos(angle) * 0.84, Math.sin(angle) * 0.84, 0.17);
-    wheel.add(bulb);
-    bulbs.push({ mesh: bulb, phase: i * 1.4, isLime: i % 2 === 0 });
-
-    // Hanging passenger gondola pivoted at rim so it stays upright as wheel spins
-    const gondolaPivot = new THREE.Group();
-    gondolaPivot.position.set(Math.cos(angle) * 0.84, Math.sin(angle) * 0.84, 0);
-
-    const hangerBar = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.015, 0.015, 0.28, 8),
-      ironMat
-    );
-    hangerBar.rotation.x = Math.PI / 2;
-
-    const canopy = new THREE.Mesh(
-      new THREE.ConeGeometry(0.13, 0.09, 4),
-      crimsonMat
-    );
-    canopy.position.y = -0.05;
-    canopy.rotation.y = Math.PI / 4;
-
-    const cabin = new THREE.Mesh(
-      new THREE.BoxGeometry(0.16, 0.12, 0.16),
-      i % 2 === 0 ? eerieGlowMat : tarnishedGoldMat
-    );
-    cabin.position.y = -0.14;
-
-    gondolaPivot.add(hangerBar, canopy, cabin);
-    wheel.add(gondolaPivot);
-    gondolas.push({ pivot: gondolaPivot, phase: i * 0.9 });
+  for (let i = 0; i < ringBulbCount; i++) {
+    const a = (i / ringBulbCount) * Math.PI * 2;
+    const isLime = i % 3 === 0;
+    const mat = (isLime ? eerieGlowMat : warmBulbMat).clone();
+    const bulb = new THREE.Mesh(bulbGeo, mat);
+    bulb.position.set(Math.cos(a) * 1.18, -0.87, Math.sin(a) * 1.18);
+    group.add(bulb);
+    ringBulbs.push({ mesh: bulb, mat, index: i, isLime });
   }
 
-  group.add(wheel);
+  // 2. Striped Big Top Tent Canopy & Center Mast
+  const tentGroup = new THREE.Group();
+  tentGroup.position.y = 0.72;
+  group.add(tentGroup);
+
+  // Central King Pole piercing down to the ring
+  const kingPole = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.026, 0.036, 2.25, 12),
+    tarnishedGoldMat
+  );
+  kingPole.position.y = -0.52;
+  tentGroup.add(kingPole);
+
+  // 16 Alternating Crimson & Bone-White Canvas Tent Panels
+  const stripeCount = 16;
+  const coneRadius = 1.32;
+  const coneHeight = 0.68;
+  const wedgeAngle = (Math.PI * 2) / stripeCount;
+
+  for (let i = 0; i < stripeCount; i++) {
+    const thetaStart = i * wedgeAngle;
+    const panelGeo = new THREE.ConeGeometry(
+      coneRadius,
+      coneHeight,
+      1,
+      1,
+      true,
+      thetaStart,
+      wedgeAngle
+    );
+    const panel = new THREE.Mesh(
+      panelGeo,
+      i % 2 === 0 ? crimsonMat : boneCanvasMat
+    );
+    panel.position.y = 0.24;
+    tentGroup.add(panel);
+
+    // Scalloped Valance Flap Hanging from Tent Eave
+    const midAngle = thetaStart + wedgeAngle * 0.5;
+    const flap = new THREE.Mesh(
+      new THREE.CircleGeometry(0.14, 12, Math.PI, Math.PI),
+      i % 2 === 0 ? crimsonMat : boneCanvasMat
+    );
+    flap.position.set(
+      Math.cos(midAngle) * (coneRadius - 0.02),
+      -0.09,
+      Math.sin(midAngle) * (coneRadius - 0.02)
+    );
+    flap.lookAt(0, -0.09, 0);
+    tentGroup.add(flap);
+  }
+
+  // Top Spire & Pennant Flag
+  const finial = new THREE.Mesh(
+    new THREE.SphereGeometry(0.065, 14, 14),
+    tarnishedGoldMat
+  );
+  finial.position.y = 0.61;
+  tentGroup.add(finial);
+
+  const pennantFlag = new THREE.Mesh(
+    new THREE.ConeGeometry(0.055, 0.26, 3),
+    crimsonMat
+  );
+  pennantFlag.rotation.z = -Math.PI / 2;
+  pennantFlag.position.set(0.14, 0.68, 0);
+  tentGroup.add(pennantFlag);
+
+  // 3. Haunted Circus Centerpiece: Levitating Ringmaster Hat, Cane & Cursed Acrobat Hoop
+  const centerpiece = new THREE.Group();
+  centerpiece.position.y = -0.22;
+  group.add(centerpiece);
+
+  // Ringmaster Top Hat
+  const hatGroup = new THREE.Group();
+  const hatBrim = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.24, 0.24, 0.02, 24),
+    ironMat
+  );
+  const hatCrown = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.16, 0.14, 0.24, 24),
+    ironMat
+  );
+  hatCrown.position.y = 0.12;
+  const hatRibbon = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.146, 0.144, 0.045, 24),
+    crimsonMat
+  );
+  hatRibbon.position.y = 0.035;
+  hatGroup.add(hatBrim, hatCrown, hatRibbon);
+  hatGroup.position.set(0, 0.14, 0);
+  hatGroup.rotation.z = 0.16;
+  centerpiece.add(hatGroup);
+
+  // Tilted Cursed Acrobat Ring
+  const acrobatHoop = new THREE.Mesh(
+    new THREE.TorusGeometry(0.46, 0.016, 10, 42),
+    eerieGlowMat
+  );
+  acrobatHoop.rotation.set(0.42, 0.25, 0);
+  centerpiece.add(acrobatHoop);
+
+  // Orbiting Spectral Juggling Pins
+  const pins = [];
+  const pinCount = 4;
+  for (let i = 0; i < pinCount; i++) {
+    const pinPivot = new THREE.Group();
+    const body = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.028, 0.014, 0.18, 10),
+      i % 2 === 0 ? boneCanvasMat : crimsonMat
+    );
+    const neck = new THREE.Mesh(
+      new THREE.SphereGeometry(0.022, 8, 8),
+      tarnishedGoldMat
+    );
+    neck.position.y = 0.1;
+    pinPivot.add(body, neck);
+    centerpiece.add(pinPivot);
+    pins.push({ mesh: pinPivot, angle: (i / pinCount) * Math.PI * 2 });
+  }
 
   return {
     group,
     description:
-      'Rooted in abandoned amusement parks, crooked midways, and sinister circus folklore, Horror Carnival twists nostalgic fairground rides into rusted iron silhouettes, flickering bulbs, and eerie, haunted spectacle.',
-    background: 'radial-gradient(circle at 50% 30%, #450a0a 0%, #1e1b4b 60%, #090d16 100%)',
+      'Rooted in crooked Big Tops, striped canvas midways, and sinister circus folklore, Horror Carnival twists nostalgic ringmaster spectacle into haunted acrobatics, chasing marquee bulbs, and uncanny showmanship.',
+    background: 'radial-gradient(circle at 50% 28%, #4c0519 0%, #1e1b4b 58%, #090d16 100%)',
     update(t, bounce, spring) {
-      // Unsteady, rusted-gear rotation with subtle mechanical hitching
-      const wheelAngle = t * 0.42 + Math.sin(t * 2.4) * 0.09;
-      wheel.rotation.z = wheelAngle;
+      // Slow circus-ring turntable rotation
+      group.rotation.y = t * 0.28;
 
-      // Gentle overall stage sway
-      group.rotation.y = Math.sin(t * 0.55) * 0.22;
+      // Pennant flag fluttering atop the Big Top
+      pennantFlag.rotation.y = Math.sin(t * 5.2) * 0.25;
 
-      // Counter-rotate gondolas so gravity keeps them hanging downward + creaking sway
-      gondolas.forEach((g) => {
-        g.pivot.rotation.z = -wheelAngle + Math.sin(t * 3.1 + g.phase) * 0.12;
+      // Levitating Ringmaster hat bob & eerie tilt
+      hatGroup.position.y = 0.14 + Math.sin(t * 1.9) * 0.045 - bounce * 0.2;
+      hatGroup.rotation.y = -t * 0.6;
+      hatGroup.rotation.z = 0.16 + Math.sin(t * 1.4) * 0.08;
+
+      // Acrobat hoop slow gyroscopic tilt
+      acrobatHoop.rotation.z = t * 0.45;
+      acrobatHoop.rotation.x = 0.42 + Math.sin(t * 1.1) * 0.15;
+
+      // Juggling pins orbiting and tumbling around the ring
+      pins.forEach((p, idx) => {
+        const a = p.angle + t * 1.35;
+        p.mesh.position.set(
+          Math.cos(a) * 0.68,
+          Math.sin(t * 2.6 + idx * 1.5) * 0.16,
+          Math.sin(a) * 0.68
+        );
+        p.mesh.rotation.x = t * 3.4 + idx;
+        p.mesh.rotation.z = t * 2.2;
       });
 
-      // Sickly carnival bulb flicker
-      const pulse = 0.65 + Math.sin(t * 7.5) * 0.35;
-      eerieGlowMat.emissiveIntensity = pulse;
+      // Chasing marquee bulbs around the circus ring curb
+      const chaseIndex = Math.floor(t * 8) % ringBulbCount;
+      ringBulbs.forEach((b) => {
+        const isLit =
+          b.index === chaseIndex ||
+          b.index === (chaseIndex + 8) % ringBulbCount;
+        b.mat.emissiveIntensity = isLit ? 2.4 : 0.45;
+      });
 
-      group.scale.setScalar(1 + spring * 0.26);
+      // Sickly green underlight pulse
+      eerieGlowMat.emissiveIntensity = 0.95 + Math.sin(t * 4.5) * 0.35;
+
+      group.scale.setScalar(1 + spring * 0.24);
     },
   };
 }

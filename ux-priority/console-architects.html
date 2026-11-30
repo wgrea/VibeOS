@@ -1,0 +1,118 @@
+<div class="ux-priority-container">
+
+  <!-- Header Banner -->
+  <header class="ux-banner-card" role="banner">
+    <div class="ux-banner-header">
+      <span class="ux-icon" aria-hidden="true">💾</span>
+      <h2 class="ux-title">Console &amp; Chip Architects: Silicon &amp; Tooling</h2>
+    </div>
+    <p class="ux-subtitle">
+      How console makers, third-party chip designers, and smaller specialized teams balanced low-level assembly friction against player delight.
+    </p>
+    <nav class="ux-subnav" aria-label="UX/DX Priority Navigation">
+      <button type="button" class="ux-nav-link" hx-get="ux-priority/index.html" hx-target="closest .drawer-output" hx-swap="innerHTML">Overview &amp; Matrix</button>
+      <button type="button" class="ux-nav-link" hx-get="ux-priority/arcade-pioneers.html" hx-target="closest .drawer-output" hx-swap="innerHTML">Arcade Pioneers</button>
+      <button type="button" class="ux-nav-link is-active" hx-get="ux-priority/console-architects.html" hx-target="closest .drawer-output" hx-swap="innerHTML">Console &amp; Chip Architects</button>
+    </nav>
+  </header>
+
+  <!-- Studio Breakdowns -->
+  <section class="ux-section" aria-labelledby="console-studios-heading">
+    <h3 id="console-studios-heading" class="ux-section-title">I. Home Hardware &amp; Custom Tooling Profiles</h3>
+    <div class="studio-grid">
+
+      <article class="studio-card">
+        <div class="card-header-row">
+          <h4>Nintendo</h4>
+          <span class="ratio-badge ratio-ux">UX &gt; DX</span>
+        </div>
+        <p class="studio-meta">Philosophy: Custom Silicon for Tactile Feel</p>
+        <p>
+          Nintendo routinely absorbed steep engineering complexity—developing custom cartridge chips (MMC3, Super FX) and tight assembly routines—to shield players from loading screens, input lag, or confusing menus. Every architectural decision served immediate physical responsiveness.
+        </p>
+      </article>
+
+      <article class="studio-card">
+        <div class="card-header-row">
+          <h4>Hudson Soft</h4>
+          <span class="ratio-badge ratio-balanced">UX = DX</span>
+        </div>
+        <p class="studio-meta">Status: Defunct (2012) &bull; PC Engine &amp; HuCard Co-Architect</p>
+        <p>
+          Unlike typical third-party studios, Hudson Soft designed the custom 16-bit graphics/sound chipset behind NEC's <strong>PC Engine (TurboGrafx-16)</strong> and the credit-card-sized <strong>HuCard</strong>. They built clean, developer-friendly C and assembly toolchains (DX) that translated directly into zero-load, arcade-accurate home experiences (UX) for titles like <em>Bomberman</em>.
+        </p>
+      </article>
+
+      <article class="studio-card">
+        <div class="card-header-row">
+          <h4>Sunsoft</h4>
+          <span class="ratio-badge ratio-balanced">UX = DX</span>
+        </div>
+        <p class="studio-meta">Philosophy: Custom Memory Mappers &amp; Audio Drivers</p>
+        <p>
+          Sunsoft invested heavily in internal hardware tooling—designing custom NES memory mappers (FME-7) and bespoke DPCM bass-channel audio drivers. By upgrading their own development capabilities (DX), their small teams achieved rich multi-layer parallax and signature soundtracks (UX) that stock 8-bit hardware couldn't produce.
+        </p>
+      </article>
+
+      <article class="studio-card">
+        <div class="card-header-row">
+          <h4>Sega</h4>
+          <span class="ratio-badge ratio-dx">DX &gt; UX</span>
+        </div>
+        <p class="studio-meta">Philosophy: Hardware Velocity &amp; Multi-Chip Power</p>
+        <p>
+          Sega engineered hardware around raw throughput and architectural flexibility—from the Mega Drive's dual-CPU setup to the Saturn's twin SH-2 processors. While complex architectures challenged outside developers, Sega's internal arcade divisions leveraged shared board ecosystems to port high-speed 3D experiences home at breakneck speed.
+        </p>
+      </article>
+
+      <article class="studio-card">
+        <div class="card-header-row">
+          <h4>Capcom &amp; Konami</h4>
+          <span class="ratio-badge ratio-balanced">UX = DX</span>
+        </div>
+        <p class="studio-meta">Philosophy: Standardized Engines &amp; Sound Drivers</p>
+        <p>
+          Capcom's CPS boards and Konami's custom VRC mappers and SCC sound chips established modular internal frameworks. Standardized sprite pipelines and audio drivers gave developers predictable tools (DX) while delivering razor-sharp hitboxes and iconic audio clarity (UX).
+        </p>
+      </article>
+
+      <article class="studio-card">
+        <div class="card-header-row">
+          <h4>Treasure &amp; Compile</h4>
+          <span class="ratio-badge ratio-dx">DX &gt; UX</span>
+        </div>
+        <p class="studio-meta">Smaller Specialized Teams (Compile Defunct 2003)</p>
+        <p>
+          <strong>Treasure</strong> pushed 16-bit assembly to its limits with multi-jointed boss sprites and dense particle math, prioritizing raw technical craft over gentle onboarding. Meanwhile, <strong>Compile</strong> built ultra-responsive puzzle loops (<em>Puyo Puyo</em>) on lean, reusable codebases that maximized input snappy-ness.
+        </p>
+      </article>
+
+      <article class="studio-card">
+        <div class="card-header-row">
+          <h4>Humongous Entertainment</h4>
+          <span class="ratio-badge ratio-balanced">UX = DX</span>
+        </div>
+        <p class="studio-meta">Status: Defunct (2006) &bull; SCUMM Engine Adaptation</p>
+        <p>
+          Founded by LucasArts veterans, Humongous adapted the <strong>SCUMM</strong> scripting system so animators and writers could assemble interactive worlds without touching low-level C code (DX). That tooling efficiency enabled dense clickable hotspots and zero-text-barrier navigation for young players (UX).
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Bottom Page Progression -->
+  <nav class="ux-bottom-pager" aria-label="Section Pagination">
+    <button type="button" class="ux-nav-link" hx-get="ux-priority/arcade-pioneers.html" hx-target="closest .drawer-output" hx-swap="innerHTML">&larr; Arcade Pioneers</button>
+    <button type="button" class="ux-nav-link" hx-get="ux-priority/index.html" hx-target="closest .drawer-output" hx-swap="innerHTML">Back to Overview &amp; Matrix</button>
+  </nav>
+
+  <!-- Company Usage Policy -->
+  <footer class="ux-policy-notice" role="contentinfo">
+    <h3>Company &amp; Trademark Usage Policy</h3>
+    <p>
+      All company names, hardware architectures, and software titles referenced on this page are trademarks of their respective owners. Presented strictly for historical and educational analysis within the VibeOS portfolio case study.
+    </p>
+  </footer>
+
+</div>

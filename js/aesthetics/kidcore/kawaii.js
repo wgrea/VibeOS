@@ -4,24 +4,33 @@ import * as THREE from 'three';
 export function createKawaii() {
   const group = new THREE.Group();
 
-  // Shared Materials
-  const pastelPink = new THREE.MeshPhysicalMaterial({ color: 0xf9a8d4, roughness: 0.25, clearcoat: 0.65 });
-  const puffPink = new THREE.MeshPhysicalMaterial({ color: 0xf472b6, roughness: 0.28, clearcoat: 0.55 });
-  const creamMat = new THREE.MeshPhysicalMaterial({ color: 0xfffbeb, roughness: 0.3, clearcoat: 0.4 });
-  const ribbonMat = new THREE.MeshPhysicalMaterial({ color: 0xf43f5e, roughness: 0.2, clearcoat: 0.8 });
-  const shoeRedMat = new THREE.MeshPhysicalMaterial({ color: 0xe11d48, roughness: 0.25, clearcoat: 0.7 });
-  const yellowMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.28 });
-  const tealMat = new THREE.MeshPhysicalMaterial({ color: 0x2dd4bf, roughness: 0.28, clearcoat: 0.6 });
-  const robotBlueMat = new THREE.MeshPhysicalMaterial({ color: 0x0ea5e9, roughness: 0.25, clearcoat: 0.7 });
-  const peachMat = new THREE.MeshPhysicalMaterial({ color: 0xfed7aa, roughness: 0.35, clearcoat: 0.35 });
-  const lavenderMat = new THREE.MeshPhysicalMaterial({ color: 0xc4b5fd, roughness: 0.3, clearcoat: 0.45 });
-  const mintGrassMat = new THREE.MeshPhysicalMaterial({ color: 0x86efac, roughness: 0.45, clearcoat: 0.2 });
-  const roadMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.6 });
-  const cloudMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.35, clearcoat: 0.3 });
-  const inkBlackMat = new THREE.MeshBasicMaterial({ color: 0x1e1b4b });
+  // Soft, matte kawaii materials (squishy vinyl, plush felt, and pastel clay)
+  const makeKawaiiMat = (hex, roughness = 0.82, emissiveIntensity = 0.06) =>
+    new THREE.MeshStandardMaterial({
+      color: hex,
+      roughness,
+      metalness: 0.0,
+      emissive: hex,
+      emissiveIntensity,
+    });
+
+  const pastelPink = makeKawaiiMat(0xf9a8d4, 0.85, 0.08);
+  const puffPink = makeKawaiiMat(0xf472b6, 0.84, 0.07);
+  const creamMat = makeKawaiiMat(0xfffbeb, 0.86, 0.08);
+  const ribbonMat = makeKawaiiMat(0xfb7185, 0.78, 0.06);
+  const shoeRedMat = makeKawaiiMat(0xf43f5e, 0.78, 0.05);
+  const yellowMat = makeKawaiiMat(0xfde047, 0.8, 0.08);
+  const tealMat = makeKawaiiMat(0x5eead4, 0.82, 0.07);
+  const robotBlueMat = makeKawaiiMat(0x38bdf8, 0.8, 0.07);
+  const peachMat = makeKawaiiMat(0xfed7aa, 0.86, 0.06);
+  const lavenderMat = makeKawaiiMat(0xc4b5fd, 0.84, 0.07);
+  const mintGrassMat = makeKawaiiMat(0x86efac, 0.92, 0.05);
+  const roadMat = makeKawaiiMat(0xcbd5e1, 0.9, 0.03);
+  const cloudMat = makeKawaiiMat(0xffffff, 0.95, 0.12);
+  const inkBlackMat = new THREE.MeshBasicMaterial({ color: 0x312e81 });
   const whiteMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
 
-  // 1. Buddy #1: Cream Cat Mascot (same chibi scale as the rest of the circle)
+  // 1. Buddy #1: Cream Cat Mascot
   const catBuddy = new THREE.Group();
   const catHead = new THREE.Mesh(new THREE.SphereGeometry(0.22, 22, 22), creamMat);
   catHead.scale.set(1.15, 0.95, 0.95);
@@ -64,7 +73,7 @@ export function createKawaii() {
 
   catBuddy.add(catHead, leftEar, rightEar, nose, bowGroup);
 
-  // 2. Buddy #2: Pink Puffball (Kirby-inspired)
+  // 2. Buddy #2: Pink Puffball
   const puffball = new THREE.Group();
   const puffBody = new THREE.Mesh(new THREE.SphereGeometry(0.21, 20, 20), puffPink);
   const armGeo = new THREE.SphereGeometry(0.07, 12, 12);
@@ -88,7 +97,7 @@ export function createKawaii() {
   });
   puffball.add(puffBody, pArmL, pArmR, pFootL, pFootR);
 
-  // 3. Buddy #3: Teal Fish-Mascot (Hangyodon-inspired)
+  // 3. Buddy #3: Teal Fish-Mascot
   const fishBuddy = new THREE.Group();
   const fishHead = new THREE.Mesh(new THREE.SphereGeometry(0.22, 20, 20), tealMat);
   fishHead.scale.set(1.08, 1.0, 0.95);
@@ -109,7 +118,7 @@ export function createKawaii() {
   });
   fishBuddy.add(fishHead, upperLip, dorsalFin);
 
-  // 4. Buddy #4: Blue Robot-Cat (Doraemon-inspired)
+  // 4. Buddy #4: Blue Robot-Cat
   const roboCat = new THREE.Group();
   const roboHead = new THREE.Mesh(new THREE.SphereGeometry(0.22, 20, 20), robotBlueMat);
   const roboFace = new THREE.Mesh(new THREE.SphereGeometry(0.182, 18, 18), whiteMat);
@@ -123,7 +132,7 @@ export function createKawaii() {
   bell.position.set(0, -0.17, 0.162);
   roboCat.add(roboHead, roboFace, roboNose, collar, bell);
 
-  // 5. Buddy #5: Cheeky Chibi Kid (Shin-chan-inspired)
+  // 5. Buddy #5: Cheeky Chibi Kid
   const chibiKid = new THREE.Group();
   const cranium = new THREE.Mesh(new THREE.SphereGeometry(0.185, 18, 18), peachMat);
   cranium.position.y = 0.035;
@@ -221,23 +230,26 @@ export function createKawaii() {
     [-0.35, 0.78],
     [0.35, 0.82],
   ];
+
   treeCoords.forEach(([tx, tz], idx) => {
     const tree = new THREE.Group();
     const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.035, 0.16, 10), peachMat);
     trunk.position.y = 0.08;
-const crown = new THREE.Mesh(
-new THREE.SphereGeometry(0.11, 14, 14),
-idx % 2 === 0 ? mintGrassMat : tealMat
-);
-crown.position.y = 0.2;
-tree.add(trunk, crown);
-tree.position.set(tx, 0.11, tz);
-townIsland.add(tree);
-});
-group.add(townIsland);
-// 7. Fluffy Background Clouds
-const cloudConfigs = [
-{ x: -1.45, y: 0.95, z: -1.1, scale: 0.9, speed: 0.22 },
+    const crown = new THREE.Mesh(
+      new THREE.SphereGeometry(0.11, 14, 14),
+      idx % 2 === 0 ? mintGrassMat : tealMat
+    );
+    crown.position.y = 0.2;
+    tree.add(trunk, crown);
+    tree.position.set(tx, 0.11, tz);
+    townIsland.add(tree);
+  });
+
+  group.add(townIsland);
+
+  // 7. Fluffy Background Clouds
+  const cloudConfigs = [
+    { x: -1.45, y: 0.95, z: -1.1, scale: 0.9, speed: 0.22 },
 { x: 1.4, y: 1.05, z: -1.25, scale: 1.05, speed: 0.18 },
 { x: -1.65, y: 0.25, z: -0.85, scale: 0.72, speed: 0.28 },
 { x: 1.6, y: 0.35, z: -0.95, scale: 0.78, speed: 0.24 },
@@ -264,7 +276,7 @@ return {
 group,
 description:
 'Step into sunny pastel sweetness, chibi toy-charm nostalgia, and offbeat busu-kawaii humor—where five chibi mascots circle freely over a pastel anime neighborhood beneath fluffy blue-sky clouds.',
-background: 'radial-gradient(circle at 50% 25%, #e0f2fe 0%, #7dd3fc 55%, #38bdf8 100%)',
+background: 'radial-gradient(circle at 50% 25%, #fff1f2 0%, #fbcfe8 55%, #f472b6 100%)',
 update(t, bounce, spring) {
 bowGroup.rotation.z = -0.35 + Math.sin(t * 4) * 0.1;
 buddies.forEach((b, idx) => {
