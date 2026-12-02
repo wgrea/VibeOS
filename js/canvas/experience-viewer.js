@@ -72,14 +72,26 @@ export function createExperienceViewer({
       }
     }
 
+        const ui = setupViewerUI({
+      box,
+      section,
+      zoomIn,
+      zoomOut: (factor = 1.45) => {
+        zoomOut(factor);
+        controls?.update();
+      },
+      resetCamera: enhancedResetCamera,
+      getActiveEra: () => eras[activeEra]
+    });
 
         const eras = {};
 
     Object.entries(eraFactories).forEach(([key, factory]) => {
       let era;
       try {
-        era = factory({ camera, controls, domElement: renderer.domElement, box });
+        era = factory({ camera, controls, domElement: renderer.domElement, box, ui });
       } catch (err) {
+
         console.error(`[viewer] Error initializing era "${key}":`, err);
         return;
       }
@@ -101,17 +113,7 @@ export function createExperienceViewer({
       if (era.draggable) makeMovable(era.draggable);
     });
 
-    const ui = setupViewerUI({
-      box,
-      section,
-      zoomIn,
-      zoomOut: (factor = 1.45) => {
-        zoomOut(factor);
-        controls?.update();
-      },
-      resetCamera: enhancedResetCamera,
-      getActiveEra: () => eras[activeEra]
-    });
+
 
     const nav = setupEraNav(section, {
       stageId,

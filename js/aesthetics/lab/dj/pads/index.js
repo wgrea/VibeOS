@@ -190,16 +190,75 @@ export function createPads({ camera, controls, domElement } = {}) {
     });
   }
 
-  group.rotation.x = -0.05;
-
-
+    group.rotation.x = -0.05;
 
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
-  let pointerHeldKey = null;
+  const pointerHeldKeys = new Map();
+
+  function getHitAtPointer(e) {
+    const rect = domElement.getBoundingClientRect();
+    pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+    raycaster.setFromCamera(pointer, camera);
+
+    const selHits = raycaster.intersectObjects(selectorMeshes, false);
+    if (selHits.length > 0) {
+      return { type: 'selector', object: selHits.at(0).object };
+    }
+
+    const keyHits = raycaster.intersectObjects(keyMeshes, false);
+    if (keyHits.length > 0) {
+      return { type: 'key', object: keyHits.at(0).object };
+    }
+
+    return null;
+  }
 
   domElement?.addEventListener('pointerdown', (e) => {
-    if (!isActiveEra) return;
+    if (!isActiveEra || !group.visible) return;
+
+    const hit = getHitAtPointer(e);
+    if (!hit) return;
+
+    // Stop OrbitControls from dragging the camera when pressing a key
+    e.stopPropagation();
+
+    if (hit.type === 'selector') {
+      const { kind, idx } = hit.object.userData;
+      if (kind === 'era') eraIdx = (eraIdx + 1) % ERAS.length;
+      if (kind === 'left') leftBankIdx = idx;
+      if (kind === 'right') rightBankIdx = idx;
+      refreshBoard();
+      return;
+    }
+
+    if (hit.type === 'key') {
+      const keyChar = hit.object.userData.keyChar;
+      pointerHeldKeys.set(e.pointerId, keyChar);
+      pressKey(keyChar);
+    }
+  }, { signal, capture: true });
+
+  function releasePointer(e) {
+    const keyChar = pointerHeldKeys.get(e.pointerId);
+    if (keyChar) {
+      releaseKey(keyChar);
+      pointerHeldKeys.delete(e.pointerId);
+    }
+  }
+
+  window.addEventListener('pointerup', releasePointer, { signal });
+  window.addEventListener('pointercancel', releasePointer, { signal });
+
+
+  let pointerHeldKey = null;
+
+  window.addEventListener('keydown', (e) => {
+    if (!isActiveEra || !group.visible || e.repeat || e.target.matches('input, textarea, select')) return;
+
+
     const rect = domElement.getBoundingClientRect();
     pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;

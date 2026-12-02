@@ -254,7 +254,7 @@ export function createPlayer({ camera, domElement, box } = {}) {
   const pointer = new THREE.Vector2();
 
   domElement?.addEventListener('pointerdown', (e) => {
-    if (!isActiveEra) return;
+    if (!isActiveEra || !group.visible) return;
     const rect = domElement.getBoundingClientRect();
     pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -293,8 +293,13 @@ export function createPlayer({ camera, domElement, box } = {}) {
   document.body.addEventListener('htmx:beforeSwap', stopAndCleanup, { signal });
   window.addEventListener('pagehide', stopAndCleanup, { signal });
 
-return {
+  return {
     group,
+    setOverlayVisible(visible) {
+      if (djControlsContainer) {
+        djControlsContainer.style.display = isActiveEra && visible ? 'block' : 'none';
+      }
+    },
 resetCamera(cam, controls) {
   // Note: with defaultCameraPosition set, this only runs if you call it directly,
   // but keep it consistent with the Vector3 above.

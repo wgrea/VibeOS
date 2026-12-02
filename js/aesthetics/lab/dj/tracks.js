@@ -7,7 +7,7 @@ export const TRACKS = [
     src: './tunes/goldenhour.mp3',
     location: 'jukebox', // Or whichever page/section it belongs to
     locationLabel: 'Comfort / Golden Hour',
-    jukeboxOnly: true
+    jukeboxOnly: false
   },
 {
     id: 'frutiger-aero',
@@ -38,7 +38,7 @@ export const TRACKS = [
     title: 'Japan 2000 (Y2K Sci-Fi)',
     src: './tunes/y2karena.mp3',
     location: 'y2k-arena',
-    locationLabel: 'Gaming / Y2K Arena',
+    locationLabel: 'Y2K / Arena',
     jukeboxOnly: false
   },
 {
@@ -47,7 +47,7 @@ export const TRACKS = [
     src: './tunes/late-night-lofi.mp3',
     location: 'jukebox',
     locationLabel: 'Vaporwave / Late Night Lofi',
-    jukeboxOnly: true
+    jukeboxOnly: false
   },
     {
     id: 'dreamcore',
@@ -64,7 +64,7 @@ export const TRACKS = [
     src: './tunes/hypnoticdrift.mp3',
     location: 'jukebox', // Or whichever page/section it belongs to
     locationLabel: 'Vaporwave / Hypnotic Drift',
-    jukeboxOnly: true
+    jukeboxOnly: false
   },
 
     {

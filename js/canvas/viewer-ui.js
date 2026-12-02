@@ -5,43 +5,66 @@ export function setupViewerUI({ box, section, zoomIn, zoomOut, resetCamera, getA
 
   let isNavOpen = true;
 
-  // --- 1. Compact Toggle Button ---
-  const navToggleBtn = document.createElement('button');
-  navToggleBtn.type = 'button';
-  navToggleBtn.className = 'stage-nav-toggle-btn';
-  navToggleBtn.style.cssText = `
+// Replace lines 9–67 of js/canvas/viewer-ui.js with:
+
+  // --- 1. Unified Top-Left Pill Bar (Enter/Exit + Optional DJ Mode Buttons) ---
+  const topLeftPillBar = document.createElement('div');
+  topLeftPillBar.className = 'stage-top-left-bar';
+  topLeftPillBar.style.cssText = `
     position: absolute;
     top: 10px;
     left: 10px;
     z-index: 30;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
     background: rgba(14, 13, 24, 0.85);
     backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    color: #ffffff;
-    padding: 5px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    padding: 3px;
     border-radius: 999px;
-    font-size: 0.75rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    transition: border-color 0.15s ease;
+  `;
+  topLeftPillBar.addEventListener('pointerdown', (e) => e.stopPropagation());
+  topLeftPillBar.addEventListener('mousedown', (e) => e.stopPropagation());
+
+  const navToggleBtn = document.createElement('button');
+  navToggleBtn.type = 'button';
+  navToggleBtn.className = 'stage-nav-toggle-btn';
+  navToggleBtn.textContent = 'Enter/Exit';
+  navToggleBtn.style.cssText = `
+    display: inline-flex;
+    align-items: center;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.73rem;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.35);
-    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    transition: background 0.15s ease, color 0.15s ease;
   `;
 
   function updateNavBtnText() {
-    navToggleBtn.innerHTML = `View Object/Navigation`;
-    navToggleBtn.title = isNavOpen ? 'Scroll down to view 3D object' : 'Scroll up to view navigation';
-    navToggleBtn.style.borderColor = isNavOpen ? 'rgba(255, 255, 255, 0.5)' : 'var(--neon-cyan, #00f0ff)';
+    navToggleBtn.title = isNavOpen
+      ? 'Scroll down to enter 3D object'
+      : 'Scroll up to exit and view navigation';
+    topLeftPillBar.style.borderColor = isNavOpen
+      ? 'rgba(255, 255, 255, 0.45)'
+      : 'var(--neon-cyan, #00f0ff)';
+    navToggleBtn.style.background = isNavOpen
+      ? 'transparent'
+      : 'rgba(0, 240, 255, 0.18)';
   }
   updateNavBtnText();
 
   navToggleBtn.addEventListener('mouseenter', () => {
-    navToggleBtn.style.background = 'rgba(0, 240, 255, 0.18)';
+    navToggleBtn.style.background = 'rgba(0, 240, 255, 0.22)';
   });
   navToggleBtn.addEventListener('mouseleave', () => {
-    navToggleBtn.style.background = 'rgba(14, 13, 24, 0.85)';
+    updateNavBtnText();
   });
 
   navToggleBtn.addEventListener('click', (e) => {
@@ -69,7 +92,60 @@ export function setupViewerUI({ box, section, zoomIn, zoomOut, resetCamera, getA
     }
   });
 
-  box.appendChild(navToggleBtn);
+  topLeftPillBar.appendChild(navToggleBtn);
+
+  // --- Optional DJ Mode Buttons inside the same pill bar ---
+  const djDivider = document.createElement('span');
+  djDivider.style.cssText = `
+    display: none;
+    width: 1px;
+    height: 14px;
+    background: rgba(255, 255, 255, 0.25);
+    margin: 0 2px;
+  `;
+  topLeftPillBar.appendChild(djDivider);
+
+  let onDjModeSelect = null;
+  const djModeBtns = {};
+
+  ['player', 'both'].forEach((mode) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = mode === 'player' ? 'Player' : 'Both';
+    btn.style.cssText = `
+      display: none;
+      align-items: center;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.75);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    `;
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      setActiveDjPill(mode);
+      onDjModeSelect?.(mode);
+    });
+    djModeBtns[mode] = btn;
+    topLeftPillBar.appendChild(btn);
+  });
+
+  function setActiveDjPill(mode) {
+    Object.entries(djModeBtns).forEach(([key, btn]) => {
+      const active = key === mode;
+      btn.style.background = active ? 'rgba(0, 240, 255, 0.25)' : 'transparent';
+      btn.style.color = active ? '#00f0ff' : 'rgba(255, 255, 255, 0.75)';
+      btn.style.boxShadow = active ? 'inset 0 0 0 1px #00f0ff' : 'none';
+    });
+  }
+
+  box.appendChild(topLeftPillBar);
+
 
   // --- 2. Compact Top Description Dropdown ---
   const displayCard = document.createElement('div');
@@ -118,21 +194,34 @@ export function setupViewerUI({ box, section, zoomIn, zoomOut, resetCamera, getA
     return btn;
   }
 
-  let descOpen = false;
-  createBtn('hud-desc', 'ℹ', 'Toggle Era Description', (_e, btn) => {
+    let descOpen = false;
+  const descBtn = createBtn('hud-desc', 'ℹ', 'Toggle Era Description', (_e, btn) => {
     descOpen = !descOpen;
     displayCard.classList.toggle('open', descOpen);
     btn.classList.toggle('active', descOpen);
   });
 
-  createBtn('hud-zoom-in', '+', 'Zoom In', () => zoomIn(0.75));
+  const panUpBtn = createBtn('hud-pan-up', '↑', 'Move View Up', () => panVertical?.(0.28));
+  const panDownBtn = createBtn('hud-pan-down', '↓', 'Move View Down', () => panVertical?.(-0.28));
+  panUpBtn.style.display = 'none';
+  panDownBtn.style.display = 'none';
+
   createBtn('hud-reset', '⟲', 'Reset Camera', () => resetCamera(getActiveEra()));
-  createBtn('hud-zoom-out', '−', 'Zoom Out', () => zoomOut(1.4));
 
   box.appendChild(controlsHUD);
 
   return {
     controlsHUD,
+    setHUDOptions: ({ visible = true, showVerticalPan = false } = {}) => {
+      controlsHUD.style.display = visible ? 'flex' : 'none';
+      panUpBtn.style.display = showVerticalPan ? 'inline-flex' : 'none';
+      panDownBtn.style.display = showVerticalPan ? 'inline-flex' : 'none';
+      if (!visible && descOpen) {
+        descOpen = false;
+        displayCard.classList.remove('open');
+        descBtn.classList.remove('active');
+      }
+    },
     setDetails: (title, text) => {
       if (labelEl) labelEl.textContent = title ? `${title.toUpperCase()}` : 'ERA DESCRIPTION';
       if (textEl) textEl.textContent = text || '';
@@ -140,6 +229,20 @@ export function setupViewerUI({ box, section, zoomIn, zoomOut, resetCamera, getA
     setNavOpenState: (open) => {
       isNavOpen = open;
       updateNavBtnText();
-    }
+    },
+        enterViewport: () => {
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      isNavOpen = false;
+      updateNavBtnText();
+    },
+        setDjModeControls: ({ visible = false, activeMode = 'both', onChange = null } = {}) => {
+      onDjModeSelect = onChange;
+      djDivider.style.display = visible ? 'inline-block' : 'none';
+      Object.values(djModeBtns).forEach((btn) => {
+        btn.style.display = visible ? 'inline-flex' : 'none';
+      });
+      if (visible) setActiveDjPill(activeMode);
+    },
+
   };
 }
