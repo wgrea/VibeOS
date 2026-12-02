@@ -203,6 +203,7 @@ export function createExperienceViewer({
         controls.update();
       }
 
+
       try {
         currentEra?.update(t, bounce, Math.sin(t * 16) * bounce);
       } catch (err) {
