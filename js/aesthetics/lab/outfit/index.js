@@ -78,7 +78,7 @@ export function createOutfit({ box, camera, controls: orbitControls, domElement 
   rigGroup.add(pants.garmentGroup);
 
   const section = box?.closest('.aesthetic-section') || document;
-  const { controls, syncUI, getViewMode } = initOutfitControls({
+  const { controls, syncUI, getViewMode, syncViewMode } = initOutfitControls({
     section,
     state,
     onChange: () => syncOutfit(),
@@ -176,6 +176,7 @@ export function createOutfit({ box, camera, controls: orbitControls, domElement 
         cam.position.copy(getViewMode() === 'avatar' ? AVATAR_CAM : DESKTOP_CAM);
       }
     },
+  // Inside eraRef.onSelect(isActive):
     onSelect(isActive) {
       if (controls) controls.hidden = !isActive;
 
@@ -185,20 +186,27 @@ export function createOutfit({ box, camera, controls: orbitControls, domElement 
       const controlsWrap = section.querySelector('#outfit-controls-wrap');
       if (controlsWrap) controlsWrap.hidden = !isActive;
 
-      const workspace = section.querySelector('.lab-workspace-grid');
+      const workspace = section.querySelector('#lab-workspace') || section.querySelector('.lab-workspace-grid');
+      const viewportContainer = section.querySelector('.lab-sticky-viewport-container');
+
       if (workspace) {
         workspace.classList.toggle('is-outfit-mode', isActive);
       }
 
       if (isActive) {
+        syncViewMode?.();
         const mode = getViewMode();
         eraRef?.setHUD?.({
           visible: mode === 'avatar',
           showVerticalPan: mode === 'avatar'
         });
         applyModeCamera(mode);
+      } else if (viewportContainer && workspace && viewportContainer.parentElement !== workspace) {
+        workspace.appendChild(viewportContainer);
+        requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
       }
     },
+
     update(t, bounce, spring) {
       rigGroup.rotation.y = t * 0.45;
       morphPulse = Math.max(0, morphPulse - 0.06);

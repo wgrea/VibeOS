@@ -34,8 +34,15 @@ export function initOutfitControls({ section, state, onChange, onBodyChange, onV
   const panel = section.querySelector('#outfit-controls');
 const toggles = section.querySelectorAll('[aria-controls="outfit-controls"]');
 
+  // Early return fallback:
   if (!wrap || !panel) {
-    return { controls: null, syncUI: () => {}, setPanelOpen: () => {}, getViewMode: () => 'desktop' };
+    return {
+      controls: null,
+      syncUI: () => {},
+      setPanelOpen: () => {},
+      getViewMode: () => 'desktop',
+      syncViewMode: () => {}
+    };
   }
 
   function setPanelOpen(open) {
@@ -369,5 +376,11 @@ const toggles = section.querySelectorAll('[aria-controls="outfit-controls"]');
 
   syncUI();
 
-  return { controls: wrap, syncUI, setPanelOpen, getViewMode: () => currentView };
+  return {
+    controls: wrap,
+    syncUI,
+    setPanelOpen,
+    getViewMode: () => currentView,
+    syncViewMode: () => setViewMode(currentView)
+  };
 }

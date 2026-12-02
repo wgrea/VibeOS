@@ -158,44 +158,41 @@ export const FABRICS = {
       bumpScale: 0.042
     }
   },
-  denim: {
-    label: 'Denim',
-    stats: { shine: 12, flex: 55, cost: 50 },
-    mat: {
-      roughness: 0.82,
-      roughnessMap: TEX_CACHE.denim,
-      metalness: 0.0,
-      ior: 1.45,
-      clearcoat: 0.0,
-      clearcoatRoughness: 1.0,
-      reflectivity: 0.18,
-      // Sheen simulates millions of cotton fuzz fibers catching light along the twill ridges
-      sheen: 0.85,
-      sheenRoughness: 0.45,
-      sheenColor: WHITE,
-      // Uses your custom canvas-generated twill lines as a physical surface bump map
-      bumpMap: TEX_CACHE.denim,
-      bumpScale: 0.032         // Pronounced diagonal yarn depth
-    }
-  },
   corduroy: {
     label: 'Corduroy',
     stats: { shine: 12, flex: 65, cost: 55 },
     mat: {
-      roughness: 0.90,
+      map: TEX_CACHE.corduroy,
+      normalMap: TEX_CACHE.corduroyNormal,
+      normalScale: new THREE.Vector2(1.35, 1.35),
+      roughness: 0.92,
       roughnessMap: TEX_CACHE.corduroy,
       metalness: 0.0,
       ior: 1.43,
       clearcoat: 0.0,
-      clearcoatRoughness: 1.0,
-      reflectivity: 0.12,
-      sheen: 0.9,
-      sheenRoughness: 0.52,
-      sheenColor: WHITE,
-      bumpMap: TEX_CACHE.corduroy,
-      bumpScale: 0.036
+      reflectivity: 0.1,
+      sheen: 1.0,
+      sheenRoughness: 0.58,
+      sheenColor: new THREE.Color(0xd8d8d8)
     }
   },
+  denim: {
+    label: 'Denim',
+    stats: { shine: 10, flex: 60, cost: 50 },
+    mat: {
+      map: TEX_CACHE.denim,
+      normalMap: TEX_CACHE.denimNormal,
+      normalScale: new THREE.Vector2(1.1, 1.1),
+      roughness: 0.94,
+      roughnessMap: TEX_CACHE.denim,
+      metalness: 0.0,
+      clearcoat: 0.0,
+      sheen: 0.45,
+      sheenRoughness: 0.75,
+      sheenColor: new THREE.Color(0xc8d0dc)
+    }
+  },
+
   cotton: {
     label: 'Cotton',
     stats: { shine: 8, flex: 75, cost: 30 },

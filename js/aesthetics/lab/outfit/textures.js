@@ -19,6 +19,50 @@ function makeCanvasTexture(drawFn, repeatX = 12, repeatY = 12, size = 256) {
   return tex;
 }
 
+export function makeNormalFromHeight(drawFn, repeatX = 12, repeatY = 12, strength = 2.4, size = 256) {
+  if (typeof document === 'undefined') return null;
+  const src = document.createElement('canvas');
+  src.width = size;
+  src.height = size;
+  const sctx = src.getContext('2d');
+  drawFn(sctx, size);
+
+  const img = sctx.getImageData(0, 0, size, size).data;
+  const outCanvas = document.createElement('canvas');
+  outCanvas.width = size;
+  outCanvas.height = size;
+  const octx = outCanvas.getContext('2d');
+  const out = octx.createImageData(size, size);
+
+  const hAt = (x, y) => {
+    const wx = (x + size) % size;
+    const wy = (y + size) % size;
+    return img[(wy * size + wx) * 4] / 255;
+  };
+
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const dx = (hAt(x + 1, y) - hAt(x - 1, y)) * strength;
+      const dy = (hAt(x, y + 1) - hAt(x, y - 1)) * strength;
+      const invLen = 1 / Math.hypot(dx, dy, 1);
+      const idx = (y * size + x) * 4;
+      out.data[idx] = Math.round((-dx * invLen * 0.5 + 0.5) * 255);
+      out.data[idx + 1] = Math.round((-dy * invLen * 0.5 + 0.5) * 255);
+      out.data[idx + 2] = Math.round((invLen * 0.5 + 0.5) * 255);
+      out.data[idx + 3] = 255;
+    }
+  }
+  octx.putImageData(out, 0, 0);
+
+  const tex = new THREE.CanvasTexture(outCanvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(repeatX, repeatY);
+  tex.anisotropy = 8;
+  tex.needsUpdate = true;
+  return tex;
+}
+
 // Helper to draw across canvas borders so repeat tiling has zero hard seams
 function drawWrapped(ctx, size, x, y, drawCall) {
   for (let ox = -size; ox <= size; ox += size) {
@@ -216,6 +260,37 @@ export const TEXTURES = {
         }
       }
     }, 14, 14),
+
+      // Add these inside TEXTURES in textures.js:
+  corduroyNormal: () =>
+    makeNormalFromHeight((ctx, s) => {
+      const waleW = 8;
+      for (let x = 0; x < s; x += waleW) {
+        const grad = ctx.createLinearGradient(x, 0, x + waleW, 0);
+        grad.addColorStop(0, '#101010');
+        grad.addColorStop(0.25, '#9e9e9e');
+        grad.addColorStop(0.5, '#ffffff');
+        grad.addColorStop(0.75, '#9e9e9e');
+        grad.addColorStop(1, '#101010');
+        ctx.fillStyle = grad;
+        ctx.fillRect(x, 0, waleW, s);
+      }
+    }, 16, 16, 3.2),
+
+  denimNormal: () =>
+    makeNormalFromHeight((ctx, s) => {
+      ctx.fillStyle = '#787878';
+      ctx.fillRect(0, 0, s, s);
+      for (let y = 0; y < s; y += 2) {
+        for (let x = 0; x < s; x += 2) {
+          const phase = (x + y) % 8;
+          const v = phase < 4 ? 210 : 75;
+          ctx.fillStyle = `rgb(${v},${v},${v})`;
+          ctx.fillRect(x, y, 2, 2);
+        }
+      }
+    }, 24, 24, 2.2),
+
 
   // Tight plain-weave jersey knit with soft organic yarn thickness variation
   cotton: () =>
