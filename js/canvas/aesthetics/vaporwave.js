@@ -130,8 +130,10 @@ slopwave:   createSlopwave,      // data-era="slopwave"
 // --- Vaporwave Canvas Audio Controller (Scoped Strictly to Vaporwave) ---
 const VAPORWAVE_TUNES = {
   mallsoft: '/tunes/mallsoft.mp3',
+  hypnoticdrift: '/tunes/hypnoticdrift.mp3',
+  lofi: '/tunes/late-night-lofi.mp3',
+  'late-night-lofi': '/tunes/late-night-lofi.mp3',
 };
-
 // Reuse singleton audio player so tracks never overlap across families or HTMX swaps
 if (!window.__vibeAudio) {
   window.__vibeAudio = new Audio();

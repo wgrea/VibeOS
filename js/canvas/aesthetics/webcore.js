@@ -30,6 +30,8 @@ createExperienceViewer({
 // --- Webcore Canvas Audio Controller (Scoped Strictly to Webcore) ---
 const WEBCORE_TUNES = {
   poolcore: '/tunes/poolcore.mp3',
+    dreamcore: '/tunes/dreamcore.mp3',
+    weirdcore: '/tunes/weirdcore.mp3',
 };
 
 if (!window.__vibeAudio) {

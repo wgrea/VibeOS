@@ -19,29 +19,13 @@ Here is your PowerShell cheat sheet for pushing your entire VibeOS project to Gi
 
 Whenever you finish making changes locally—including moving or deleting files—run these three commands from your VibeOS folder:
 powershell
+
 git add -A
 git commit -m "Describe what you changed"
 git push
-Use code with caution.
+
+
 • git add -A: Stages all new, modified, and deleted files across the entire project so GitHub mirrors your local folder 1:1.
 • git commit -m "...": Saves a snapshot with your message.
 • git push: Uploads the snapshot to https://github.com/wgrea/VibeOS.
 
-2. Useful Safety & Check Commands
-
-Run these anytime before committing to make sure you are in the right folder and see what is changing:
-powershell
-# Verify you are inside VibeOS's own repo (should print .../VibeOS)
-git rev-parse --show-toplevel
-
-# See a compact list of modified (M), added (??), and deleted (D) files
-git status -s
-Use code with caution.
-
-3. One-Line Shortcut (Optional)
-
-If you want to stage, commit, and push all at once in PowerShell:
-powershell
-git add -A; git commit -m "Update VibeOS"; git push
-Use code with caution.
-Would you like me to save this guide directly into your commands.txt file or build a quick .ps1 shortcut script inside VibeOS so you can push with a single command?
