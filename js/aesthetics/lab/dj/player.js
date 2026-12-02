@@ -157,10 +157,11 @@ export function createPlayer({ camera, domElement, box } = {}) {
   const screenTex = new THREE.CanvasTexture(screenCanvas);
 
   function updateScreen(isPlaying = !audio.paused) {
-    const currentTune = DECK_TUNES[state.trackIndex] || DECK_TUNES;
+    const currentTune = DECK_TUNES[state.trackIndex] || DECK_TUNES[0];
+    const statusIcon = isPlaying ? '▶ ' : '❚❚ ';
     const locationTag = currentTune.jukeboxOnly
-      ? 'JUKEBOX ONLY'
-      : `STAGE: ${(currentTune.locationLabel || currentTune.location || '').toUpperCase()}`;
+      ? `${statusIcon}JUKEBOX ONLY`
+      : `${statusIcon}${(currentTune.locationLabel || currentTune.location || '').toUpperCase()}`;
 
     screenCtx.fillStyle = '#020617';
     screenCtx.fillRect(0, 0, 256, 64);
@@ -168,22 +169,15 @@ export function createPlayer({ camera, domElement, box } = {}) {
     screenCtx.lineWidth = 4;
     screenCtx.strokeRect(2, 2, 252, 60);
 
-    // Line 1: Play status + Track Title
-    screenCtx.fillStyle = isPlaying ? '#34d399' : '#38bdf8';
-    screenCtx.font = 'bold 17px monospace';
+    // Single large centered line: Play status + Stage/Page Name
+    screenCtx.fillStyle = currentTune.jukeboxOnly ? '#f472b6' : (isPlaying ? '#34d399' : '#38bdf8');
+    screenCtx.font = 'bold 22px monospace';
     screenCtx.textAlign = 'center';
     screenCtx.textBaseline = 'middle';
-    const prefix = isPlaying ? '▶ ' : '❚❚ ';
-    screenCtx.fillText(`${prefix}${currentTune.title.toUpperCase()}`, 128, 22, 236);
-
-    // Line 2: Page / Location Signal on the 3D Deck
-    screenCtx.fillStyle = currentTune.jukeboxOnly ? '#f472b6' : '#94a3b8';
-    screenCtx.font = 'bold 12px monospace';
-    screenCtx.fillText(locationTag, 128, 45, 236);
+    screenCtx.fillText(locationTag, 128, 33, 236);
 
     screenTex.needsUpdate = true;
   }
-
 
   // 4. Single 3D Play / Pause Button on Deck
   const playMat = new THREE.MeshStandardMaterial({

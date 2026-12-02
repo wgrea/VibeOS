@@ -215,15 +215,15 @@ export function createPads({ camera, controls, domElement } = {}) {
 
     return null;
   }
-
   domElement?.addEventListener('pointerdown', (e) => {
     if (!isActiveEra || !group.visible) return;
 
     const hit = getHitAtPointer(e);
     if (!hit) return;
 
-    // Stop OrbitControls from dragging the camera when pressing a key
+    // Stop OrbitControls from rotating the camera while playing/sliding across keys
     e.stopPropagation();
+    if (controls) controls.enabled = false;
 
     if (hit.type === 'selector') {
       const { kind, idx } = hit.object.userData;
@@ -241,17 +241,41 @@ export function createPads({ camera, controls, domElement } = {}) {
     }
   }, { signal, capture: true });
 
+  // Glissando: slide finger across keys to trigger each note in sequence
+  domElement?.addEventListener('pointermove', (e) => {
+    if (!isActiveEra || !group.visible || !pointerHeldKeys.has(e.pointerId)) return;
+
+    e.stopPropagation();
+    const hit = getHitAtPointer(e);
+    const prevKey = pointerHeldKeys.get(e.pointerId);
+    const nextKey = hit?.type === 'key' ? hit.object.userData.keyChar : null;
+
+    if (prevKey !== nextKey) {
+      if (prevKey) releaseKey(prevKey);
+      if (nextKey) {
+        pointerHeldKeys.set(e.pointerId, nextKey);
+        pressKey(nextKey);
+      } else {
+        // Finger slid onto gap/chassis; keep pointerId active so sliding onto next key still plays
+        pointerHeldKeys.set(e.pointerId, null);
+      }
+    }
+  }, { signal, capture: true });
+
   function releasePointer(e) {
-    const keyChar = pointerHeldKeys.get(e.pointerId);
-    if (keyChar) {
-      releaseKey(keyChar);
+    if (pointerHeldKeys.has(e.pointerId)) {
+      const keyChar = pointerHeldKeys.get(e.pointerId);
+      if (keyChar) releaseKey(keyChar);
       pointerHeldKeys.delete(e.pointerId);
+    }
+    // Re-enable OrbitControls once all fingers lift off the keys
+    if (pointerHeldKeys.size === 0 && controls) {
+      controls.enabled = true;
     }
   }
 
   window.addEventListener('pointerup', releasePointer, { signal });
   window.addEventListener('pointercancel', releasePointer, { signal });
-
 
   let pointerHeldKey = null;
 

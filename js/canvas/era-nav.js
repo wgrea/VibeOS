@@ -32,8 +32,6 @@ export function setupEraNav(section, { stageId = null, onSelect }) {
     // Rail hint bar (clean without the redundant view object button)
     const hint = document.createElement('div');
     hint.className = 'era-rail-hint';
-    hint.style.cssText = 'display: flex; align-items: center; justify-content: flex-start; gap: 8px; margin-top: 6px;';
-    hint.innerHTML = `<span class="era-scroll-cue">⇄ Scroll left/right or use arrows to browse</span>`;
 
     pillBar.parentNode.insertBefore(wrapper, pillBar);
     wrapper.append(prevBtn, pillBar, nextBtn, viewAllBtn);

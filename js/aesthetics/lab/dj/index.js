@@ -6,7 +6,8 @@ import { createPads } from './pads/index.js';
 export function createKeyboard({ camera, controls: orbitControls, domElement, box, ui } = {}) {
   const group = new THREE.Group();
 
-  const pads = createPads({ camera, domElement });
+  const pads = createPads({ camera, controls: orbitControls, domElement });
+
   const player = createPlayer({ camera, domElement, box });
 
   group.add(player.group);
