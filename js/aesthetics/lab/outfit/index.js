@@ -11,116 +11,48 @@ import { buildJacket } from './garments/jacket/index.js';
 import { buildSweatshirt } from './garments/sweatshirt/index.js';
 import { buildPants } from './garments/pants/index.js';
 import { initOutfitControls } from './controls.js';
+import { setupOutfitCamera, DESKTOP_CAM, AVATAR_CAM, DEFAULT_TARGET } from './camera.js';
 
 function createSlotStyle(fabric = 'leather', color = COLORS[0]) {
-  return {
-    fabric,
-    color,
-    colors: [color],
-    palette: 'none'
-  };
+  return { fabric, color, colors: [color], palette: 'none' };
 }
 
-// Add camera framing & wheel / pinch zoom support:
-export function createOutfit({ box, camera, domElement } = {}) {
+export function createOutfit({ box, camera, controls: orbitControls, domElement } = {}) {
+  let eraRef = null;
   const group = new THREE.Group();
   const rigGroup = new THREE.Group();
+  rigGroup.position.set(0, -0.1, 0);
   group.add(rigGroup);
 
-  // 1. Center the mannequin closer to the camera to remove dead space
-  // (Moving y down slightly centers the torso/hips directly in the lens)
-  rigGroup.position.set(0, -0.1, 0);
-
-  // 2. Adjust camera framing if camera is provided
-  if (camera) {
-    camera.position.set(0, 0.1, 2.6); // Snug distance: fits head to toe with no side waste
-    if (camera.isPerspectiveCamera) {
-      camera.fov = 42; // Narrower FOV eliminates wide empty borders
-      camera.updateProjectionMatrix();
-    }
-  }
-
-  // 3. Pinch-to-zoom (mobile) and Wheel-to-zoom (desktop)
-  const targetElement = domElement || box?.querySelector('canvas') || box;
-  if (targetElement && camera) {
-    let initialTouchDist = null;
-    let baseFov = camera.fov || 45;
-
-    // Desktop Mouse Wheel Zoom
-    targetElement.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      if (camera.isPerspectiveCamera) {
-        camera.fov = THREE.MathUtils.clamp(camera.fov + e.deltaY * 0.05, 25, 65);
-        camera.updateProjectionMatrix();
-      } else {
-        camera.zoom = THREE.MathUtils.clamp(camera.zoom - e.deltaY * 0.002, 0.5, 2.5);
-        camera.updateProjectionMatrix();
-      }
-    }, { passive: false });
-
-    // Mobile Pinch-to-Zoom
-    targetElement.addEventListener('touchstart', (e) => {
-      if (e.touches.length === 2) {
-        initialTouchDist = Math.hypot(
-          e.touches[0].pageX - e.touches[1].pageX,
-          e.touches[0].pageY - e.touches[1].pageY
-        );
-        baseFov = camera.fov;
-      }
-    }, { passive: true });
-
-    targetElement.addEventListener('touchmove', (e) => {
-      if (e.touches.length === 2 && initialTouchDist) {
-        e.preventDefault();
-        const dist = Math.hypot(
-          e.touches[0].pageX - e.touches[1].pageX,
-          e.touches[0].pageY - e.touches[1].pageY
-        );
-        const factor = initialTouchDist / dist;
-        if (camera.isPerspectiveCamera) {
-          camera.fov = THREE.MathUtils.clamp(baseFov * factor, 25, 65);
-          camera.updateProjectionMatrix();
-        }
-      }
-    }, { passive: false });
-
-    targetElement.addEventListener('touchend', () => {
-      initialTouchDist = null;
-    }, { passive: true });
-  }
-
-  // ... keep the rest of your state and garment setup as before ...
+  const applyModeCamera = setupOutfitCamera({ camera, orbitControls, domElement, box });
 
   let morphPulse = 0;
   const defaultHex = COLORS[0].hex;
 
-const state = {
-  bodyType: 'boy',
-  hasCatsuit: false,         // ✅ Default to NO catsuit
-  onePiece: 'none',
-  top: 'none',
-  topVariant: 'moto',
-  bottom: 'none',
-  bottomVariant: 'cargo',
-  closure: 'zipper',
-  activeSlot: 'none',        // ✅ Default active slot to none
-  styles: {
-    catsuit: createSlotStyle('latex', COLORS[0]),
-    onePiece: createSlotStyle('leather', COLORS[0]),
-    top: createSlotStyle('leather', COLORS[0]),
-    bottom: createSlotStyle('denim', COLORS[0])
-  }
-};
+  const state = {
+    bodyType: 'boy',
+    hasCatsuit: false,
+    onePiece: 'none',
+    top: 'none',
+    topVariant: 'moto',
+    bottom: 'none',
+    bottomVariant: 'cargo',
+    closure: 'zipper',
+    activeSlot: 'none',
+    styles: {
+      catsuit: createSlotStyle('latex', COLORS[0]),
+      onePiece: createSlotStyle('leather', COLORS[0]),
+      top: createSlotStyle('leather', COLORS[0]),
+      bottom: createSlotStyle('denim', COLORS[0])
+    }
+  };
 
-  // 1. Neutral Grey Mannequin
   const { mannequinGroup, setBodyType, getProfile } = buildMannequin(state.bodyType);
   rigGroup.add(mannequinGroup);
 
-  // 2. Thin Base Layer: Catsuit
   const catsuit = buildCatsuit(defaultHex);
   rigGroup.add(catsuit.suitGroup);
 
-  // 3. One-Piece Outer Suits
   const onePieces = {
     jumpsuit: buildJumpsuit(defaultHex),
     'racing-suit': buildRacingSuit(defaultHex),
@@ -132,7 +64,6 @@ const state = {
     rigGroup.add(item.garmentGroup);
   });
 
-  // 4. Separates
   const tops = {
     jacket: buildJacket(defaultHex),
     sweatshirt: buildSweatshirt(defaultHex)
@@ -146,15 +77,23 @@ const state = {
   pants.garmentGroup.visible = false;
   rigGroup.add(pants.garmentGroup);
 
-// 1. Move initOutfitControls UP before syncOutfit() is defined/called
   const section = box?.closest('.aesthetic-section') || document;
-  const { controls, syncUI } = initOutfitControls({
+  const { controls, syncUI, getViewMode } = initOutfitControls({
     section,
     state,
     onChange: () => syncOutfit(),
     onBodyChange: () => {
       morphPulse = 1;
       syncOutfit();
+    },
+    onViewChange: (mode) => {
+      eraRef?.setHUD?.({
+        visible: mode === 'avatar',
+        showVerticalPan: mode === 'avatar'
+      });
+      if (mode === 'avatar' || mode === 'desktop') {
+        applyModeCamera(mode);
+      }
     }
   });
 
@@ -173,7 +112,6 @@ const state = {
     setBodyType(state.bodyType);
     const profile = getProfile();
 
-    // Sync Catsuit Base
     catsuit.suitGroup.visible = state.hasCatsuit;
     if (state.hasCatsuit) {
       const { fabric, color, palette } = resolveStyle('catsuit');
@@ -181,8 +119,7 @@ const state = {
       catsuit.applyStyle(fabric, color, palette);
       catsuit.setClosureType?.(state.closure);
     }
-    
-    // Sync One-Pieces
+
     Object.entries(onePieces).forEach(([key, item]) => {
       const isVisible = state.onePiece === key;
       item.garmentGroup.visible = isVisible;
@@ -194,7 +131,6 @@ const state = {
       }
     });
 
-    // Sync Tops
     Object.entries(tops).forEach(([key, item]) => {
       const isVisible = state.top === key;
       item.garmentGroup.visible = isVisible;
@@ -207,7 +143,6 @@ const state = {
       }
     });
 
-    // Sync Pants
     pants.garmentGroup.visible = state.bottom === 'pants';
     if (state.bottom === 'pants') {
       const { fabric, color, palette } = resolveStyle('bottom');
@@ -221,26 +156,49 @@ const state = {
 
   syncOutfit();
 
-  return {
+  eraRef = {
     group,
+    defaultCameraPosition: DESKTOP_CAM.clone(),
+    defaultCameraTarget: DEFAULT_TARGET.clone(),
     background: 'radial-gradient(circle at 50% 35%, #1e293b 0%, #0f172a 60%, #020617 100%)',
     description:
       'Outfit & Material Lab — Mix garments, fabrics, closures, and aesthetic palettes over a neutral mannequin or catsuit base.',
-onSelect(isActive) {
-  if (controls) controls.hidden = !isActive;
+    getHUDOptions() {
+      const mode = getViewMode();
+      return {
+        visible: mode === 'avatar',
+        showVerticalPan: mode === 'avatar'
+      };
+    },
+    resetCamera(cam) {
+      applyModeCamera(getViewMode());
+      if (cam && cam !== camera) {
+        cam.position.copy(getViewMode() === 'avatar' ? AVATAR_CAM : DESKTOP_CAM);
+      }
+    },
+    onSelect(isActive) {
+      if (controls) controls.hidden = !isActive;
 
-  const viewBar = section.querySelector('#outfit-view-bar');
-  if (viewBar) viewBar.hidden = !isActive;
+      const viewBar = section.querySelector('#outfit-view-bar');
+      if (viewBar) viewBar.hidden = !isActive;
 
-  const controlsWrap = section.querySelector('#outfit-controls-wrap');
-  if (controlsWrap) controlsWrap.hidden = !isActive;
+      const controlsWrap = section.querySelector('#outfit-controls-wrap');
+      if (controlsWrap) controlsWrap.hidden = !isActive;
 
-  const workspace = section.querySelector('.lab-workspace-grid');
-  if (workspace) {
-    workspace.classList.toggle('is-outfit-mode', isActive);
-  }
-},
+      const workspace = section.querySelector('.lab-workspace-grid');
+      if (workspace) {
+        workspace.classList.toggle('is-outfit-mode', isActive);
+      }
 
+      if (isActive) {
+        const mode = getViewMode();
+        eraRef?.setHUD?.({
+          visible: mode === 'avatar',
+          showVerticalPan: mode === 'avatar'
+        });
+        applyModeCamera(mode);
+      }
+    },
     update(t, bounce, spring) {
       rigGroup.rotation.y = t * 0.45;
       morphPulse = Math.max(0, morphPulse - 0.06);
@@ -248,4 +206,6 @@ onSelect(isActive) {
       group.scale.setScalar((1 + spring * 0.12) * pulseScale);
     }
   };
+
+  return eraRef;
 }

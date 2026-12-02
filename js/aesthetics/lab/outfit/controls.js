@@ -27,14 +27,15 @@ const TOP_VARIANTS = {
   ]
 };
 
-export function initOutfitControls({ section, state, onChange, onBodyChange }) {
+// Replace the signature and view-mode block at the top of initOutfitControls:
+export function initOutfitControls({ section, state, onChange, onBodyChange, onViewChange }) {
   const workspace = section.querySelector('#lab-workspace');
   const wrap = section.querySelector('#outfit-controls-wrap');
   const panel = section.querySelector('#outfit-controls');
-  const toggles = section.querySelectorAll('[aria-controls="outfit-controls"]');
+const toggles = section.querySelectorAll('[aria-controls="outfit-controls"]');
 
   if (!wrap || !panel) {
-    return { controls: null, syncUI: () => {}, setPanelOpen: () => {} };
+    return { controls: null, syncUI: () => {}, setPanelOpen: () => {}, getViewMode: () => 'desktop' };
   }
 
   function setPanelOpen(open) {
@@ -53,21 +54,44 @@ export function initOutfitControls({ section, state, onChange, onBodyChange }) {
     });
   });
 
+  let currentView = window.innerWidth <= 768 ? 'menu' : 'desktop';
+
+  const viewportContainer = section.querySelector('.lab-sticky-viewport-container');
+  const selectedTray = panel.querySelector('#outfit-selected-tray');
+
   function setViewMode(mode) {
+    currentView = mode;
     if (workspace) workspace.dataset.view = mode;
+
+    // Dock mannequin inside the top-right of the menu card in "desktop" (Both) mode
+    if (viewportContainer && workspace) {
+      if (mode === 'desktop') {
+        if (selectedTray) {
+          selectedTray.after(viewportContainer);
+        } else {
+          panel.prepend(viewportContainer);
+        }
+      } else if (viewportContainer.parentElement !== workspace) {
+        workspace.appendChild(viewportContainer);
+      }
+    }
+
     section.querySelectorAll('[data-view-mode]').forEach((b) => {
       b.classList.toggle('active', b.dataset.viewMode === mode);
     });
+    onViewChange?.(mode);
     requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
   }
 
-  setViewMode(window.innerWidth <= 768 ? 'menu' : 'desktop');
+
+  setViewMode(currentView);
 
   section.addEventListener('click', (e) => {
     const viewBtn = e.target.closest('[data-view-mode]');
     if (!viewBtn) return;
     setViewMode(viewBtn.dataset.viewMode);
   });
+
   const topSelect = panel.querySelector('#outfit-top-select');
   const topVariantWrap = panel.querySelector('#top-variant-wrap');
   const topVariantSelect = panel.querySelector('#outfit-top-variant-select');
@@ -79,9 +103,10 @@ export function initOutfitControls({ section, state, onChange, onBodyChange }) {
   const onepieceSelect = panel.querySelector('#outfit-onepiece-select');
   const fabricSelect = panel.querySelector('#outfit-fabric-select');
   const closureSelect = panel.querySelector('#outfit-closure-select');
-  const paletteSelect = panel.querySelector('#outfit-palette-select');
+    const paletteSelect = panel.querySelector('#outfit-palette-select');
+  const paletteWrap = paletteSelect?.closest('.control-select-wrap');
   const colorSelect = panel.querySelector('#outfit-color-select');
-  const colorSelectLabel = panel.querySelector('#color-select-label');
+ const colorSelectLabel = panel.querySelector('#color-select-label');
 
   const baseGroup = panel.querySelector('#group-base');
   const topRowGroup = panel.querySelector('#top-row-group');
@@ -317,6 +342,10 @@ export function initOutfitControls({ section, state, onChange, onBodyChange }) {
       if (editingLabel && activeItem) editingLabel.textContent = activeItem.label;
 
       if (activeStyle) {
+        const isCatsuit = state.activeSlot === 'catsuit';
+        if (isCatsuit) activeStyle.palette = 'none';
+        if (paletteWrap) paletteWrap.hidden = isCatsuit;
+
         if (fabricSelect) fabricSelect.value = activeStyle.fabric;
         if (paletteSelect) paletteSelect.value = activeStyle.palette;
         if (colorSelectLabel) {
@@ -329,8 +358,9 @@ export function initOutfitControls({ section, state, onChange, onBodyChange }) {
           colorSelect.value = isMultiColorActive() ? '' : (singleName || '');
         }
       }
-    } else if (editingLabel) {
-      editingLabel.textContent = 'None Equipped';
+    } else {
+      if (editingLabel) editingLabel.textContent = 'None Equipped';
+      if (paletteWrap) paletteWrap.hidden = false;
     }
 
     dockStylePanelWithoutScrollJump();
@@ -339,5 +369,5 @@ export function initOutfitControls({ section, state, onChange, onBodyChange }) {
 
   syncUI();
 
-  return { controls: wrap, syncUI, setPanelOpen };
+  return { controls: wrap, syncUI, setPanelOpen, getViewMode: () => currentView };
 }

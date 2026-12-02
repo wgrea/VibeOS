@@ -16,15 +16,6 @@
   position: relative;
 }
 
-/* In mobile view or desktop, keep the viewport slender and snug to the mannequin body */
-.lab-workspace-grid.is-outfit-mode {
-  display: grid;
-  /* Left menu gets room, right avatar takes only what the mannequin needs (~160px-220px on mobile) */
-  grid-template-columns: minmax(0, 1.4fr) clamp(160px, 34vw, 240px);
-  gap: 0.6rem;
-  align-items: start;
-}
-
 /* Hide outfit controls wrap when not in outfit mode */
 .lab-workspace-grid:not(.is-outfit-mode) #outfit-controls-wrap {
   display: none !important;
@@ -110,14 +101,6 @@
 }
 
 /* Swatches */
-.swatch-grid,
-#outfit-swatches {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 0.45rem;
-  width: 100%;
-  margin-top: 0.4rem;
-}
 
 .swatch-btn {
   width: 100%;
