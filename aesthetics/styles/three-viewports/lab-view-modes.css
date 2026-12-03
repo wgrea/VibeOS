@@ -71,7 +71,7 @@
 }
 
 /* =========================================
-   3. BOTH MODE: Newspaper Wrap Around Top-Right Mannequin
+   3. BOTH MODE: Sticky Top-Right Mannequin
    ========================================= */
 #lab-workspace[data-view="desktop"].is-outfit-mode {
   display: block;
@@ -91,15 +91,17 @@
 
 #lab-workspace[data-view="desktop"].is-outfit-mode .lab-sticky-viewport-container {
   float: right;
-  position: relative;
-  top: 0;
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0.75rem; /* Distance from top of screen while scrolling */
   width: clamp(135px, 36vw, 240px);
   height: clamp(240px, 44vw, 320px);
   margin: 0 0 0.65rem 0.75rem;
   border-radius: 0.65rem;
   border: 1px solid rgba(0, 240, 255, 0.28);
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.65);
   overflow: hidden;
-  z-index: 2;
+  z-index: 5;
 }
 
 #lab-workspace[data-view="desktop"].is-outfit-mode .three-viewport {
@@ -129,6 +131,7 @@
   gap: 0.45rem;
   width: auto;
 }
+
 
 /* =========================================
    Keyboard Lab Mobile Responsiveness
@@ -184,5 +187,33 @@
   min-height: 24px;
   padding: 0 9px;
   font-size: 0.72rem;
+}
+
+.outfit-color-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  padding-top: 0.2rem;
+}
+
+.outfit-color-swatch {
+  width: 1.65rem;
+  height: 1.65rem;
+  padding: 0;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+
+.outfit-color-swatch:hover {
+  transform: scale(1.12);
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+.outfit-color-swatch.is-active {
+  transform: scale(1.15);
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px #0f172a, 0 0 0 4px var(--neon-cyan, #00f0ff);
 }
 

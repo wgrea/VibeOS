@@ -13,50 +13,39 @@ export function initOutfitTrays({
   const multiColorList = section.querySelector('#outfit-multicolor-list');
   const multiColorClear = section.querySelector('#outfit-multicolor-clear');
 
-// 1. Selected Garment Tray Events (Bound once)
-if (selectedTray) {
-  selectedTray.addEventListener('click', (e) => {
-    const removeBtn = e.target.closest('[data-clear-slot]');
-    if (removeBtn) {
-      const slot = removeBtn.dataset.clearSlot;
-      if (slot === 'catsuit') state.hasCatsuit = false;
-      if (slot === 'onePiece') state.onePiece = 'none';
-      if (slot === 'top') state.top = 'none';
-      if (slot === 'bottom') state.bottom = 'none';
-      
-      // ✅ FIX: Ensure activeSlot falls back safely when catsuit or any slot is removed
-      ensureValidActiveSlot();
-      onChange();
-      return;
-    }
+  // 1. Selected Garment Tray Events (Bound once)
+  if (selectedTray) {
+    selectedTray.addEventListener('click', (e) => {
+      const removeBtn = e.target.closest('[data-clear-slot]');
+      if (removeBtn) {
+        const slot = removeBtn.dataset.clearSlot;
+        if (slot === 'catsuit') state.hasCatsuit = false;
+        if (slot === 'onePiece') state.onePiece = 'none';
+        if (slot === 'top') state.top = 'none';
+        if (slot === 'bottom') state.bottom = 'none';
 
-    const focusChip = e.target.closest('[data-focus-slot]');
-    if (focusChip) {
-      state.activeSlot = focusChip.dataset.focusSlot;
-      onChange();
-    }
-  });
-}
+        ensureValidActiveSlot();
+        onChange();
+        return;
+      }
+
+      const focusChip = e.target.closest('[data-focus-slot]');
+      if (focusChip) {
+        state.activeSlot = focusChip.dataset.focusSlot;
+        onChange();
+      }
+    });
+  }
 
   // 2. Multi-Color Strip Events (Bound once)
   if (multiColorList) {
     multiColorList.addEventListener('click', (e) => {
-const removeBtn = e.target.closest('[data-clear-slot]');
-if (removeBtn) {
-  const slot = removeBtn.dataset.clearSlot;
-  if (slot === 'catsuit') {
-    state.hasCatsuit = false;
-    if (state.activeSlot === 'catsuit') state.activeSlot = 'none';
-  }
-  // ... handle other slots ...
-  ensureValidActiveSlot();
-  onChange();
-  return;
-}
+      const removeBtn = e.target.closest('[data-remove-color-idx]');
+      if (!removeBtn) return;
 
       const idx = Number(removeBtn.dataset.removeColorIdx);
       const activeStyle = state.styles.onePiece;
-      if (activeStyle.colors.length > 1) {
+      if (Array.isArray(activeStyle.colors) && activeStyle.colors.length > 1) {
         activeStyle.colors.splice(idx, 1);
         activeStyle.color = activeStyle.colors[0];
         onChange();
@@ -84,13 +73,18 @@ if (removeBtn) {
           .map((item) => {
             const isFocused = item.slot === state.activeSlot;
             const slotStyle = state.styles[item.slot];
+            const primaryColor = Array.isArray(slotStyle.color)
+              ? slotStyle.color[0]
+              : slotStyle.color;
+            const dotCss = primaryColor?.css || COLORS[0].css;
+
             return `
               <span
                 class="outfit-selected-chip ${isFocused ? 'is-editing' : ''}"
                 data-focus-slot="${item.slot}"
                 title="Click to edit ${item.label} color & fabric"
               >
-                <span class="chip-color-dot" style="background:${slotStyle.color.css};"></span>
+                <span class="chip-color-dot" style="background:${dotCss};"></span>
                 ${item.label}
                 <button type="button" class="outfit-chip-x" data-clear-slot="${item.slot}" aria-label="Remove ${item.label}">×</button>
               </span>

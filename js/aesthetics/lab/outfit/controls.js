@@ -112,8 +112,8 @@ const toggles = section.querySelectorAll('[aria-controls="outfit-controls"]');
   const closureSelect = panel.querySelector('#outfit-closure-select');
     const paletteSelect = panel.querySelector('#outfit-palette-select');
   const paletteWrap = paletteSelect?.closest('.control-select-wrap');
-  const colorSelect = panel.querySelector('#outfit-color-select');
- const colorSelectLabel = panel.querySelector('#color-select-label');
+   const colorSwatches = panel.querySelector('#outfit-color-swatches');
+  const colorSelectLabel = panel.querySelector('#color-select-label');
 
   const baseGroup = panel.querySelector('#group-base');
   const topRowGroup = panel.querySelector('#top-row-group');
@@ -122,17 +122,37 @@ const toggles = section.querySelectorAll('[aria-controls="outfit-controls"]');
   const stylePanel = panel.querySelector('#outfit-style-panel');
   const editingLabel = panel.querySelector('#outfit-editing-label');
 
-  if (colorSelect && colorSelect.options.length === 0) {
-    const placeholder = document.createElement('option');
-    placeholder.value = '';
-    placeholder.textContent = 'Select color...';
-    colorSelect.appendChild(placeholder);
-
+  if (colorSwatches && colorSwatches.children.length === 0) {
     COLORS.forEach((c) => {
-      const opt = document.createElement('option');
-      opt.value = c.name;
-      opt.textContent = c.name;
-      colorSelect.appendChild(opt);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'outfit-color-swatch';
+      btn.dataset.colorName = c.name;
+      btn.style.backgroundColor = c.css;
+      btn.title = c.name;
+      btn.setAttribute('aria-label', c.name);
+      colorSwatches.appendChild(btn);
+    });
+
+    colorSwatches.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-color-name]');
+      if (!btn || !state.activeSlot || state.activeSlot === 'none') return;
+
+      const picked = COLORS.find((c) => c.name === btn.dataset.colorName);
+      if (!picked) return;
+
+      const activeStyle = state.styles[state.activeSlot];
+      activeStyle.palette = 'none';
+
+      if (isMultiColorActive()) {
+        if (!Array.isArray(activeStyle.colors)) activeStyle.colors = [];
+        activeStyle.colors.push(picked);
+        activeStyle.color = activeStyle.colors;
+      } else {
+        activeStyle.color = picked;
+        activeStyle.colors = [picked];
+      }
+      onChange();
     });
   }
 
@@ -256,31 +276,10 @@ const toggles = section.querySelectorAll('[aria-controls="outfit-controls"]');
     });
   }
 
-  if (paletteSelect) {
+   if (paletteSelect) {
     paletteSelect.addEventListener('change', () => {
       if (!state.activeSlot || state.activeSlot === 'none') return;
       state.styles[state.activeSlot].palette = paletteSelect.value;
-      onChange();
-    });
-  }
-
-  if (colorSelect) {
-    colorSelect.addEventListener('change', () => {
-      const picked = COLORS.find((c) => c.name === colorSelect.value);
-      if (!picked || !state.activeSlot || state.activeSlot === 'none') return;
-
-      const activeStyle = state.styles[state.activeSlot];
-      activeStyle.palette = 'none';
-
-      if (isMultiColorActive()) {
-        if (!Array.isArray(activeStyle.colors)) activeStyle.colors = [];
-        activeStyle.colors.push(picked);
-        activeStyle.color = activeStyle.colors;
-        colorSelect.value = '';
-      } else {
-        activeStyle.color = picked;
-        activeStyle.colors = [picked];
-      }
       onChange();
     });
   }
@@ -358,11 +357,19 @@ const toggles = section.querySelectorAll('[aria-controls="outfit-controls"]');
         if (colorSelectLabel) {
           colorSelectLabel.textContent = isMultiColorActive() ? 'Add Suit Color' : 'Color';
         }
-        if (colorSelect) {
+        if (colorSwatches) {
           const singleName = Array.isArray(activeStyle.color)
-            ? activeStyle.color?.name
+            ? activeStyle.color[0]?.name
             : activeStyle.color?.name;
-          colorSelect.value = isMultiColorActive() ? '' : (singleName || '');
+
+          colorSwatches.querySelectorAll('.outfit-color-swatch').forEach((btn) => {
+            const isSelected =
+              !isMultiColorActive() &&
+              activeStyle.palette === 'none' &&
+              btn.dataset.colorName === singleName;
+            btn.classList.toggle('is-active', isSelected);
+            btn.setAttribute('aria-pressed', String(isSelected));
+          });
         }
       }
     } else {

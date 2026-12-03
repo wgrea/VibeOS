@@ -113,10 +113,11 @@ export function createKeyboard({ camera, controls: orbitControls, domElement, bo
       player.group.position.set(0, 0.15, 0.22);
       player.group.scale.setScalar(1.0);
 
-      // Close-up on the LCD screen (Title + Stage) and Play/Pause button
-      eraRef.defaultTarget.set(0.45, 0.16, 0.12);
-      eraRef.defaultCameraPosition.set(0.45, isMobile ? 3.15 : 2.75, isMobile ? 1.35 : 1.18);
+      // Zoomed-out view showing more of the deck around the LCD screen and Play/Pause button
+      eraRef.defaultTarget.set(0.32, 0.16, 0.12);
+      eraRef.defaultCameraPosition.set(0.32, isMobile ? 4.35 : 3.75, isMobile ? 1.85 : 1.60);
     } else {
+
       // 'both' — Track selector visible + full deck + playable on-screen keyboard
       player.group.visible = true;
       pads.group.visible = true;

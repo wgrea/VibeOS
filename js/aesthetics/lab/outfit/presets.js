@@ -3,165 +3,204 @@ import * as THREE from 'three';
 import { TEXTURES } from './textures.js';
 export { COLORS, AESTHETIC_PALETTES } from './palettes.js';
 
-// Cache generated procedural maps once so multiple presets share GPU memory
 const TEX_CACHE = {
   leather: TEXTURES.leather(),
+  leatherNormal: TEXTURES.leatherNormal(),
   ripstop: TEXTURES.ripstop(),
+  ripstopNormal: TEXTURES.ripstopNormal(),
   fleece: TEXTURES.fleece(),
+  fleeceNormal: TEXTURES.fleeceNormal(),
   plush: TEXTURES.plush(),
+  plushNormal: TEXTURES.plushNormal(),
+    satin: TEXTURES.satin(),
+  satinNormal: TEXTURES.satinNormal(),
+
   denim: TEXTURES.denim(),
+  denimNormal: TEXTURES.denimNormal(),
   corduroy: TEXTURES.corduroy(),
+  corduroyNormal: TEXTURES.corduroyNormal(),
   cotton: TEXTURES.cotton(),
-  nomex: TEXTURES.nomex()
+  nomex: TEXTURES.nomex(),
+  nomexNormal: TEXTURES.nomexNormal()
 };
 
 const WHITE = new THREE.Color(0xffffff);
+const DEFAULT_NORMAL_SCALE = new THREE.Vector2(1, 1);
+
+// Base reset template so Object.assign() wipes leftover textures when switching fabrics
+const BASE_MAT = {
+  map: null,
+  normalMap: null,
+  normalScale: DEFAULT_NORMAL_SCALE,
+  bumpMap: null,
+  bumpScale: 0,
+  roughnessMap: null,
+  clearcoat: 0.0,
+  clearcoatRoughness: 1.0,
+  sheen: 0.0
+};
 
 export const FABRICS = {
   pvc: {
     label: 'PVC',
     stats: { shine: 98, flex: 45, cost: 40 },
     mat: {
-      roughness: 0.02,          // Ultra-smooth mirror-like finish
-      metalness: 0.08,          // Subtle plastic dielectric sheen
-      ior: 1.62,                // High glass/polymer refraction index
-      clearcoat: 1.0,           // Full polymer gloss layer
-      clearcoatRoughness: 0.01, // Zero-distortion liquid shine
+      ...BASE_MAT,
+      normalMap: TEX_CACHE.pvcNormal,
+      normalScale: new THREE.Vector2(0.65, 0.65), // Deeper, stiffer vinyl buckle waves
+      roughness: 0.02,
+      metalness: 0.14,
+      ior: 1.72,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.01,
       reflectivity: 1.0,
       sheen: 0.0,
-      bumpMap: TEX_CACHE.cotton,
-      bumpScale: 0.0003         // Extremely faint calendar roll grain
+      transmission: 0.0,
+      thickness: 0.0
     }
   },
   latex: {
     label: 'Latex',
     stats: { shine: 88, flex: 95, cost: 85 },
     mat: {
-      roughness: 0.06,          // Slick, highly polished rubber
-      metalness: 0.02,
-      ior: 1.54,
-      clearcoat: 0.95,          // Deep wet-look polymer sheen
-      clearcoatRoughness: 0.03,
-      reflectivity: 0.95,
-      sheen: 0.25,              // Soft rubbery edge scatter
-      sheenRoughness: 0.2,
+      ...BASE_MAT,
+      normalMap: TEX_CACHE.latexNormal,
+      normalScale: new THREE.Vector2(0.22, 0.22), // Ultra-taut, smooth skin-tight grain
+      roughness: 0.14,
+      metalness: 0.0,
+      ior: 1.52,
+      clearcoat: 0.72,
+      clearcoatRoughness: 0.12,
+      reflectivity: 0.8,
+      sheen: 0.75,                                // Strong edge rim light on thin stretched contours
+      sheenRoughness: 0.28,
       sheenColor: WHITE,
-      bumpMap: TEX_CACHE.cotton,
-      bumpScale: 0.0005         // Fine, tight rubber grain
+      transmission: 0.08,                         // Subtle thin-membrane light bleed
+      thickness: 0.15
     }
   },
+
   leather: {
     label: 'Leather',
     stats: { shine: 25, flex: 60, cost: 95 },
     mat: {
-      roughness: 0.52,
+      ...BASE_MAT,
+      normalMap: TEX_CACHE.leatherNormal,
+      normalScale: new THREE.Vector2(1.15, 1.15),
+      roughness: 0.48,
       roughnessMap: TEX_CACHE.leather,
       metalness: 0.02,
       ior: 1.48,
-      clearcoat: 0.25,
-      clearcoatRoughness: 0.38,
-      reflectivity: 0.45,
+      clearcoat: 0.28,
+      clearcoatRoughness: 0.35,
+      reflectivity: 0.48,
       sheen: 0.35,
-      sheenRoughness: 0.55,
-      sheenColor: WHITE,
-      bumpMap: TEX_CACHE.leather,
-      bumpScale: 0.012
+      sheenRoughness: 0.52,
+      sheenColor: WHITE
     }
   },
   nylon: {
     label: 'Ripstop Nylon',
     stats: { shine: 45, flex: 80, cost: 60 },
     mat: {
-      roughness: 0.42,
+      ...BASE_MAT,
+      map: TEX_CACHE.ripstop,
+      normalMap: TEX_CACHE.ripstopNormal,
+      normalScale: new THREE.Vector2(1.1, 1.1),
+      roughness: 0.38,
       roughnessMap: TEX_CACHE.ripstop,
       metalness: 0.06,
       ior: 1.46,
-      clearcoat: 0.25,
-      clearcoatRoughness: 0.32,
-      reflectivity: 0.6,
+      clearcoat: 0.28,
+      clearcoatRoughness: 0.3,
+      reflectivity: 0.62,
       sheen: 0.6,
-      sheenRoughness: 0.3,
-      sheenColor: WHITE,
-      bumpMap: TEX_CACHE.ripstop,
-      bumpScale: 0.010
+      sheenRoughness: 0.28,
+      sheenColor: WHITE
     }
   },
   nomex: {
-    label: 'Nomex Aramid',
+    label: 'Nomex',
     stats: { shine: 18, flex: 72, cost: 100 },
     mat: {
-      roughness: 0.82,
+      ...BASE_MAT,
+      map: TEX_CACHE.nomex,
+      normalMap: TEX_CACHE.nomexNormal,
+      normalScale: new THREE.Vector2(1.45, 1.45),
+      roughness: 0.84,
       roughnessMap: TEX_CACHE.nomex,
       metalness: 0.02,
       ior: 1.45,
-      clearcoat: 0.0,
-      clearcoatRoughness: 1.0,
       reflectivity: 0.22,
       sheen: 0.65,
       sheenRoughness: 0.68,
-      sheenColor: WHITE,
-      bumpMap: TEX_CACHE.nomex, // Fixed typo here (`TEX_Cache` -> `TEX_CACHE`)
-      bumpScale: 0.018
+      sheenColor: WHITE
     }
   },
-  raceSatin: {
-    label: 'Race Satin',
-    stats: { shine: 65, flex: 80, cost: 70 },
+  satin: {
+    label: 'Satin',
+    stats: { shine: 68, flex: 82, cost: 65 },
     mat: {
-      roughness: 0.28,
-      roughnessMap: TEX_CACHE.ripstop,
-      metalness: 0.15,
+      ...BASE_MAT,
+      map: TEX_CACHE.satin,
+      normalMap: TEX_CACHE.satinNormal,
+      normalScale: new THREE.Vector2(0.35, 0.35),
+      roughness: 0.22,
+      roughnessMap: TEX_CACHE.satin,
+      metalness: 0.12,
       ior: 1.48,
-      clearcoat: 0.4,
-      clearcoatRoughness: 0.2,
-      reflectivity: 0.82,
-      sheen: 0.95,
-      sheenRoughness: 0.18,
-      sheenColor: WHITE,
-      bumpMap: TEX_CACHE.ripstop,
-      bumpScale: 0.005
+      anisotropy: 0.65,         // Stretches highlights across curved fabric folds like real satin
+      anisotropyRotation: 0.0,
+      clearcoat: 0.25,
+      clearcoatRoughness: 0.22,
+      reflectivity: 0.85,
+      sheen: 1.0,               // Strong silky edge luster
+      sheenRoughness: 0.16,
+      sheenColor: WHITE
     }
   },
+
   fleece: {
     label: 'Cotton Fleece',
     stats: { shine: 5, flex: 85, cost: 35 },
     mat: {
-      roughness: 0.96,
+      ...BASE_MAT,
+      map: TEX_CACHE.fleece,
+      normalMap: TEX_CACHE.fleeceNormal,
+      normalScale: new THREE.Vector2(1.25, 1.25),
+      roughness: 0.95,
       roughnessMap: TEX_CACHE.fleece,
       metalness: 0.0,
       ior: 1.42,
-      clearcoat: 0.0,
-      clearcoatRoughness: 1.0,
       reflectivity: 0.06,
-      sheen: 0.85,
-      sheenRoughness: 0.88,
-      sheenColor: WHITE,
-      bumpMap: TEX_CACHE.fleece,
-      bumpScale: 0.024
+      sheen: 0.9,
+      sheenRoughness: 0.86,
+      sheenColor: WHITE
     }
   },
   plush: {
     label: 'Plush Sherpa',
     stats: { shine: 2, flex: 90, cost: 50 },
     mat: {
+      ...BASE_MAT,
+      map: TEX_CACHE.plush,
+      normalMap: TEX_CACHE.plushNormal,
+      normalScale: new THREE.Vector2(1.6, 1.6),
       roughness: 1.0,
       roughnessMap: TEX_CACHE.plush,
       metalness: 0.0,
       ior: 1.4,
-      clearcoat: 0.0,
-      clearcoatRoughness: 1.0,
       reflectivity: 0.04,
       sheen: 1.0,
       sheenRoughness: 0.94,
-      sheenColor: WHITE,
-      bumpMap: TEX_CACHE.plush,
-      bumpScale: 0.042
+      sheenColor: WHITE
     }
   },
   corduroy: {
     label: 'Corduroy',
     stats: { shine: 12, flex: 65, cost: 55 },
     mat: {
+      ...BASE_MAT,
       map: TEX_CACHE.corduroy,
       normalMap: TEX_CACHE.corduroyNormal,
       normalScale: new THREE.Vector2(1.35, 1.35),
@@ -169,7 +208,6 @@ export const FABRICS = {
       roughnessMap: TEX_CACHE.corduroy,
       metalness: 0.0,
       ior: 1.43,
-      clearcoat: 0.0,
       reflectivity: 0.1,
       sheen: 1.0,
       sheenRoughness: 0.58,
@@ -180,35 +218,33 @@ export const FABRICS = {
     label: 'Denim',
     stats: { shine: 10, flex: 60, cost: 50 },
     mat: {
+      ...BASE_MAT,
       map: TEX_CACHE.denim,
       normalMap: TEX_CACHE.denimNormal,
-      normalScale: new THREE.Vector2(1.1, 1.1),
-      roughness: 0.94,
+      normalScale: new THREE.Vector2(1.45, 1.45),
+      roughness: 0.92,
       roughnessMap: TEX_CACHE.denim,
       metalness: 0.0,
-      clearcoat: 0.0,
-      sheen: 0.45,
-      sheenRoughness: 0.75,
-      sheenColor: new THREE.Color(0xc8d0dc)
+      sheen: 0.55,
+      sheenRoughness: 0.72,
+      sheenColor: new THREE.Color(0xdbe4f0)
     }
   },
-
   cotton: {
     label: 'Cotton',
     stats: { shine: 8, flex: 75, cost: 30 },
     mat: {
+      ...BASE_MAT,
       roughness: 0.88,
       roughnessMap: TEX_CACHE.cotton,
       metalness: 0.0,
       ior: 1.44,
-      clearcoat: 0.0,
-      clearcoatRoughness: 1.0,
       reflectivity: 0.1,
-      sheen: 0.55,             // Soft cotton fiber scatter
+      sheen: 0.55,
       sheenRoughness: 0.7,
       sheenColor: WHITE,
       bumpMap: TEX_CACHE.cotton,
-      bumpScale: 0.014         // Subtle breathable cotton weave depth
+      bumpScale: 0.012
     }
   }
 };

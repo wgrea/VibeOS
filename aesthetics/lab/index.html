@@ -111,17 +111,22 @@
           <div class="select-row">
             <label class="control-select-wrap">
               <span>Fabric</span>
-              <select id="outfit-fabric-select" class="lab-select">
-                <option value="leather" selected>Leather</option>
-                <option value="latex">Latex</option>
-                <option value="pvc">PVC</option>
-                <option value="nylon">Nylon</option>
-                <option value="fleece">Fleece</option>
-                <option value="plush">Plush</option>
-                <option value="denim">Denim</option>
-                <option value="corduroy">Corduroy</option>
-                <option value="cotton">Cotton</option>
-              </select>
+<select id="outfit-fabric-select" class="lab-select">
+  <option value="cotton" selected>Cotton</option>
+  <option value="denim">Denim</option>
+  <option value="nylon">Nylon</option>
+  <option value="fleece">Fleece</option>
+  <option value="leather">Leather</option>
+  <option value="satin">Satin</option> <!-- Note: keep value="raceSatin" unless you rename the key in presets.js -->
+  <option value="corduroy">Corduroy</option>
+  <option value="plush">Plush</option>
+  <option value="pvc">PVC</option>
+  <option value="nomex">Nomex</option>
+  <option value="latex">Latex</option>
+</select>
+
+
+
             </label>
 
             <label class="control-select-wrap">
@@ -145,10 +150,10 @@
               </select>
             </label>
 
-            <label class="control-select-wrap" id="color-select-wrap">
+           <div class="control-select-wrap" id="color-select-wrap">
               <span id="color-select-label">Color</span>
-              <select id="outfit-color-select" class="lab-select"></select>
-            </label>
+              <div id="outfit-color-swatches" class="outfit-color-swatches" role="group" aria-labelledby="color-select-label"></div>
+            </div>
           </div>
 
           <div id="outfit-multicolor-bar" class="outfit-multicolor-bar" hidden>

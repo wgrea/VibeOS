@@ -13,9 +13,10 @@ import { buildPants } from './garments/pants/index.js';
 import { initOutfitControls } from './controls.js';
 import { setupOutfitCamera, DESKTOP_CAM, AVATAR_CAM, DEFAULT_TARGET } from './camera.js';
 
-function createSlotStyle(fabric = 'leather', color = COLORS[0]) {
+function createSlotStyle(fabric = 'cotton', color = COLORS[0]) {
   return { fabric, color, colors: [color], palette: 'none' };
 }
+
 
 export function createOutfit({ box, camera, controls: orbitControls, domElement } = {}) {
   let eraRef = null;
@@ -40,10 +41,10 @@ export function createOutfit({ box, camera, controls: orbitControls, domElement 
     closure: 'zipper',
     activeSlot: 'none',
     styles: {
-      catsuit: createSlotStyle('latex', COLORS[0]),
-      onePiece: createSlotStyle('leather', COLORS[0]),
-      top: createSlotStyle('leather', COLORS[0]),
-      bottom: createSlotStyle('denim', COLORS[0])
+      catsuit: createSlotStyle('cotton', COLORS[0]),
+      onePiece: createSlotStyle('cotton', COLORS[0]),
+      top: createSlotStyle('cotton', COLORS[0]),
+      bottom: createSlotStyle('cotton', COLORS[0])
     }
   };
 
@@ -99,14 +100,15 @@ export function createOutfit({ box, camera, controls: orbitControls, domElement 
 
   function resolveStyle(slotKey) {
     const s = state.styles[slotKey];
-    if (!s) return { fabric: FABRICS.leather, color: COLORS[0], colors: [COLORS[0]], palette: AESTHETIC_PALETTES.none };
+    if (!s) return { fabric: FABRICS.cotton, color: COLORS[0], colors: [COLORS[0]], palette: AESTHETIC_PALETTES.none };
     return {
-      fabric: FABRICS[s.fabric] || FABRICS.leather,
+      fabric: FABRICS[s.fabric] || FABRICS.cotton,
       color: s.color || COLORS[0],
       colors: s.colors || [COLORS[0]],
       palette: AESTHETIC_PALETTES[s.palette] || AESTHETIC_PALETTES.none
     };
   }
+
 
   function syncOutfit() {
     setBodyType(state.bodyType);

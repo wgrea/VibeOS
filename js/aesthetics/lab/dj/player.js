@@ -294,21 +294,27 @@ export function createPlayer({ camera, domElement, box } = {}) {
         djControlsContainer.style.display = isActiveEra && visible ? 'block' : 'none';
       }
     },
-resetCamera(cam, controls) {
-  // Note: with defaultCameraPosition set, this only runs if you call it directly,
-  // but keep it consistent with the Vector3 above.
-  cam.position.set(0, 2.4, 5.2);
-  if (controls) {
-    controls.target.set(0, 0.0, -0.15);
-    controls.update();
-  }
-},
+    resetCamera(cam = camera, controls = null) {
+      if (!cam) return;
+      // Pulled back from (0, 2.4, 5.2) -> (0, 3.1, 6.6) for more margin around the deck & screen
+      cam.position.set(0, 3.1, 6.6);
+      if (controls) {
+        controls.target.set(0, 0.0, -0.15);
+        controls.update();
+      } else {
+        cam.lookAt(0, 0.0, -0.15);
+      }
+    },
     onSelect(isActive) {
       isActiveEra = isActive;
       if (djControlsContainer) {
         djControlsContainer.style.display = isActive ? 'block' : 'none';
       }
       if (djControls) djControls.hidden = !isActive;
+
+      if (isActive) {
+        this.resetCamera(camera);
+      }
 
       if (!isActive && !audio.paused) {
         audio.pause();
@@ -318,6 +324,7 @@ resetCamera(cam, controls) {
         updateScreen(!audio.paused);
       }
     },
+
     update(t, bounce, spring) {
       group.position.y = spring * 0.1;
       if (!audio.paused && state.analyser) {
