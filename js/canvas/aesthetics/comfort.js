@@ -35,6 +35,10 @@ createExperienceViewer({
 // --- Comfort Canvas Audio Controller (Scoped Strictly to Comfort) ---
 const COMFORT_TUNES = {
   goldenhour: '/tunes/goldenhour.mp3',
+  cloudcore: './tunes/cloudcoreethereal.mp3',
+  ethereal: './tunes/cloudcoreethereal.mp3',
+  bloomcore: './tunes/bloomcore.mp3',
+  'plaza-avatar': './tunes/plazaavatar.mp3'
 };
 
 if (!window.__vibeAudio) {

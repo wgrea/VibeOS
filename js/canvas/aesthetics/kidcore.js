@@ -31,6 +31,8 @@ createExperienceViewer({
 const KIDCORE_TUNES = {
   toyurism: '/tunes/toyurism.mp3',
   kawaii: '/tunes/kawaii.mp3',
+  imaginarium: './tunes/imaginarium.mp3',
+  whimsical: './tunes/whimsical.mp3',
 };
 
 if (!window.__vibeAudio) {

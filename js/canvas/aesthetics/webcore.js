@@ -19,108 +19,98 @@ createExperienceViewer({
   eraFactories: {
     oldweb: createOldWeb,
     zine: createZineRisograph,
-    dream: createDreamcore,
-    weird: createWeirdcore,
+    dreamcore: createDreamcore,
+    weirdcore: createWeirdcore,
     poolcore: createPoolcore,
     cyberia: createWebcoreCyberia,
   }
 });
 
-
-// --- Webcore Canvas Audio Controller (Scoped Strictly to Webcore) ---
-const WEBCORE_TUNES = {
-  poolcore: '/tunes/poolcore.mp3',
-    dreamcore: '/tunes/dreamcore.mp3',
-    weirdcore: '/tunes/weirdcore.mp3',
-};
-
-if (!window.__vibeAudio) {
-  window.__vibeAudio = new Audio();
-  window.__vibeAudio.loop = true;
-  window.__vibeAudio.volume = 0.5;
-}
-const vibeAudio = window.__vibeAudio;
-
-function stopWebcoreAudio() {
-  if (!window.__vibeAudioOwner || window.__vibeAudioOwner === 'webcore') {
-    vibeAudio.pause();
-    vibeAudio.currentTime = 0;
-    vibeAudio.removeAttribute('src');
-    vibeAudio.load();
-    window.__vibeTargetUrl = '';
-  }
-}
-
-function playWebcoreTrack(trackUrl) {
-  window.__vibeAudioOwner = 'webcore';
-
-  if (!trackUrl) {
-    stopWebcoreAudio();
-    return;
-  }
-
-  if (window.__vibeTargetUrl !== trackUrl) {
-    vibeAudio.pause();
-    vibeAudio.currentTime = 0;
-    window.__vibeTargetUrl = trackUrl;
-    vibeAudio.src = trackUrl;
-  }
-
-  vibeAudio.play().catch((err) => {
-    console.warn('VibeOS Audio Playback Notice:', err);
-  });
-}
-
-function syncWebcoreAudio() {
-  const webcoreSection = document.querySelector('.aesthetic-section[data-family="webcore"]');
-  if (!webcoreSection) {
-    stopWebcoreAudio();
-    return;
-  }
-
-  const activePill = webcoreSection.querySelector('.era-pill.active[data-era]');
-  const eraSlug = activePill ? activePill.dataset.era : '';
-  playWebcoreTrack(WEBCORE_TUNES[eraSlug] || '');
-}
-
-if (!window.__vibeAudioUnlockBound) {
-  window.__vibeAudioUnlockBound = true;
-  const unlock = () => {
-    if (window.__vibeTargetUrl && vibeAudio.paused) {
-      vibeAudio.play().catch(() => {});
-    }
+// --- Webcore Canvas Audio Controller ---
+(() => {
+  const WEBCORE_TUNES = {
+    poolcore: './tunes/poolcore.mp3',
+    dreamcore: './tunes/dreamcore.mp3',
+    weirdcore: './tunes/weirdcore.mp3',
+    cyberia: './tunes/cyberia.mp3',
   };
-  window.addEventListener('pointerdown', unlock, { passive: true });
-  window.addEventListener('keydown', unlock, { passive: true });
-}
 
-const webcoreObserver = new MutationObserver(() => syncWebcoreAudio());
-
-function attachWebcoreObserver() {
-  const pillBar = document.querySelector('.aesthetic-section[data-family="webcore"] .era-pill-bar');
-  if (!pillBar) return;
-  webcoreObserver.disconnect();
-  webcoreObserver.observe(pillBar, {
-    subtree: true,
-    attributes: true,
-    attributeFilter: ['class'],
-  });
-}
-
-attachWebcoreObserver();
-syncWebcoreAudio();
-
-document.addEventListener('click', (e) => {
-  if (e.target.closest('.aesthetic-section[data-family="webcore"]')) {
-    requestAnimationFrame(syncWebcoreAudio);
+  if (!window.__vibeAudio) {
+    window.__vibeAudio = new Audio();
+    window.__vibeAudio.loop = true;
+    window.__vibeAudio.volume = 0.5;
   }
-});
+  const audio = window.__vibeAudio;
 
-document.addEventListener('htmx:beforeSwap', () => {
-  stopWebcoreAudio();
-});
+  function stopWebcoreAudio() {
+    if (window.__vibeAudioOwner === 'webcore') {
+      audio.pause();
+      audio.currentTime = 0;
+      audio.removeAttribute('src');
+      audio.load();
+      window.__vibeTargetUrl = '';
+      window.__vibeAudioOwner = '';
+    }
+  }
 
-document.addEventListener('htmx:afterSwap', () => {
-  attachWebcoreObserver();
+  function playWebcoreTrack(trackUrl) {
+    if (!trackUrl) {
+      stopWebcoreAudio();
+      return;
+    }
+
+    window.__vibeAudioOwner = 'webcore';
+
+    if (window.__vibeTargetUrl !== trackUrl) {
+      audio.pause();
+      audio.currentTime = 0;
+      window.__vibeTargetUrl = trackUrl;
+      audio.src = trackUrl;
+    }
+
+    audio.play().catch((err) => {
+      console.warn('VibeOS Webcore Audio Notice:', err);
+    });
+  }
+
+  function syncWebcoreAudio() {
+    const section = document.querySelector('.aesthetic-section[data-family="webcore"]');
+    if (!section) {
+      stopWebcoreAudio();
+      return;
+    }
+
+    const activePill = section.querySelector('.era-pill.active[data-era]');
+    const eraSlug = activePill ? activePill.dataset.era.trim() : '';
+    playWebcoreTrack(WEBCORE_TUNES[eraSlug] || '');
+  }
+
+  if (!window.__webcoreControllerBound) {
+    window.__webcoreControllerBound = true;
+    const observer = new MutationObserver(() => syncWebcoreAudio());
+
+    const attachObserver = () => {
+      const pillBar = document.querySelector('.aesthetic-section[data-family="webcore"] .era-pill-bar');
+      if (!pillBar) return;
+      observer.disconnect();
+      observer.observe(pillBar, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    };
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.aesthetic-section[data-family="webcore"]')) {
+        requestAnimationFrame(syncWebcoreAudio);
+      }
+    });
+
+    document.addEventListener('htmx:beforeSwap', stopWebcoreAudio);
+    document.addEventListener('htmx:afterSwap', () => {
+      attachObserver();
+      syncWebcoreAudio();
+    });
+
+    window.__attachWebcoreObserver = attachObserver;
+  }
+
+  window.__attachWebcoreObserver();
   syncWebcoreAudio();
-});
+})();

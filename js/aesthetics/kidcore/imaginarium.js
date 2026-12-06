@@ -74,7 +74,6 @@ export function createImaginarium() {
 
   return {
     group,
-    draggable: gimbal,
     description:
       'Inspired by 90s discovery toy stores, science-museum gift shops, and hands-on planetarium kits, Imaginarium blends brass armillary gyroscopes, faceted violet prisms, and glossy glass marbles.',
     background: 'radial-gradient(circle at 50% 35%, #ddd6fe 0%, #8b5cf6 48%, #1e1b4b 100%)',

@@ -106,7 +106,7 @@ dreampunk: createDreampunk,
     vhspop: createVhsPop,
     oceangrunge: createOceanGrunge,
         barberbeats: createBarberBeats,
-    hypnagogic: createHypnagogicDrift,
+    hypnagogicdrift: createHypnagogicDrift,
     vaportwitch: createVaporTwitch,
         phonk: createPhonk,
     voidgaze: createVoidgaze,
@@ -127,103 +127,107 @@ slopwave:   createSlopwave,      // data-era="slopwave"
   }
 });
 
-// --- Vaporwave Canvas Audio Controller (Scoped Strictly to Vaporwave) ---
+// --- Vaporwave Canvas Audio Controller ---
+(() => {
 const VAPORWAVE_TUNES = {
-  mallsoft: '/tunes/mallsoft.mp3',
-  hypnoticdrift: '/tunes/hypnoticdrift.mp3',
-  lofi: '/tunes/late-night-lofi.mp3',
-  'late-night-lofi': '/tunes/late-night-lofi.mp3',
+  corecore: './tunes/corecore.mp3',
+  mallsoft: './tunes/mallsoft.mp3',
+  hypnagogicdrift: './tunes/hypnagogicdrift.mp3',
+  'hypnagogic-drift': './tunes/hypnagogicdrift.mp3',
+  lofi: './tunes/late-night-lofi.mp3',
+  'late-night-lofi': './tunes/late-night-lofi.mp3',
+  slushwave: './tunes/slushwave.mp3',
+  utopian: './tunes/utopianvirtual.mp3',
+  'utopian-virtual': './tunes/utopianvirtual.mp3',
+  hardvapor: './tunes/hardvapor.mp3',
+  oceangrunge: './tunes/oceangrunge.mp3',
+  'ocean-grunge': './tunes/oceangrunge.mp3',
+  'barber-beats': './tunes/barberbeats.mp3',
+  dreampunk: './tunes/dreampunk.mp3',
+  'faux-utopian': './tunes/fauxutopian.mp3',
 };
-// Reuse singleton audio player so tracks never overlap across families or HTMX swaps
-if (!window.__vibeAudio) {
-  window.__vibeAudio = new Audio();
-  window.__vibeAudio.loop = true;
-  window.__vibeAudio.volume = 0.5;
-}
-const vibeAudio = window.__vibeAudio;
 
-function stopVaporwaveAudio() {
-  if (!window.__vibeAudioOwner || window.__vibeAudioOwner === 'vaporwave') {
-    vibeAudio.pause();
-    vibeAudio.currentTime = 0;
-    vibeAudio.removeAttribute('src');
-    vibeAudio.load();
-    window.__vibeTargetUrl = '';
+
+
+console.log([...document.querySelectorAll('.family-drawer')].map(d => d.innerHTML).filter(Boolean));
+
+
+  if (!window.__vibeAudio) {
+    window.__vibeAudio = new Audio();
+    window.__vibeAudio.loop = true;
+    window.__vibeAudio.volume = 0.5;
   }
-}
+  const audio = window.__vibeAudio;
 
-function playVaporwaveTrack(trackUrl) {
-  window.__vibeAudioOwner = 'vaporwave';
-
-  if (!trackUrl) {
-    stopVaporwaveAudio();
-    return;
-  }
-
-  if (window.__vibeTargetUrl !== trackUrl) {
-    vibeAudio.pause();
-    vibeAudio.currentTime = 0;
-    window.__vibeTargetUrl = trackUrl;
-    vibeAudio.src = trackUrl;
-  }
-
-  vibeAudio.play().catch((err) => {
-    // Gracefully handle autoplay policy or missing 404 audio files without breaking execution
-    console.warn('VibeOS Audio Playback Notice:', err);
-  });
-}
-
-function syncVaporwaveAudio() {
-  const vaporwaveSection = document.querySelector('.aesthetic-section[data-family="vaporwave"]');
-  if (!vaporwaveSection) {
-    stopVaporwaveAudio();
-    return;
-  }
-
-  const activePill = vaporwaveSection.querySelector('.era-pill.active[data-era]');
-  const eraSlug = activePill ? activePill.dataset.era : '';
-  playVaporwaveTrack(VAPORWAVE_TUNES[eraSlug] || '');
-}
-
-// Unlock audio on first click/drag/keypress if refreshed directly on the Vaporwave page
-if (!window.__vibeAudioUnlockBound) {
-  window.__vibeAudioUnlockBound = true;
-  const unlock = () => {
-    if (window.__vibeTargetUrl && vibeAudio.paused) {
-      vibeAudio.play().catch(() => {});
+  function stopVaporwaveAudio() {
+    if (window.__vibeAudioOwner === 'vaporwave') {
+      audio.pause();
+      audio.currentTime = 0;
+      audio.removeAttribute('src');
+      audio.load();
+      window.__vibeTargetUrl = '';
+      window.__vibeAudioOwner = '';
     }
-  };
-  window.addEventListener('pointerdown', unlock, { passive: true });
-  window.addEventListener('keydown', unlock, { passive: true });
-}
-
-const vaporwaveObserver = new MutationObserver(() => syncVaporwaveAudio());
-
-function attachVaporwaveObserver() {
-  const pillBar = document.querySelector('.aesthetic-section[data-family="vaporwave"] .era-pill-bar');
-  if (!pillBar) return;
-  vaporwaveObserver.disconnect();
-  vaporwaveObserver.observe(pillBar, {
-    subtree: true,
-    attributes: true,
-    attributeFilter: ['class'],
-  });
-}
-
-attachVaporwaveObserver();
-syncVaporwaveAudio();
-
-document.addEventListener('click', (e) => {
-  if (e.target.closest('.aesthetic-section[data-family="vaporwave"]')) {
-    requestAnimationFrame(syncVaporwaveAudio);
   }
-});
 
-document.addEventListener('htmx:beforeSwap', () => {
-  stopVaporwaveAudio();
-});
+  function playVaporwaveTrack(trackUrl) {
+    if (!trackUrl) {
+      stopVaporwaveAudio();
+      return;
+    }
 
-document.addEventListener('htmx:afterSwap', () => {
-  attachVaporwaveObserver();
+    window.__vibeAudioOwner = 'vaporwave';
+
+    if (window.__vibeTargetUrl !== trackUrl) {
+      audio.pause();
+      audio.currentTime = 0;
+      window.__vibeTargetUrl = trackUrl;
+      audio.src = trackUrl;
+    }
+
+    audio.play().catch((err) => {
+      console.warn('VibeOS Vaporwave Audio Notice:', err);
+    });
+  }
+
+  function syncVaporwaveAudio() {
+    const section = document.querySelector('.aesthetic-section[data-family="vaporwave"]');
+    if (!section) {
+      stopVaporwaveAudio();
+      return;
+    }
+
+    const activePill = section.querySelector('.era-pill.active[data-era]');
+    const eraSlug = activePill ? activePill.dataset.era.trim() : '';
+    playVaporwaveTrack(VAPORWAVE_TUNES[eraSlug] || '');
+  }
+
+  if (!window.__vaporwaveControllerBound) {
+    window.__vaporwaveControllerBound = true;
+    const observer = new MutationObserver(() => syncVaporwaveAudio());
+
+    const attachObserver = () => {
+      const pillBar = document.querySelector('.aesthetic-section[data-family="vaporwave"] .era-pill-bar');
+      if (!pillBar) return;
+      observer.disconnect();
+      observer.observe(pillBar, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    };
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.aesthetic-section[data-family="vaporwave"]')) {
+        requestAnimationFrame(syncVaporwaveAudio);
+      }
+    });
+
+    document.addEventListener('htmx:beforeSwap', stopVaporwaveAudio);
+    document.addEventListener('htmx:afterSwap', () => {
+      attachObserver();
+      syncVaporwaveAudio();
+    });
+
+    window.__attachVaporwaveObserver = attachObserver;
+  }
+
+  window.__attachVaporwaveObserver();
   syncVaporwaveAudio();
-});
+})();

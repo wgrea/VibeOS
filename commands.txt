@@ -2,10 +2,25 @@ To run:
 npx serve
 
 To show file directory tree: 
+.\Get-FilteredTrees.ps1 .js -OnlyAesthetics -RemainingOnly
+.\Get-FilteredTrees.ps1 .js -OnlyAesthetics
 .\Get-FilteredTrees.ps1 .js
 .\Get-FilteredTrees.ps1 .css 
 .\Get-FilteredTrees.ps1 .html 
 tree /f
+
+
+Convert .mov to .mp3:
+# 1. Download and extract portable FFmpeg
+$ProgressPreference = 'SilentlyContinue'
+$u = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String("aHR0cHM6Ly9naXRodWIuY29tL0J0Yk4vRkZtcGVnLUJ1aWxkcy9yZWxlYXNlcy9kb3dubG9hZC9sYXRlc3QvZmZtcGVnLW1hc3Rlci1sYXRlc3Qtd2luNjQtZ3BsLnppcA=="))
+Invoke-WebRequest -Uri $u -OutFile "$env:TEMP\ffmpeg.zip"
+Expand-Archive -Path "$env:TEMP\ffmpeg.zip" -DestinationPath "$env:TEMP\ffmpeg" -Force
+$ffmpeg = (Get-ChildItem -Path "$env:TEMP\ffmpeg" -Filter "ffmpeg.exe" -Recurse | Select-Object -First 1).FullName
+
+# 2. Convert all .mov files to .mp3
+Get-ChildItem *.mov | ForEach-Object { & $ffmpeg -i $_.Name -vn -acodec libmp3lame -q:a 2 ($_.BaseName + ".mp3") }
+
 
 
 Your Canvas Controller (js/[family]-canvas.js)

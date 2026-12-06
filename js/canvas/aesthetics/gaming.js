@@ -25,8 +25,10 @@ createExperienceViewer({
 });
 // --- Gaming Canvas Audio Controller (Scoped Strictly to Gaming) ---
 const ERA_TUNES = {
-  'y2k-arena': new URL('../../tunes/y2karena.mp3', import.meta.url).href,
-  // More for 2019-ambience and mallsoft y2k: new URL('../../tunes/y2k.mp3', import.meta.url).href,
+  'physical-media': './tunes/physicalmedia.mp3',
+  'liberty-core': './tunes/libertycore.mp3',
+  'san-andreas': './tunes/sanandreas.mp3',
+  'vice-city': './tunes/vicecity.mp3',
 };
 
 // Shared singleton audio player so menu & family canvases never overlap

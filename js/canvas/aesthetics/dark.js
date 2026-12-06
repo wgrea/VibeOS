@@ -32,3 +32,110 @@ createExperienceViewer({
     cctv: createCCTVcore,
   },
 });
+
+// --- Dark Canvas Audio Controller (Scoped Strictly to Dark) ---
+const DARK_TUNES = {
+  carnival: './tunes/carnival.mp3',
+  // eery: './tunes/eery.mp3',
+  // cornfield: '',
+  // witch: '',
+  // scammer: '',
+  // captchacore: '',
+  // bastardcore: '',
+  // gybercore: '',
+  // grunge: '',
+  // emo: '',
+  // surveillance: '',
+  // cctv: '',
+};
+
+if (!window.__vibeAudio) {
+  window.__vibeAudio = new Audio();
+  window.__vibeAudio.loop = true;
+  window.__vibeAudio.volume = 0.5;
+}
+const vibeAudio = window.__vibeAudio;
+
+function stopDarkAudio() {
+  if (!window.__vibeAudioOwner || window.__vibeAudioOwner === 'dark') {
+    vibeAudio.pause();
+    vibeAudio.currentTime = 0;
+    vibeAudio.removeAttribute('src');
+    vibeAudio.load();
+    window.__vibeTargetUrl = '';
+  }
+}
+
+function playDarkTrack(trackUrl) {
+  window.__vibeAudioOwner = 'dark';
+
+  if (!trackUrl) {
+    stopDarkAudio();
+    return;
+  }
+
+  if (window.__vibeTargetUrl !== trackUrl) {
+    vibeAudio.pause();
+    vibeAudio.currentTime = 0;
+    window.__vibeTargetUrl = trackUrl;
+    vibeAudio.src = trackUrl;
+  }
+
+  vibeAudio.play().catch((err) => {
+    console.warn('VibeOS Audio Playback Notice:', err);
+  });
+}
+
+function syncDarkAudio() {
+  const darkSection = document.querySelector('.aesthetic-section[data-family="dark"]');
+  if (!darkSection) {
+    stopDarkAudio();
+    return;
+  }
+
+  const activePill = darkSection.querySelector('.era-pill.active[data-era]');
+  const eraSlug = activePill ? activePill.dataset.era : '';
+  playDarkTrack(DARK_TUNES[eraSlug] || '');
+}
+
+if (!window.__vibeAudioUnlockBound) {
+  window.__vibeAudioUnlockBound = true;
+  const unlock = () => {
+    if (window.__vibeTargetUrl && vibeAudio.paused) {
+      vibeAudio.play().catch(() => {});
+    }
+  };
+  window.addEventListener('pointerdown', unlock, { passive: true });
+  window.addEventListener('keydown', unlock, { passive: true });
+}
+
+const darkObserver = new MutationObserver(() => syncDarkAudio());
+
+function attachDarkObserver() {
+  const pillBar = document.querySelector('.aesthetic-section[data-family="dark"] .era-pill-bar');
+  if (!pillBar) return;
+  darkObserver.disconnect();
+  darkObserver.observe(pillBar, {
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['class'],
+  });
+}
+
+attachDarkObserver();
+syncDarkAudio();
+
+document.addEventListener('click', (e) => {
+  if (e.target.closest('.aesthetic-section[data-family="dark"]')) {
+    requestAnimationFrame(syncDarkAudio);
+  }
+});
+
+document.addEventListener('htmx:beforeSwap', () => {
+  stopDarkAudio();
+});
+
+document.addEventListener('htmx:afterSwap', () => {
+  attachDarkObserver();
+  syncDarkAudio();
+});
