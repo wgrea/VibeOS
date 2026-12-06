@@ -109,7 +109,7 @@ export const TRACKS = [
   },
   {
     id: 'imaginarium',
-    title: 'Imaginarium',
+    title: 'Comforting Sleep',
     src: './tunes/imaginarium.mp3',
     location: 'imaginarium',
     locationLabel: 'Kidcore / Imaginarium',
@@ -198,7 +198,7 @@ export const TRACKS = [
   },
     {
     id: 'slushwave',
-    title: 'Slushwave',
+    title: 'Japan',
     src: './tunes/slushwave.mp3',
     location: 'slushwave',
     locationLabel: 'Vaporwave / Slushwave',
@@ -214,7 +214,7 @@ export const TRACKS = [
   },
   {
     id: 'utopian-virtual',
-    title: 'Utopian Virtual',
+    title: 'Tokyo Alleyway',
     src: './tunes/utopianvirtual.mp3',
     location: 'utopian-virtual',
     locationLabel: 'Vaporwave / Utopian Virtual',
@@ -297,7 +297,7 @@ export const TRACKS = [
     title: '3am in LA',
     src: './tunes/sanandreas.mp3',
     location: 'san-andreas',
-    locationLabel: 'Gaming & World / San Andreas',
+    locationLabel: 'Gaming / San Andreas',
     jukeboxOnly: false
   },
   {
