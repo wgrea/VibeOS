@@ -1,18 +1,18 @@
-// js/canvas/indie-sleaze.js
 import { createExperienceViewer } from '../experience-viewer.js';
 
-import { createClubSleaze }   from '../../aesthetics/indie-sleaze/club.js';
+import { createClubSleaze } from '../../aesthetics/indie-sleaze/club.js';
 import { createTumblrMySpace } from '../../aesthetics/indie-sleaze/tumblr-myspace.js';
+import { createIndieSleazeRevival } from '../../aesthetics/indie-sleaze/indie-sleaze-revival.js';
 
 createExperienceViewer({
   containerId: 'indie-sleaze-canvas-container',
-
+  stageId: 'era-stage',
   defaultEra: 'club',
-
   eraFactories: {
-    club:   createClubSleaze,
+    club: createClubSleaze,
     tumblr: createTumblrMySpace,
-  }
+    revival: createIndieSleazeRevival,
+  },
 });
 
 // --- Indie Sleaze Canvas Audio Controller (Scoped Strictly to Indie Sleaze) ---

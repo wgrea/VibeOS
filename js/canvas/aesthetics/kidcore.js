@@ -1,4 +1,3 @@
-// js/canvas/aesthetics/kidcore.js
 import { createExperienceViewer } from '../experience-viewer.js';
 
 import { createKidCandy } from '../../aesthetics/kidcore/kid-candy.js';
@@ -10,9 +9,12 @@ import { createImaginarium } from '../../aesthetics/kidcore/imaginarium.js';
 import { createWhimsical } from '../../aesthetics/kidcore/whimsical.js';
 import { createUtopianScholastic } from '../../aesthetics/kidcore/utopian-scholastic.js';
 import { createHeisei } from '../../aesthetics/kidcore/heisei.js';
+import { createCuteAlism } from '../../aesthetics/kidcore/cute-alism.js';
+import { createWubbzyVector } from '../../aesthetics/kidcore/wubbzy-vector.js';
 
 createExperienceViewer({
   containerId: 'kidcore-canvas-container',
+  stageId: 'kidcore-stage',
   defaultEra: 'kid-candy',
   eraFactories: {
     'kid-candy': createKidCandy,
@@ -24,6 +26,8 @@ createExperienceViewer({
     whimsical: createWhimsical,
     'utopian-scholastic': createUtopianScholastic,
     heisei: createHeisei,
+    'cute-alism': createCuteAlism,
+    'wubbzy-vector': createWubbzyVector,
   },
 });
 

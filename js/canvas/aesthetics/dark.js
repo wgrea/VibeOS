@@ -1,4 +1,3 @@
-// js/canvas/aesthetics/dark.js
 import { createExperienceViewer } from '../experience-viewer.js';
 
 import { createCornfield } from '../../aesthetics/dark/cornfield/index.js';
@@ -13,9 +12,17 @@ import { createGrunge } from '../../aesthetics/dark/grunge.js';
 import { createEmo } from '../../aesthetics/dark/emo.js';
 import { createSurveillance } from '../../aesthetics/dark/surveillance.js';
 import { createCCTVcore } from '../../aesthetics/dark/cctvcore.js';
+import { createBrutalism } from '../../aesthetics/dark/brutalism.js';
+import { createDoomer } from '../../aesthetics/dark/doomer.js';
+import { createFoggyTrain } from '../../aesthetics/dark/foggy-train.js';
+import { createObsidianStudio } from '../../aesthetics/dark/obsidian-studio.js';
+import { createUncannyValley } from '../../aesthetics/dark/uncanny-valley.js';
+import { createVampRomantic } from '../../aesthetics/dark/vamp-romantic.js';
+import { createHorrorSwamp } from '../../aesthetics/dark/horror-swamp.js';
 
 createExperienceViewer({
   containerId: 'dark-canvas-container',
+  stageId: 'dark-stage',
   defaultEra: 'cornfield',
   eraFactories: {
     cornfield: createCornfield,
@@ -30,23 +37,19 @@ createExperienceViewer({
     emo: createEmo,
     surveillance: createSurveillance,
     cctv: createCCTVcore,
+    brutalism: createBrutalism,
+    doomer: createDoomer,
+    'foggy-train': createFoggyTrain,
+    'obsidian-studio': createObsidianStudio,
+    'uncanny-valley': createUncannyValley,
+    'vamp-romantic': createVampRomantic,
+    'horror-swamp': createHorrorSwamp,
   },
 });
 
 // --- Dark Canvas Audio Controller (Scoped Strictly to Dark) ---
 const DARK_TUNES = {
   carnival: './tunes/carnival.mp3',
-  // eery: './tunes/eery.mp3',
-  // cornfield: '',
-  // witch: '',
-  // scammer: '',
-  // captchacore: '',
-  // bastardcore: '',
-  // gybercore: '',
-  // grunge: '',
-  // emo: '',
-  // surveillance: '',
-  // cctv: '',
 };
 
 if (!window.__vibeAudio) {

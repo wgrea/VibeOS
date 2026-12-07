@@ -1,6 +1,8 @@
-// js/comfort-canvas.js
 import { createExperienceViewer } from '../experience-viewer.js';
 import { createSlowcore } from '../../aesthetics/comfort/slowcore.js';
+import { createAmbientFocus } from '../../aesthetics/comfort/ambient-focus.js';
+import { createBedroomPop } from '../../aesthetics/comfort/bedroom-pop.js';
+import { createIndiePop } from '../../aesthetics/comfort/indie-pop.js';
 import { createCottagecore } from '../../aesthetics/comfort/cottagecore.js';
 import { createCabincore } from '../../aesthetics/comfort/cabincore.js';
 import { createGoblincore } from '../../aesthetics/comfort/goblincore.js';
@@ -18,6 +20,9 @@ createExperienceViewer({
   defaultEra: 'slowcore',
   eraFactories: {
     slowcore: createSlowcore,
+    'ambient-focus': createAmbientFocus,
+    'bedroom-pop': createBedroomPop,
+    'indie-pop': createIndiePop,
     cottagecore: createCottagecore,
     cabincore: createCabincore,
     goblincore: createGoblincore,
@@ -34,11 +39,11 @@ createExperienceViewer({
 
 // --- Comfort Canvas Audio Controller (Scoped Strictly to Comfort) ---
 const COMFORT_TUNES = {
-  goldenhour: '/tunes/goldenhour.mp3',
+  goldenhour: './tunes/goldenhour.mp3',
   cloudcore: './tunes/cloudcoreethereal.mp3',
   ethereal: './tunes/cloudcoreethereal.mp3',
   bloomcore: './tunes/bloomcore.mp3',
-  'plaza-avatar': './tunes/plazaavatar.mp3'
+  plaza: './tunes/plazaavatar.mp3',
 };
 
 if (!window.__vibeAudio) {

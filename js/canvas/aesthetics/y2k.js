@@ -1,28 +1,26 @@
-// js/canvas/y2k.js
 import { createExperienceViewer } from '../experience-viewer.js';
 
 import { createCyberY2k } from '../../aesthetics/y2k/cyber.js';
 import { createY2kArena } from '../../aesthetics/y2k/arena.js';
 import { createMcBling } from '../../aesthetics/y2k/mcbling.js';
+import { createBubblegumY2k } from '../../aesthetics/y2k/bubblegum.js';
+import { createHyperpopY2k } from '../../aesthetics/y2k/hyperpop.js';
 
 createExperienceViewer({
   containerId: 'y2k-canvas-container',
-
+  stageId: 'era-stage',
   defaultEra: 'cyber',
-
   eraFactories: {
     cyber: createCyberY2k,
     arena: createY2kArena,
     mcbling: createMcBling,
+    bubblegum: createBubblegumY2k,
+    hyperpop: createHyperpopY2k,
   },
 });
-
 // --- Y2K Canvas Audio Controller (Scoped Strictly to Y2K) ---
 const ERA_TUNES = {
   'arena': new URL('/tunes/y2karena.mp3', import.meta.url).href,
-  // future tracks keyed by the same data-era slugs above:
-  // cyber:   new URL('../../tunes/y2k-cyber.mp3', import.meta.url).href,
-  // mcbling: new URL('../../tunes/y2k-mcbling.mp3', import.meta.url).href,
 };
 
 // Shared singleton audio player so menu & family canvases never overlap

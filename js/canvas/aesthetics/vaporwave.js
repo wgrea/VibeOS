@@ -1,93 +1,42 @@
-// js/vaporwave-canvas.js
-import { createExperienceViewer }
-  from '../experience-viewer.js';
+import { createExperienceViewer } from '../experience-viewer.js';
 
-import { createEccojams }
-  from '../../aesthetics/vaporwave/eccojams.js';
-
-import { createFloralShoppe }
-  from '../../aesthetics/vaporwave/floral-shoppe.js';
-
-import { createMallsoft }
-  from '../../aesthetics/vaporwave/mallsoft/index.js';
-
-import { createFutureFunk }
-  from '../../aesthetics/vaporwave/future-funk.js';
-
-import { createSlushwave }
-  from '../../aesthetics/vaporwave/slushwave.js';
-
-import { createUtopianVirtual }
-  from '../../aesthetics/vaporwave/utopian-virtual.js';
-
-
+import { createEccojams } from '../../aesthetics/vaporwave/eccojams.js';
+import { createFloralShoppe } from '../../aesthetics/vaporwave/floral-shoppe.js';
+import { createMallsoft } from '../../aesthetics/vaporwave/mallsoft/index.js';
+import { createFutureFunk } from '../../aesthetics/vaporwave/future-funk.js';
+import { createSlushwave } from '../../aesthetics/vaporwave/slushwave.js';
+import { createUtopianVirtual } from '../../aesthetics/vaporwave/utopian-virtual.js';
 import { createBrokenTransmission } from '../../aesthetics/vaporwave/broken-transmission.js';
 import { createDreampunk } from '../../aesthetics/vaporwave/dreampunk.js';
-
-import { createLateNightLofi }
-  from '../../aesthetics/vaporwave/late-night-lofi.js';
-
-import { createDolphin }
-  from '../../aesthetics/vaporwave/dolphin.js';
-  import { createVaportrap }
-  from '../../aesthetics/vaporwave/vaportrap.js';
-
-import { createSimpsonswave }
-  from '../../aesthetics/vaporwave/simpsonswave.js';
-import { createFauxUtopian }
-  from '../../aesthetics/vaporwave/faux-utopian.js';
-
-import { createHardvapour }
-  from '../../aesthetics/vaporwave/hardvapour.js';
-
-import { createVhsPop }
-  from '../../aesthetics/vaporwave/vhs-pop.js';
-
-import { createOceanGrunge }
-  from '../../aesthetics/vaporwave/ocean-grunge.js';
-import { createBarberBeats }
-  from '../../aesthetics/vaporwave/barber-beats.js';
-
-import { createHypnagogicDrift }
-  from '../../aesthetics/vaporwave/hypnagogic-drift.js';
-
-import { createVaporTwitch }
-  from '../../aesthetics/vaporwave/vapor-twitch.js';
-
-import { createPhonk }
-  from '../../aesthetics/vaporwave/phonk.js';
-
-import { createVoidgaze }
-  from '../../aesthetics/vaporwave/voidgaze.js';
-
-import { createDariacore }
-  from '../../aesthetics/vaporwave/dariacore.js';
-
-import { createHexd }
-  from '../../aesthetics/vaporwave/hexd.js';
-
-import { createKrushclub }
-  from '../../aesthetics/vaporwave/krushclub.js';
-
-import { createPluggnb }
-  from '../../aesthetics/vaporwave/pluggnb.js';
-
-import { createPromptCore }
-  from '../../aesthetics/vaporwave/prompt-core.js';
-  import { createScenecore } from '../../aesthetics/vaporwave/scenecore.js';
-import { createSlopwave }  from '../../aesthetics/vaporwave/slopwave.js';
-
-import { createGhostPop }
-  from '../../aesthetics/vaporwave/ghost-pop.js';
+import { createLateNightLofi } from '../../aesthetics/vaporwave/late-night-lofi.js';
+import { createDolphin } from '../../aesthetics/vaporwave/dolphin.js';
+import { createVaportrap } from '../../aesthetics/vaporwave/vaportrap.js';
+import { createSimpsonswave } from '../../aesthetics/vaporwave/simpsonswave.js';
+import { createFauxUtopian } from '../../aesthetics/vaporwave/faux-utopian.js';
+import { createHardvapour } from '../../aesthetics/vaporwave/hardvapour.js';
+import { createVhsPop } from '../../aesthetics/vaporwave/vhs-pop.js';
+import { createOceanGrunge } from '../../aesthetics/vaporwave/ocean-grunge.js';
+import { createBarberBeats } from '../../aesthetics/vaporwave/barber-beats.js';
+import { createHypnagogicDrift } from '../../aesthetics/vaporwave/hypnagogic-drift.js';
+import { createVaporTwitch } from '../../aesthetics/vaporwave/vapor-twitch.js';
+import { createPhonk } from '../../aesthetics/vaporwave/phonk.js';
+import { createVoidgaze } from '../../aesthetics/vaporwave/voidgaze.js';
+import { createDariacore } from '../../aesthetics/vaporwave/dariacore.js';
+import { createHexd } from '../../aesthetics/vaporwave/hexd.js';
+import { createKrushclub } from '../../aesthetics/vaporwave/krushclub.js';
+import { createPluggnb } from '../../aesthetics/vaporwave/pluggnb.js';
+import { createPromptCore } from '../../aesthetics/vaporwave/prompt-core.js';
+import { createScenecore } from '../../aesthetics/vaporwave/scenecore.js';
+import { createSlopwave } from '../../aesthetics/vaporwave/slopwave.js';
+import { createGhostPop } from '../../aesthetics/vaporwave/ghost-pop.js';
 import { createCorecore } from '../../aesthetics/vaporwave/corecore.js';
+import { createSovietwave } from '../../aesthetics/vaporwave/sovietwave.js';
 
 createExperienceViewer({
   containerId: 'vaporwave-canvas-container',
-
+  stageId: 'era-stage',
   defaultEra: 'eccojams',
-
   allowFirstPerson: true,
-
   eraFactories: {
     eccojams: createEccojams,
     floral: createFloralShoppe,
@@ -95,36 +44,32 @@ createExperienceViewer({
     futurefunk: createFutureFunk,
     slushwave: createSlushwave,
     utopian: createUtopianVirtual,
-signalwave: createBrokenTransmission,
-dreampunk: createDreampunk,
+    signalwave: createBrokenTransmission,
+    dreampunk: createDreampunk,
     lofi: createLateNightLofi,
     dolphin: createDolphin,
-        vaportrap: createVaportrap,
+    vaportrap: createVaportrap,
     simpsonswave: createSimpsonswave,
-        fauxutopian: createFauxUtopian,
+    fauxutopian: createFauxUtopian,
     hardvapour: createHardvapour,
     vhspop: createVhsPop,
     oceangrunge: createOceanGrunge,
-        barberbeats: createBarberBeats,
+    barberbeats: createBarberBeats,
     hypnagogicdrift: createHypnagogicDrift,
     vaportwitch: createVaporTwitch,
-        phonk: createPhonk,
+    phonk: createPhonk,
     voidgaze: createVoidgaze,
     dariacore: createDariacore,
     hexd: createHexd,
     pluggnb: createPluggnb,
     ghostpop: createGhostPop,
     corecore: createCorecore,
-    krushclub:  createKrushclub,     // data-era="krushclub"
-scenecore:  createScenecore,     // data-era="scenecore"
-promptcore: createPromptCore,    // data-era="promptcore"
-slopwave:   createSlopwave,      // data-era="slopwave"
-
-
-
-
-
-  }
+    krushclub: createKrushclub,
+    scenecore: createScenecore,
+    promptcore: createPromptCore,
+    slopwave: createSlopwave,
+    sovietwave: createSovietwave,
+  },
 });
 
 // --- Vaporwave Canvas Audio Controller ---
