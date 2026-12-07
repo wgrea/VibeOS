@@ -4,6 +4,7 @@ npx serve
 To show file directory tree: 
 .\Get-FilteredTrees.ps1 .js -OnlyAesthetics -RemainingOnly
 .\Get-FilteredTrees.ps1 .js -OnlyAesthetics
+tree "js\aesthetics\[mega-aesthetic]" /f
 .\Get-FilteredTrees.ps1 .js
 .\Get-FilteredTrees.ps1 .css 
 .\Get-FilteredTrees.ps1 .html 

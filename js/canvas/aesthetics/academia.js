@@ -1,8 +1,11 @@
 // js/canvas/academia.js
 import { createExperienceViewer } from '../experience-viewer.js';
 
-import { createDarkAcademia }  from '../../aesthetics/academia/dark.js';   // was dark-academia.js
-import { createLightAcademia } from '../../aesthetics/academia/light.js';  // was light-academia.js
+import { createDarkAcademia }  from '../../aesthetics/academia/dark.js';
+import { createLightAcademia } from '../../aesthetics/academia/light.js';
+import { createCastlecore }    from '../../aesthetics/academia/castlecore.js';
+import { createLibrarianChic } from '../../aesthetics/academia/librarian-chic.js';
+import { createPoetcore }      from '../../aesthetics/academia/poetcore.js';
 
 createExperienceViewer({
   containerId: 'academia-canvas-container',
@@ -10,8 +13,11 @@ createExperienceViewer({
   defaultEra: 'dark-academia',
 
   eraFactories: {
-    'dark-academia': createDarkAcademia,
+    'dark-academia':  createDarkAcademia,
     'light-academia': createLightAcademia,
+    'castlecore':     createCastlecore,
+    'librarian-chic': createLibrarianChic,
+    'poetcore':       createPoetcore,
   }
 });
 

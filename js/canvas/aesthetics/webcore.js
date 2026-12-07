@@ -1,37 +1,33 @@
 // js/canvas/webcore.js
 import { createExperienceViewer } from '../experience-viewer.js';
 
-import { createOldWeb }          from '../../aesthetics/webcore/old.js';
-import { createPoolcore }        from '../../aesthetics/webcore/poolcore/index.js';
-import { createZineRisograph }   from '../../aesthetics/webcore/zine-risograph.js';
-
-// Moved in from other families
-import { createDreamcore }       from '../../aesthetics/webcore/dreamcore.js';
-import { createWeirdcore }       from '../../aesthetics/webcore/weirdcore.js';
-import { createWebcoreCyberia }  from '../../aesthetics/webcore/cyberia.js';
+import { createOldWeb }             from '../../aesthetics/webcore/old.js';
+import { createFlashAnimation } from '../../aesthetics/webcore/flash-animation.js';
+import { createVirtualWorlds }  from '../../aesthetics/webcore/virtual-worlds.js';
+import { createFilterCollage }  from '../../aesthetics/webcore/filter-collage.js';
+import { createPastelGrunge }   from '../../aesthetics/webcore/pastel-grunge.js';
+import { createZineRisograph }      from '../../aesthetics/webcore/zine-risograph.js';
+import { createWebcoreCyberia }     from '../../aesthetics/webcore/cyberia.js';
 
 createExperienceViewer({
   containerId: 'webcore-canvas-container',
-  allowFirstPerson: true,
 
   defaultEra: 'oldweb',
 
   eraFactories: {
-    oldweb: createOldWeb,
-    zine: createZineRisograph,
-    dreamcore: createDreamcore,
-    weirdcore: createWeirdcore,
-    poolcore: createPoolcore,
-    cyberia: createWebcoreCyberia,
+    'oldweb':               createOldWeb,
+    'flash-animation':      createFlashAnimation,
+    'virtual-worlds': createVirtualWorlds,
+    'filter-collage': createFilterCollage,
+    'pastel-grunge':   createPastelGrunge,
+    'zine':                 createZineRisograph,
+    'cyberia':              createWebcoreCyberia,
   }
 });
 
 // --- Webcore Canvas Audio Controller ---
 (() => {
   const WEBCORE_TUNES = {
-    poolcore: './tunes/poolcore.mp3',
-    dreamcore: './tunes/dreamcore.mp3',
-    weirdcore: './tunes/weirdcore.mp3',
     cyberia: './tunes/cyberia.mp3',
   };
 

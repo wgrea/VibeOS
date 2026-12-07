@@ -15,6 +15,8 @@ import "../canvas/aesthetics/webcore.js";
 import "../canvas/aesthetics/academia.js";
 import "../canvas/aesthetics/glam.js";
 import "../canvas/aesthetics/indie-sleaze.js";
+import "../canvas/aesthetics/liminal.js";
+import "../canvas/aesthetics/tabula-rasa.js";
 
 // 1. Toggle-close when clicking an already-open family card
 document.addEventListener("htmx:beforeRequest", (e) => {

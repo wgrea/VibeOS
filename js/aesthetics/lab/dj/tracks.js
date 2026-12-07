@@ -184,7 +184,7 @@ export const TRACKS = [
   {
     id: 'Jukebox Only',
     title: 'Sushi (Electro Classical)',
-    src: './tunes/suhsielectroclassicaljukeboxonly.mp3',
+    src: './tunes/sushielectroclassicaljukeboxonly.mp3',
     location: 'Jukebox Only',
     jukeboxOnly: true
   },
