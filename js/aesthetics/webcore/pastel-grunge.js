@@ -6,14 +6,22 @@ function createCheckeredTexture() {
   canvas.height = 256;
   const ctx = canvas.getContext('2d');
 
-  // 2015-2016 Tumblr black-and-white / lavender checkerboard
+  // 2015–2016 Tumblr charcoal-and-lavender checkerboard
   const sq = 32;
   for (let y = 0; y < 256; y += sq) {
     for (let x = 0; x < 256; x += sq) {
-      const even = ((x / sq) + (y / sq)) % 2 === 0;
+      const even = (x / sq + y / sq) % 2 === 0;
       ctx.fillStyle = even ? '#141418' : '#e0c3fc';
       ctx.fillRect(x, y, sq, sq);
     }
+  }
+
+  // Subtle grunge speckles for worn Tumblr texture feel
+  for (let i = 0; i < 360; i++) {
+    const gx = (i * 67 + 19) % 256;
+    const gy = (i * 131 + 43) % 256;
+    ctx.fillStyle = i % 2 === 0 ? 'rgba(255, 255, 255, 0.04)' : 'rgba(9, 6, 13, 0.14)';
+    ctx.fillRect(gx, gy, 2, 2);
   }
 
   const tex = new THREE.CanvasTexture(canvas);
@@ -28,7 +36,7 @@ export function createPastelGrunge({ camera, domElement, box } = {}) {
   const disposables = [];
   const track = (x) => (disposables.push(x), x);
 
-  // Lighting: soft lilac glow + stark monochrome rim
+  // Lighting: soft lilac glow + stark monochrome/pastel rim
   group.add(new THREE.AmbientLight(0xd8bbff, 0.85));
   group.add(new THREE.HemisphereLight(0xf3d5f5, 0x1a1625, 0.75));
 
@@ -42,21 +50,46 @@ export function createPastelGrunge({ camera, domElement, box } = {}) {
 
   // Shared Materials
   const checkerTex = track(createCheckeredTexture());
-  const checkerMat = track(new THREE.MeshStandardMaterial({ map: checkerTex, roughness: 0.6 }));
-  const matteBlackMat = track(new THREE.MeshStandardMaterial({ color: 0x121214, roughness: 0.75 }));
-  const pastelPinkMat = track(new THREE.MeshPhysicalMaterial({
-    color: 0xffafcc,
-    roughness: 0.22,
-    clearcoat: 0.85
-  }));
-  const silverMat = track(new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.92, roughness: 0.18 }));
+  const checkerMat = track(new THREE.MeshStandardMaterial({ map: checkerTex, roughness: 0.62 }));
+  const matteBlackMat = track(new THREE.MeshStandardMaterial({ color: 0x121214, roughness: 0.76 }));
+  const pastelPinkMat = track(
+    new THREE.MeshPhysicalMaterial({
+      color: 0xffafcc,
+      emissive: 0x3b0d24,
+      emissiveIntensity: 0.18,
+      roughness: 0.2,
+      clearcoat: 0.88,
+      clearcoatRoughness: 0.12,
+      flatShading: true,
+    })
+  );
+  const lilacMat = track(
+    new THREE.MeshStandardMaterial({
+      color: 0xc8b6ff,
+      emissive: 0x24193d,
+      emissiveIntensity: 0.2,
+      roughness: 0.32,
+    })
+  );
+  const silverMat = track(
+    new THREE.MeshStandardMaterial({
+      color: 0xe2e8f0,
+      metalness: 0.92,
+      roughness: 0.18,
+    })
+  );
   const wireMat = track(new THREE.MeshBasicMaterial({ color: 0x111111, wireframe: true }));
 
   // 1. Checkered Grunge Pedestal Stage
   const plinth = new THREE.Mesh(track(new THREE.BoxGeometry(3.4, 0.22, 2.6)), checkerMat);
   plinth.position.y = 0.25;
   group.add(plinth);
-  const baseY = 0.36;
+
+  const trimLip = new THREE.Mesh(track(new THREE.BoxGeometry(3.46, 0.04, 2.66)), matteBlackMat);
+  trimLip.position.y = 0.35;
+  group.add(trimLip);
+
+  const baseY = 0.37;
 
   // 2. Central Pastel Quartz Crystal Inside Matte-Black Wireframe Cage
   const crystalGroup = new THREE.Group();
@@ -89,23 +122,38 @@ export function createPastelGrunge({ camera, domElement, box } = {}) {
   }
   group.add(ringGroup);
 
-  // 4. Pastel Crescent Moon Totem
+  // 4. Pastel Crescent Moon Totem + Star Charm
+  const moonGroup = new THREE.Group();
+  moonGroup.position.set(1.1, baseY + 0.72, -0.25);
+
   const crescent = new THREE.Mesh(
     track(new THREE.TorusGeometry(0.42, 0.09, 12, 32, Math.PI * 1.25)),
-    track(new THREE.MeshStandardMaterial({ color: 0xc8b6ff, roughness: 0.3 }))
+    lilacMat
   );
-  crescent.position.set(1.1, baseY + 0.7, -0.25);
   crescent.rotation.z = 0.65;
-  group.add(crescent);
 
-   return {
+  const starCharm = new THREE.Mesh(track(new THREE.OctahedronGeometry(0.085, 0)), silverMat);
+  starCharm.position.set(-0.18, 0.14, 0.06);
+
+  moonGroup.add(crescent, starCharm);
+  group.add(moonGroup);
+
+  return {
     group,
     background: 'radial-gradient(circle at 50% 42%, #362645 0%, #191221 65%, #09060d 100%)',
     description:
       'Step into mid-2010s Tumblr contrast and soft-alt rebellion—where lavender-and-black checkerboards, spiked matte chokers, crescent moon totems, and pastel quartz crystals caged in stark wireframes blend sweet and edgy motifs.',
     update(t = 0) {
+      crystalGroup.position.y = baseY + 1.15 + Math.sin(t * 1.6) * 0.045;
       crystal.rotation.y = t * 0.35;
       cage.rotation.y = -t * 0.2;
+      cage.rotation.z = Math.sin(t * 0.8) * 0.06;
+
+      ringGroup.rotation.z = -0.2 + Math.sin(t * 1.2) * 0.08;
+      ringGroup.position.y = baseY + 0.55 + Math.cos(t * 1.5) * 0.025;
+
+      moonGroup.rotation.z = Math.sin(t * 1.1) * 0.07;
+      starCharm.rotation.y = t * 1.4;
     },
     dispose() {
       disposables.forEach((d) => d.dispose?.());
