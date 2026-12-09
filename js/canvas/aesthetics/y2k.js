@@ -5,6 +5,7 @@ import { createY2kArena } from '../../aesthetics/y2k/arena.js';
 import { createMcBling } from '../../aesthetics/y2k/mcbling.js';
 import { createBubblegumY2k } from '../../aesthetics/y2k/bubblegum.js';
 import { createHyperpopY2k } from '../../aesthetics/y2k/hyperpop.js';
+import { createCyberGrime } from '../../aesthetics/y2k/cyber-grime.js';
 
 createExperienceViewer({
   containerId: 'y2k-canvas-container',
@@ -16,6 +17,8 @@ createExperienceViewer({
     mcbling: createMcBling,
     bubblegum: createBubblegumY2k,
     hyperpop: createHyperpopY2k,
+        'cyber-grime': createCyberGrime,
+
   },
 });
 // --- Y2K Canvas Audio Controller (Scoped Strictly to Y2K) ---

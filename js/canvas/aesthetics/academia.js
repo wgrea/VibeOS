@@ -6,6 +6,7 @@ import { createLightAcademia } from '../../aesthetics/academia/light.js';
 import { createCastlecore }    from '../../aesthetics/academia/castlecore.js';
 import { createLibrarianChic } from '../../aesthetics/academia/librarian-chic.js';
 import { createPoetcore }      from '../../aesthetics/academia/poetcore.js';
+import { createAncientAbodes } from '../../aesthetics/academia/ancient-abodes.js';
 
 createExperienceViewer({
   containerId: 'academia-canvas-container',
@@ -18,8 +19,10 @@ createExperienceViewer({
     'castlecore':     createCastlecore,
     'librarian-chic': createLibrarianChic,
     'poetcore':       createPoetcore,
+    'ancient-abodes': createAncientAbodes,
   }
 });
+
 
 // --- Academia Canvas Audio Controller (Scoped Strictly to Academia) ---
 const ERA_TUNES = {

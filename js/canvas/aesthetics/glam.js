@@ -6,6 +6,10 @@ import { createCoquetteBalletcore } from '../../aesthetics/glam/coquette-balletc
 import { createMobWife } from '../../aesthetics/glam/mob-wife.js';
 import { createNeoDeco } from '../../aesthetics/glam/neo-deco.js';
 import { createQuietLuxury } from '../../aesthetics/glam/quiet-luxury.js';
+import { createPalazzoPop } from '../../aesthetics/glam/palazzo-pop.js';
+import { createPlaidstruck } from '../../aesthetics/glam/plaidstruck.js';
+import { createRoyalberry } from '../../aesthetics/glam/royalberry.js';
+import { createSwanAffair } from '../../aesthetics/glam/swan-affair.js';
 
 createExperienceViewer({
   containerId: 'glam-canvas-container',
@@ -18,5 +22,10 @@ createExperienceViewer({
     'mob-wife': createMobWife,
     'neo-deco': createNeoDeco,
     'quiet-luxury': createQuietLuxury,
+        'palazzo-pop': createPalazzoPop,
+    plaidstruck: createPlaidstruck,
+    royalberry: createRoyalberry,
+    'swan-affair': createSwanAffair,
+
   },
 });

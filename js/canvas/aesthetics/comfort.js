@@ -14,6 +14,13 @@ import { createBoutiqueLounge } from '../../aesthetics/comfort/boutique-lounge.j
 import { createPlazaAvatar } from '../../aesthetics/comfort/plaza-avatar.js';
 import { createCorpcore } from '../../aesthetics/comfort/corpcore.js';
 import { createHopecore } from '../../aesthetics/comfort/hopecore.js';
+import { createElixirEra } from '../../aesthetics/comfort/elixir-era.js';
+import { createHobbyHangs } from '../../aesthetics/comfort/hobby-hangs.js';
+import { createPreppyTrekker } from '../../aesthetics/comfort/preppy-trekker.js';
+import { createRoomService } from '../../aesthetics/comfort/room-service.js';
+import { createSlumberSquads } from '../../aesthetics/comfort/slumber-squads.js';
+import { createBackStory } from '../../aesthetics/comfort/back-story.js';
+
 
 createExperienceViewer({
   containerId: 'comfort-canvas-container',
@@ -34,6 +41,13 @@ createExperienceViewer({
     plaza: createPlazaAvatar,
     corp: createCorpcore,
     hope: createHopecore,
+    'elixir-era': createElixirEra,
+        'back-story': createBackStory,
+
+    'hobby-hangs': createHobbyHangs,
+    'preppy-trekker': createPreppyTrekker,
+    'room-service': createRoomService,
+    'slumber-squads': createSlumberSquads,
   },
 });
 

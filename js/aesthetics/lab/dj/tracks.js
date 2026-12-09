@@ -248,7 +248,7 @@ export const TRACKS = [
     id: 'cloudcore-ethereal',
     title: '5am in my room Ver. 2',
     src: './tunes/cloudcoreethereal.mp3',
-    location: 'dreampunk',
+    location: 'cloudcore-ethereal',
     locationLabel: 'Comfort / Cloudcore & Ethereal',
     jukeboxOnly: false
   },

@@ -19,6 +19,7 @@ import { createObsidianStudio } from '../../aesthetics/dark/obsidian-studio.js';
 import { createUncannyValley } from '../../aesthetics/dark/uncanny-valley.js';
 import { createVampRomantic } from '../../aesthetics/dark/vamp-romantic.js';
 import { createHorrorSwamp } from '../../aesthetics/dark/horror-swamp.js';
+import { createMossBoss } from '../../aesthetics/dark/moss-boss.js';
 
 createExperienceViewer({
   containerId: 'dark-canvas-container',
@@ -44,6 +45,8 @@ createExperienceViewer({
     'uncanny-valley': createUncannyValley,
     'vamp-romantic': createVampRomantic,
     'horror-swamp': createHorrorSwamp,
+        'moss-boss': createMossBoss,
+
   },
 });
 

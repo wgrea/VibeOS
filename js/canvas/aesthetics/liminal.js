@@ -8,6 +8,7 @@ import { createDeadMall }          from '../../aesthetics/liminal/dead-mall.js';
 import { createAfterHoursTransit } from '../../aesthetics/liminal/after-hours-transit.js';
 import { createEmptyPlayground }   from '../../aesthetics/liminal/empty-playground.js';
 import { createSuburbanGothic }    from '../../aesthetics/liminal/suburban-gothic.js';
+import { createDetourCore } from '../../aesthetics/liminal/detour-core.js';
 
 createExperienceViewer({
   containerId: 'liminal-canvas-container',
@@ -23,6 +24,8 @@ createExperienceViewer({
     'after-hours-transit': createAfterHoursTransit,
     'empty-playground':    createEmptyPlayground,
     'suburban-gothic':     createSuburbanGothic,
+        'detour-core': createDetourCore,
+
   }
 });
 

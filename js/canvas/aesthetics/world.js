@@ -3,6 +3,10 @@ import { createExperienceViewer } from '../experience-viewer.js';
 
 import { createForeignGrocery } from '../../aesthetics/world/foreign-grocery.js';
 import { createAdultAnimation } from '../../aesthetics/world/adult-animation.js';
+import { createApprenticeTrips } from '../../aesthetics/world/apprenticetrips.js';
+import { createBeans } from '../../aesthetics/world/beans.js';
+import { createTangIt } from '../../aesthetics/world/tang-it.js';
+
 
 createExperienceViewer({
   containerId: 'world-canvas-container',
@@ -10,6 +14,11 @@ createExperienceViewer({
   eraFactories: {
     'foreign-grocery': createForeignGrocery,
     'adult-animation': createAdultAnimation,
+        apprenticetrips: createApprenticeTrips,
+    beans: createBeans,
+    'tang-it': createTangIt,
+
+
   },
 });
 

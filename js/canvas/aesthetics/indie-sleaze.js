@@ -3,6 +3,7 @@ import { createExperienceViewer } from '../experience-viewer.js';
 import { createClubSleaze } from '../../aesthetics/indie-sleaze/club.js';
 import { createTumblrMySpace } from '../../aesthetics/indie-sleaze/tumblr-myspace.js';
 import { createIndieSleazeRevival } from '../../aesthetics/indie-sleaze/indie-sleaze-revival.js';
+import { createExtradressed } from '../../aesthetics/indie-sleaze/extradressed.js';
 
 createExperienceViewer({
   containerId: 'indie-sleaze-canvas-container',
@@ -12,6 +13,7 @@ createExperienceViewer({
     club: createClubSleaze,
     tumblr: createTumblrMySpace,
     revival: createIndieSleazeRevival,
+    extradressed: createExtradressed,
   },
 });
 

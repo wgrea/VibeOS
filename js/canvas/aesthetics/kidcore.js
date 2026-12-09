@@ -11,6 +11,8 @@ import { createUtopianScholastic } from '../../aesthetics/kidcore/utopian-schola
 import { createHeisei } from '../../aesthetics/kidcore/heisei.js';
 import { createCuteAlism } from '../../aesthetics/kidcore/cute-alism.js';
 import { createWubbzyVector } from '../../aesthetics/kidcore/wubbzy-vector.js';
+import { createPixiedusted } from '../../aesthetics/kidcore/pixiedusted.js';
+import { createWingWoman } from '../../aesthetics/kidcore/wing-woman.js';
 
 createExperienceViewer({
   containerId: 'kidcore-canvas-container',
@@ -28,6 +30,9 @@ createExperienceViewer({
     heisei: createHeisei,
     'cute-alism': createCuteAlism,
     'wubbzy-vector': createWubbzyVector,
+        pixiedusted: createPixiedusted,
+    'wing-woman': createWingWoman,
+
   },
 });
 
