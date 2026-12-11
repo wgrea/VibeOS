@@ -27,7 +27,7 @@
 
 .aesthetics-container .family-card:hover,
 .aesthetics-container .layer-card:hover {
-  border-color: var(--neon-cyan);
+  border-color: var(--card-color, var(--neon-cyan));
   transform: translateY(-2px);
 }
 
@@ -49,17 +49,18 @@
 .aesthetics-container .family-item:has(.family-drawer:not(:empty)) .family-card {
   flex-direction: row;
   align-items: center;
-  border-color: var(--neon-cyan);
-  background-color: rgba(0, 240, 255, 0.12);
+  border-color: var(--card-color, var(--neon-cyan));
+  background-color: color-mix(in srgb, var(--card-color, #00f0ff) 16%, transparent);
 }
 
 .aesthetics-container .family-item:has(.family-drawer:not(:empty)) .family-card::after {
   content: "✕ Close";
+  font-family: var(--font-ui);
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--neon-cyan);
+  color: var(--card-color, var(--neon-cyan));
   padding: 4px 10px;
-  border: 1px solid var(--neon-cyan);
+  border: 1px solid var(--card-color, var(--neon-cyan));
   border-radius: var(--radius-pill);
   white-space: nowrap;
 }

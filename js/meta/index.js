@@ -1,3 +1,4 @@
+// js/meta/index.js
 import { mountDemandPaging } from './demand-paging.js';
 import { mountLifecycle } from './lifecycle.js';
 import { mountIpcBus } from './ipc-bus.js';
@@ -14,18 +15,61 @@ const DEMO_REGISTRY = {
   permissions: mountPermissions
 };
 
-
+// Store { el, instance } per key so stale DOM nodes are detected after swaps
 const activeDemos = new Map();
 
+function disposeEntry(key, entry) {
+  if (!entry) return;
+  const { instance } = entry;
+  try {
+    if (typeof instance === 'function') {
+      instance();
+    } else if (instance && typeof instance.cleanup === 'function') {
+      instance.cleanup();
+    }
+  } catch (err) {
+    console.error(`[VibeOS] Cleanup failed for "${key}":`, err);
+  }
+}
+
+function pruneDisconnectedDemos() {
+  for (const [key, entry] of activeDemos.entries()) {
+    if (!entry.el || !entry.el.isConnected) {
+      disposeEntry(key, entry);
+      activeDemos.delete(key);
+    }
+  }
+}
+
 export function initOsDemos(root = document) {
+  pruneDisconnectedDemos();
   if (!root || typeof root.querySelectorAll !== 'function') return;
 
-  root.querySelectorAll('[data-os-demo]').forEach((el) => {
+  const candidates = root.matches?.('[data-os-demo]')
+    ? [root]
+    : Array.from(root.querySelectorAll('[data-os-demo]'));
+
+  candidates.forEach((el) => {
     const key = el.getAttribute('data-os-demo');
-    if (activeDemos.has(key)) return;
     const mountFn = DEMO_REGISTRY[key];
-    if (mountFn) {
-      activeDemos.set(key, mountFn(el));
+    if (!mountFn) return;
+
+    const existing = activeDemos.get(key);
+    if (existing && existing.el === el && el.isConnected) {
+      return;
+    }
+    if (existing) {
+      disposeEntry(key, existing);
+      activeDemos.delete(key);
+    }
+
+    try {
+      const instance = mountFn(el);
+      if (instance) {
+        activeDemos.set(key, { el, instance });
+      }
+    } catch (err) {
+      console.error(`[VibeOS] Failed to mount "${key}":`, err);
     }
   });
 }
@@ -39,14 +83,10 @@ export function cleanupOsDemos(root = document) {
 
   targets.forEach((el) => {
     const key = el.getAttribute('data-os-demo');
-    const instance = activeDemos.get(key);
-    if (!instance) return;
+    const entry = activeDemos.get(key);
+    if (!entry) return;
 
-    if (typeof instance === 'function') {
-      instance();
-    } else if (typeof instance.cleanup === 'function') {
-      instance.cleanup();
-    }
+    disposeEntry(key, entry);
     activeDemos.delete(key);
   });
 }
@@ -59,7 +99,7 @@ document.body.addEventListener('click', (evt) => {
   const nextState = btn.getAttribute('aria-pressed') !== 'true';
   btn.setAttribute('aria-pressed', String(nextState));
 
-  const instance = activeDemos.get(key);
+  const instance = activeDemos.get(key)?.instance;
   if (instance && typeof instance.setNoise === 'function') {
     instance.setNoise(nextState);
   }
@@ -70,10 +110,17 @@ document.body.addEventListener('click', (evt) => {
   }
 });
 
-document.body.addEventListener('htmx:afterSettle', (evt) => {
-  initOsDemos(evt.detail?.elt || evt.target || document);
-});
-
 document.body.addEventListener('htmx:beforeCleanupElement', (evt) => {
   cleanupOsDemos(evt.detail?.elt || evt.target);
 });
+
+document.body.addEventListener('htmx:afterSettle', () => {
+  requestAnimationFrame(() => initOsDemos(document));
+});
+
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => initOsDemos(document));
+} else {
+  requestAnimationFrame(() => initOsDemos(document));
+}

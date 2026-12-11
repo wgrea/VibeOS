@@ -1,3 +1,4 @@
+// js/meta/demand-paging.js
 import * as THREE from 'three';
 import { createNoiseLayer } from './noise-layer.js';
 

@@ -53,11 +53,26 @@
 }
 
 .aesthetics-container h3 {
-  font-family: var(--font-ui);
-  font-weight: 700;
-  font-size: 1.2rem;
-  color: var(--text-main);
+  font-family: 'Sacramento', cursive;
+  font-weight: normal;
+  font-size: 2rem;
+  letter-spacing: 1px;
+  color: #ffffff;
+  text-shadow:
+    0 0 2px #fff,
+    0 0 8px currentColor,
+    0 0 18px currentColor;
+  transition: text-shadow 180ms ease;
 }
+
+.aesthetics-container .family-card:hover h3 {
+  text-shadow:
+    0 0 4px #fff,
+    0 0 12px currentColor,
+    0 0 26px currentColor,
+    0 0 40px currentColor;
+}
+
 
 .aesthetics-container p {
   color: var(--text-muted);

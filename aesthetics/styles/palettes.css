@@ -1,66 +1,44 @@
-/* aesthetics/palettes.css */
+/* aesthetics/styles/palettes.css */
 
-.aesthetics-container [data-family="pre-computer"] {
-  border-color: #cbd5e1;
-  background: rgba(203, 213, 225, 0.08);
+/* Base card styling driven by --card-color */
+.aesthetics-container .family-card[data-family] {
+  border-color: var(--card-color, var(--border-outer));
+  background: color-mix(in srgb, var(--card-color, #8e8aab) 8%, transparent);
+  box-shadow: inset 0 0 14px color-mix(in srgb, var(--card-color, transparent) 14%, transparent);
 }
-.aesthetics-container [data-family="pre-computer"] h3 { color: #f1f5f9; }
 
-.aesthetics-container [data-family="frutiger-aero"] {
-  border-color: #38bdf8;
-  background: rgba(56, 189, 248, 0.08);
-  box-shadow: inset 0 0 16px rgba(56, 189, 248, 0.12);
+.aesthetics-container .family-card[data-family] h3 {
+  color: var(--card-color, var(--text-main));
 }
-.aesthetics-container [data-family="frutiger-aero"] h3 { color: #38bdf8; }
 
-.aesthetics-container [data-family="vaporwave"] {
-  border-color: #a855f7;
-  background: rgba(168, 85, 247, 0.08);
-  box-shadow: inset 0 0 16px rgba(168, 85, 247, 0.15);
-}
-.aesthetics-container [data-family="vaporwave"] h3 { color: #c084fc; }
+/* Individual Neon Tube Colors for All 18 Movements */
+.aesthetics-container [data-family="ui-history"]    { --card-color: #e2e8f0; } /* Silver / Paper */
+.aesthetics-container [data-family="sci-fi"]        { --card-color: #38bdf8; } /* Hologram Cyan */
+.aesthetics-container [data-family="gaming"]        { --card-color: #4ade80; } /* Arcade Green */
+.aesthetics-container [data-family="y2k"]           { --card-color: #60a5fa; } /* Cyber Blue */
+.aesthetics-container [data-family="webcore"]       { --card-color: #f472b6; } /* Hyperlink Pink */
+.aesthetics-container [data-family="frutiger-aero"] { --card-color: #22d3ee; } /* Aqua Glass */
+.aesthetics-container [data-family="indie-sleaze"]  { --card-color: #fb7185; } /* Flashbulb Rose */
+.aesthetics-container [data-family="vaporwave"]     { --card-color: #c084fc; } /* Sunset Violet */
+.aesthetics-container [data-family="glam"]          { --card-color: #f43f5e; } /* Runway Magenta */
+.aesthetics-container [data-family="academia"]      { --card-color: #fbbf24; } /* Warm Amber */
+.aesthetics-container [data-family="kid-core"]      { --card-color: #facc15; } /* Primary Yellow */
+.aesthetics-container [data-family="liminal"]       { --card-color: #fde047; } /* Fluorescent Buzz */
+.aesthetics-container [data-family="world"]         { --card-color: #2dd4bf; } /* City-Pop Teal */
+.aesthetics-container [data-family="dark"]          { --card-color: #a855f7; } /* Ultraviolet */
+.aesthetics-container [data-family="anti-hustle"]   { --card-color: #34d399; } /* Sage Mint */
+.aesthetics-container [data-family="tabula-rasa"]   { --card-color: #ffffff; } /* Pure White */
+.aesthetics-container [data-family="lab"]           { --card-color: #fb923c; } /* Lab Orange */
+.aesthetics-container [data-family="staging"]       { --card-color: #00f0ff; border-style: dashed; }
 
-.aesthetics-container [data-family="kid-core"] {
-  border-color: #facc15;
-  background: rgba(250, 204, 21, 0.08);
-}
-.aesthetics-container [data-family="kid-core"] h3 { color: #facc15; }
+/* Legacy / Sub-movement Fallbacks */
+.aesthetics-container [data-family="pre-computer"]  { --card-color: #f1f5f9; }
+.aesthetics-container [data-family="comic-book"]    { --card-color: #ff6347; }
+.aesthetics-container [data-family="grungecore"]    { --card-color: #a78bfa; }
 
-.aesthetics-container [data-family="comic-book"] {
-  border-color: #ff4500;
-  background: rgba(255, 69, 0, 0.08);
-}
-.aesthetics-container [data-family="comic-book"] h3 { color: #ff6347; }
-
-.aesthetics-container [data-family="grungecore"] {
-  border-color: #8b5cf6;
-  background: rgba(139, 92, 246, 0.08);
-}
-.aesthetics-container [data-family="grungecore"] h3 { color: #a78bfa; }
-
-.aesthetics-container [data-family="anti-hustle"] {
-  border-color: #10b981;
-  background: rgba(16, 185, 129, 0.08);
-  box-shadow: inset 0 0 16px rgba(16, 185, 129, 0.12);
-}
-.aesthetics-container [data-family="anti-hustle"] h3 { color: #34d399; }
-
-/* Ensure all text elements inside staging are crisp and visible */
-.aesthetics-container [data-family="staging"],
+/* Ensure text inside open staging drawers stays crisp */
 .aesthetics-container [data-family="staging"] p,
 .aesthetics-container [data-family="staging"] span,
 .aesthetics-container [data-family="staging"] small {
   color: #ffffff !important;
-}
-
-.aesthetics-container [data-family="staging"] h2,
-.aesthetics-container [data-family="staging"] h3 {
-  color: var(--neon-cyan) !important;
-}
-
-/* Ensure staging family buttons have visible white text and dark background */
-.aesthetics-container [data-family="staging"] .family-card,
-.aesthetics-container [data-family="staging"] button {
-  color: #ffffff !important;
-  background-color: var(--bg-card);
 }

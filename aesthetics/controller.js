@@ -1,14 +1,19 @@
 // js/aesthetics/controller.js
+// js/aesthetics/controller.js
 
-import "../../aesthetics/ui-history/index.js";
-import "../canvas/aero.js";
-import "../canvas/vaporwave.js";
-import "../canvas/comfort.js";
-import "../canvas/kidcore.js";
-import "../canvas/gaming.js";
-import "../canvas/world.js";
-import "../canvas/dark.js";
-import "../canvas/lab.js";
+const FAMILY_MODULES = {
+  "ui-history":    () => import("../../aesthetics/ui-history/index.js"),
+  "frutiger-aero": () => import("../canvas/aero.js"),
+  "vaporwave":     () => import("../canvas/vaporwave.js"),
+  "anti-hustle":   () => import("../canvas/comfort.js"),
+  "kid-core":      () => import("../canvas/kidcore.js"),
+  "gaming":        () => import("../canvas/gaming.js"),
+  "world":         () => import("../canvas/world.js"),
+  "dark":          () => import("../canvas/dark.js"),
+  "lab":           () => import("../canvas/lab.js"),
+};
+
+const loadedModules = new Set();
 
 // 1. Toggle-close when clicking an already-open family card
 document.addEventListener("htmx:beforeRequest", (e) => {
@@ -22,18 +27,24 @@ document.addEventListener("htmx:beforeRequest", (e) => {
   }
 });
 
-// 2. Close other open drawers & scroll newly opened family card to the top
-document.addEventListener("htmx:afterSwap", (e) => {
+// 2. Close other open drawers, lazy-load the family's JS module, & scroll into view
+document.addEventListener("htmx:afterSwap", async (e) => {
   const drawer = e.target.closest(".family-drawer");
   if (!drawer) return;
 
   const currentItem = drawer.closest(".family-item");
+  const family = currentItem?.querySelector(".family-card")?.dataset.family;
 
   document.querySelectorAll(".family-drawer").forEach((otherDrawer) => {
     if (otherDrawer !== drawer && otherDrawer.innerHTML.trim() !== "") {
       otherDrawer.innerHTML = "";
     }
   });
+
+  if (family && FAMILY_MODULES[family] && !loadedModules.has(family)) {
+    loadedModules.add(family);
+    await FAMILY_MODULES[family]();
+  }
 
   currentItem?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
