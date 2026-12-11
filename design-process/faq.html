@@ -1,4 +1,5 @@
-<div class="vibeos-window-content design-process-container">
+<!-- design-process/faq.html -->
+<div id="dp-view" class="vibeos-window-content design-process-container">
 
   <!-- Header Section -->
   <header class="process-header">
@@ -12,16 +13,16 @@
     </div>
 
     <nav class="pipeline-nav" aria-label="Design Process Navigation">
-      <button type="button" class="btn-retro" hx-get="design-process/index.html" hx-target="closest .drawer-output" hx-swap="innerHTML">
+      <button type="button" class="btn-retro" hx-get="/design-process/index.html" hx-select="#dp-view" hx-target="#dp-view" hx-swap="outerHTML">
         🎨 Vision &amp; Disciplines
       </button>
-      <button type="button" class="btn-retro" hx-get="design-process/taxonomy.html" hx-target="closest .drawer-output" hx-swap="innerHTML">
+      <button type="button" class="btn-retro" hx-get="/design-process/taxonomy.html" hx-select="#dp-view" hx-target="#dp-view" hx-swap="outerHTML">
         📊 Taxonomy &amp; Differentiation
       </button>
-      <button type="button" class="btn-retro" hx-get="design-process/os-architecture.html" hx-target="closest .drawer-output" hx-swap="innerHTML">
+      <button type="button" class="btn-retro" hx-get="/design-process/os-architecture.html" hx-select="#dp-view" hx-target="#dp-view" hx-swap="outerHTML">
         ⚙️ Under the Hood (OS &amp; CS)
       </button>
-      <button type="button" class="btn-retro is-active" hx-get="design-process/faq.html" hx-target="closest .drawer-output" hx-swap="innerHTML">
+      <button type="button" class="btn-retro is-active" hx-get="/design-process/faq.html" hx-select="#dp-view" hx-target="#dp-view" hx-swap="outerHTML">
         💬 Philosophy &amp; FAQ
       </button>
     </nav>
@@ -67,10 +68,10 @@
 
   <!-- Bottom Progression -->
   <nav class="process-bottom-pager" aria-label="Section Pagination">
-    <button type="button" class="btn-retro" hx-get="design-process/os-architecture.html" hx-target="closest .drawer-output" hx-swap="innerHTML">
+    <button type="button" class="btn-retro" hx-get="/design-process/os-architecture.html" hx-select="#dp-view" hx-target="#dp-view" hx-swap="outerHTML">
       &larr; Under the Hood (OS &amp; CS)
     </button>
-    <button type="button" class="btn-retro" hx-get="design-process/index.html" hx-target="closest .drawer-output" hx-swap="innerHTML">
+    <button type="button" class="btn-retro" hx-get="/design-process/index.html" hx-select="#dp-view" hx-target="#dp-view" hx-swap="outerHTML">
       Back to Vision &amp; Disciplines
     </button>
   </nav>

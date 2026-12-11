@@ -1,4 +1,4 @@
-<div class="ux-priority-container">
+<div id="ux-view" class="ux-priority-container">
 
   <!-- Header Banner -->
   <header class="ux-banner-card" role="banner">
@@ -9,11 +9,11 @@
     <p class="ux-subtitle">
       In the arcade era, UX meant earning a quarter within ten seconds of attract mode, while DX meant shipping reliable PCBs before trends shifted.
     </p>
-    <nav class="ux-subnav" aria-label="UX/DX Priority Navigation">
-      <button type="button" class="ux-nav-link" hx-get="ux-priority/index.html" hx-target="closest .drawer-output" hx-swap="innerHTML">Overview &amp; Matrix</button>
-      <button type="button" class="ux-nav-link is-active" hx-get="ux-priority/arcade-pioneers.html" hx-target="closest .drawer-output" hx-swap="innerHTML">Arcade Pioneers</button>
-      <button type="button" class="ux-nav-link" hx-get="ux-priority/console-architects.html" hx-target="closest .drawer-output" hx-swap="innerHTML">Console &amp; Chip Architects</button>
-    </nav>
+<nav class="ux-subnav" aria-label="UX/DX Priority Navigation">
+  <button type="button" class="ux-nav-link" data-ux-page="index.html">Overview &amp; Matrix</button>
+  <button type="button" class="ux-nav-link is-active" data-ux-page="arcade-pioneers.html">Arcade Pioneers</button>
+  <button type="button" class="ux-nav-link" data-ux-page="console-architects.html">Console &amp; Chip Architects</button>
+</nav>
   </header>
 
   <!-- Studio Breakdowns -->
@@ -80,10 +80,10 @@
   </section>
 
   <!-- Bottom Page Progression -->
-  <nav class="ux-bottom-pager" aria-label="Section Pagination">
-    <button type="button" class="ux-nav-link" hx-get="ux-priority/index.html" hx-target="closest .drawer-output" hx-swap="innerHTML">&larr; Back to Matrix</button>
-    <button type="button" class="ux-nav-link" hx-get="ux-priority/console-architects.html" hx-target="closest .drawer-output" hx-swap="innerHTML">Console &amp; Chip Architects &rarr;</button>
-  </nav>
+<nav class="ux-bottom-pager" aria-label="Section Pagination">
+  <button type="button" class="ux-nav-link" data-ux-page="index.html">&larr; Back to Matrix</button>
+  <button type="button" class="ux-nav-link" data-ux-page="console-architects.html">Console &amp; Chip Architects &rarr;</button>
+</nav>
 
   <!-- Company Usage Policy -->
   <footer class="ux-policy-notice" role="contentinfo">

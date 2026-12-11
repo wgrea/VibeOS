@@ -1,206 +1,275 @@
-<!-- index.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VibeOS</title>
-  
-<script type="importmap">
-  {
-    "imports": {
-      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-    }
-  }
-</script>
 
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
 
   <!-- HTMX CDN -->
   <script src="https://unpkg.com/htmx.org@1.9.10"></script>
-  
+
   <!-- Arcade/Chunky Font -->
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Centralized Stylesheet -->
-  <!-- Inside <head> of root index.html -->
-    <!-- Keeps the style of the page -->
-<!-- Inside <head> of root index.html -->
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="aesthetics/styles/index.css">
-<link rel="stylesheet" href="css/ux-priority/ux-priority.css">
-<link rel="stylesheet" href="css/design-process/design-process.css">
 
+  <!-- Centralized Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="aesthetics/styles/index.css">
+  <link rel="stylesheet" href="css/ux-priority/ux-priority.css">
+  <link rel="stylesheet" href="css/design-process/design-process.css">
 </head>
 <body>
 
   <main class="os-container">
     <header class="os-header">
       <h1 class="os-title">Vibe OS</h1>
+      <p class="os-subtitle">Vibration (mockup) Operating System</p>
+      <p class="os-audience">For Designers, Developers, Engineers, and Gamers</p>
     </header>
 
-<section class="os-workspace">
-  <!-- 1. View Aesthetics -->
-  <div class="nav-item">
-    <button 
-      class="vibe-btn btn-green"
-      hx-get="aesthetics/index.html"
-      hx-target="next .drawer-output"
-      hx-swap="innerHTML">
-      View Aesthetics
-    </button>
-    <div class="drawer-output"></div>
-  </div>
+    <section class="os-workspace">
+      <div class="aesthetics-container">
+        <p class="aesthetics-note">View Aesthetics — Select a movement below to open its module</p>
 
-  <!-- 2. Spiritual Skills -->
-  <div class="nav-item">
-    <button 
-      class="vibe-btn btn-cyan"
-      hx-get="spiritual-skills.html"
-      hx-target="next .drawer-output"
-      hx-swap="innerHTML">
-      Spiritual Skills
-    </button>
-    <div class="drawer-output"></div>
-  </div>
+        <div class="families-grid">
+          <!-- 1. Timeline Anchor -->
+          <div class="family-item">
+            <button type="button" class="family-card" data-family="ui-history"
+                    hx-get="aesthetics/ui-history.html"
+                    hx-target="next .family-drawer"
+                    hx-swap="innerHTML">
+              <h3>🕰️ UI History (1920s–2020s)</h3>
+            </button>
+            <div class="family-drawer"></div>
+          </div>
 
-<!-- Inside index.html <section class="os-workspace"> -->
-<!-- 3. UX/DX Priority -->
+          <!-- 2. Sci-Fi & Futurism -->
+          <div class="family-item">
+            <button type="button" class="family-card" data-family="sci-fi"
+                    hx-get="aesthetics/sci-fi.html"
+                    hx-target="next .family-drawer"
+                    hx-swap="innerHTML">
+              <h3>🚀 Sci-Fi &amp; Futurism</h3>
+            </button>
+            <div class="family-drawer"></div>
+          </div>
+
+          <!-- 3. Retro Gaming & Digital Eras -->
+          <div class="family-item">
+            <button type="button" class="family-card" data-family="gaming"
+                    hx-get="aesthetics/gaming.html"
+                    hx-target="next .family-drawer"
+                    hx-swap="innerHTML">
+              <h3>🕹️ Retro Gaming &amp; Digital Eras</h3>
+            </button>
+            <div class="family-drawer"></div>
+          </div>
+
+
+
+          <!-- 5. Y2K -->
+          <div class="family-item">
+            <button type="button" class="family-card" data-family="y2k"
+                    hx-get="aesthetics/y2k.html"
+                    hx-target="next .family-drawer"
+                    hx-swap="innerHTML">
+              <h3>💿 Y2K (1998–2006)</h3>
+            </button>
+            <div class="family-drawer"></div>
+          </div>
+
+          <!-- 6. Webcore -->
+          <div class="family-item">
+            <button type="button" class="family-card" data-family="webcore"
+                    hx-get="aesthetics/webcore.html"
+                    hx-target="next .family-drawer"
+                    hx-swap="innerHTML">
+              <h3>🖥️ Webcore</h3>
+            </button>
+            <div class="family-drawer"></div>
+          </div>
+
+          <!-- 7. Frutiger Aero -->
+          <div class="family-item">
+            <button type="button" class="family-card" data-family="frutiger-aero"
+                    hx-get="aesthetics/frutiger-aero.html"
+                    hx-target="next .family-drawer"
+                    hx-swap="innerHTML">
+              <h3>🌐 Frutiger Aero</h3>
+            </button>
+            <div class="family-drawer"></div>
+          </div>
+
+          <!-- 8. Indie Sleaze -->
+          <div class="family-item">
+            <button type="button" class="family-card" data-family="indie-sleaze"
+                    hx-get="aesthetics/indie-sleaze.html"
+                    hx-target="next .family-drawer"
+                    hx-swap="innerHTML">
+              <h3>📸 Indie Sleaze (2006–2012)</h3>
+            </button>
+            <div class="family-drawer"></div>
+          </div>
+
+          <!-- 9. Vaporwave -->
+          <div class="family-item">
+            <button type="button" class="family-card" data-family="vaporwave"
+                    hx-get="aesthetics/vaporwave.html"
+                    hx-target="next .family-drawer"
+                    hx-swap="innerHTML">
+              <h3>🔮 Vaporwave</h3>
+            </button>
+            <div class="family-drawer"></div>
+          </div>
+
+          <!-- 10. Glam & Runway Maximalism -->
+          <div class="family-item">
+            <button type="button" class="family-card" data-family="glam"
+                    hx-get="aesthetics/glam.html"
+                    hx-target="next .family-drawer"
+                    hx-swap="innerHTML">
+              <h3>💎 Glam &amp; Runway Maximalism</h3>
+            </button>
+            <div class="family-drawer"></div>
+          </div>
+
+          <!-- 11. Academia -->
+          <div class="family-item">
+            <button type="button" class="family-card" data-family="academia"
+                    hx-get="aesthetics/academia.html"
+                    hx-target="next .family-drawer"
+                    hx-swap="innerHTML">
+              <h3>📚 Academia</h3>
+            </button>
+            <div class="family-drawer"></div>
+          </div>
+
+          <!-- 12. Kid-Core -->
+          <div class="family-item">
+            <button type="button" class="family-card" data-family="kid-core"
+                    hx-get="aesthetics/kidcore.html"
+                    hx-target="next .family-drawer"
+                    hx-swap="innerHTML">
+              <h3>🧸 Kid-Core</h3>
+            </button>
+            <div class="family-drawer"></div>
+          </div>
+
+          <!-- 13. Liminal Spaces -->
+          <div class="family-item">
+            <button type="button" class="family-card" data-family="liminal"
+                    hx-get="aesthetics/liminal.html"
+                    hx-target="next .family-drawer"
+                    hx-swap="innerHTML">
+              <h3>🚪 Liminal Spaces</h3>
+            </button>
+            <div class="family-drawer"></div>
+          </div>
+
+          <!-- 14. City-Waves & Retail Culture -->
+          <div class="family-item">
+            <button type="button" class="family-card" data-family="world"
+                    hx-get="aesthetics/world.html"
+                    hx-target="next .family-drawer"
+                    hx-swap="innerHTML">
+              <h3>🌴 City-Waves &amp; Retail Culture</h3>
+            </button>
+            <div class="family-drawer"></div>
+          </div>
+
+          <!-- 15. Surreal, Horror & Dark -->
+          <div class="family-item">
+            <button type="button" class="family-card" data-family="dark"
+                    hx-get="aesthetics/dark.html"
+                    hx-target="next .family-drawer"
+                    hx-swap="innerHTML">
+              <h3>👁️ Surreal, Horror &amp; Dark</h3>
+            </button>
+            <div class="family-drawer"></div>
+          </div>
+
+          <!-- 16. Comfort Shield -->
+          <div class="family-item">
+            <button type="button" class="family-card" data-family="anti-hustle"
+                    hx-get="aesthetics/comfort.html"
+                    hx-target="next .family-drawer"
+                    hx-swap="innerHTML">
+              <h3>🌿 Comfort Shield</h3>
+            </button>
+            <div class="family-drawer"></div>
+          </div>
+
+          <!--Moved Down: Tabula Rasa -->
+          <div class="family-item">
+            <button type="button" class="family-card" data-family="tabula-rasa"
+                    hx-get="aesthetics/tabula-rasa.html"
+                    hx-target="next .family-drawer"
+                    hx-swap="innerHTML">
+              <h3>⬜ Tabula Rasa</h3>
+            </button>
+            <div class="family-drawer"></div>
+          </div>
+
+          <!-- 17. Lab -->
+          <div class="family-item">
+            <button type="button" class="family-card" data-family="lab"
+                    hx-get="aesthetics/lab.html"
+                    hx-target="next .family-drawer"
+                    hx-swap="innerHTML">
+              <h3>🧥 Lab</h3>
+            </button>
+            <div class="family-drawer"></div>
+          </div>
+
+          <!-- 18. Uncategorized & Future Backlog -->
+          <div class="family-item">
+            <button type="button" class="family-card" data-family="staging"
+                    hx-get="aesthetics/staging.html"
+                    hx-target="next .family-drawer"
+                    hx-swap="innerHTML">
+              <h3>🧪 Uncategorized &amp; Future Backlog</h3>
+            </button>
+            <div class="family-drawer"></div>
+          </div>
+        </div>
+      </div>
+
+<!-- Separate Pages Below Lab & Backlog, Above Design Process -->
+      <div class="nav-item">
+        <a href="spiritual-skills.html" class="vibe-btn btn-cyan">
+          ✨ Skills &amp; Philosophy
+        </a>
+      </div>
+
+      <!-- UX & DX Priorities Drawer -->
 <div class="nav-item">
-  <button 
-    class="vibe-btn btn-purple"
-    hx-get="ux-priority/index.html"
-    hx-target="next .drawer-output"
-    hx-swap="innerHTML">
-    UX/DX Priority
-  </button>
-  <div class="drawer-output"></div>
+  <a href="ux-priority/index.html" class="vibe-btn btn-purple">
+    🎮 UX &amp; DX Priorities
+  </a>
 </div>
 
-
-  <!-- 5. Design Process (Placed right after UX/DX Priority, not persistent) -->
-  <div class="nav-item">
-    <button 
-      class="vibe-btn btn-doc"
-      hx-get="design-process/index.html"
-      hx-target="next .drawer-output"
-      hx-swap="innerHTML">
-      📁 Design Process
-    </button>
-    <div class="drawer-output"></div>
-  </div>
-</section>
-<!-- Remove the old <footer class="os-footer-nav"> block -->
-
-
+<!-- Dedicated Design Process Page -->
+<div class="nav-item">
+  <a href="/design-process/index.html" class="vibe-btn btn-doc">
+    📁 Architecture &amp; Design Process
+  </a>
+</div>
+    </section>
   </main>
 
-<!-- 2. Load Three.js Controllers from Root. -->
-<script type="module" src="js/aesthetics/controller.js"></script>
-<script type="module" src="js/meta/index.js"></script>
+  <!-- Workspace Navigation & State -->
+  <script type="module" src="js/workspace-nav.js"></script>
 
-<script>
-const footerNav = document.querySelector('.os-footer-nav');
-
-function syncWorkspaceFocus() {
-  const navItems = Array.from(document.querySelectorAll('.os-workspace .nav-item'));
-  const activeItem = navItems.find(
-    (item) => item.querySelector('.drawer-output')?.innerHTML.trim() !== ''
-  );
-
-  navItems.forEach((item) => {
-    item.style.display = activeItem && item !== activeItem ? 'none' : '';
-  });
-
-  if (footerNav) {
-    footerNav.style.display = activeItem ? 'none' : '';
-  }
-}
-
-document.body.addEventListener('htmx:beforeRequest', (evt) => {
-  const triggerEl = evt.detail.elt;
-  if (!triggerEl) return;
-
-  // 1. Top-level OS navigation buttons (.vibe-btn)
-  if (triggerEl.classList.contains('vibe-btn')) {
-    const targetDrawer = triggerEl.nextElementSibling;
-    const route = triggerEl.getAttribute('hx-get') || triggerEl.getAttribute('data-hx-get');
-
-    document.querySelectorAll('.drawer-output').forEach((drawer) => {
-      if (drawer !== targetDrawer) drawer.innerHTML = '';
-    });
-
-    if (targetDrawer && targetDrawer.innerHTML.trim() !== '') {
-      evt.preventDefault();
-      targetDrawer.innerHTML = '';
-      sessionStorage.removeItem('vibeos_top_route');
-      sessionStorage.removeItem('vibeos_sub_route');
-    } else if (route) {
-      sessionStorage.setItem('vibeos_top_route', route);
-      sessionStorage.removeItem('vibeos_sub_route');
-    }
-    syncWorkspaceFocus();
-    return;
-  }
-
-  // 2. Any nested trigger inside .drawer-output
-  if (triggerEl.closest('.drawer-output')) {
-    const subRoute = triggerEl.getAttribute('hx-get') || triggerEl.getAttribute('data-hx-get');
-    const familyCard = triggerEl.closest('.family-card') || triggerEl;
-    const targetFamilyDrawer = familyCard.nextElementSibling?.classList.contains('family-drawer')
-      ? familyCard.nextElementSibling
-      : null;
-
-    if (targetFamilyDrawer) {
-      document.querySelectorAll('.family-drawer').forEach((drawer) => {
-        if (drawer !== targetFamilyDrawer) drawer.innerHTML = '';
-      });
-
-      if (targetFamilyDrawer.innerHTML.trim() !== '') {
-        evt.preventDefault();
-        targetFamilyDrawer.innerHTML = '';
-        sessionStorage.removeItem('vibeos_sub_route');
-        return;
-      }
-    }
-
-    if (subRoute) {
-      sessionStorage.setItem('vibeos_sub_route', subRoute);
-    }
-  }
-});
-
-// Restore open drawers after refresh
-let pendingSubRoute = sessionStorage.getItem('vibeos_sub_route');
-
-document.body.addEventListener('htmx:afterSettle', () => {
-  syncWorkspaceFocus();
-
-  if (pendingSubRoute) {
-    const subBtn = document.querySelector(
-      `.drawer-output [hx-get="${pendingSubRoute}"], .drawer-output [data-hx-get="${pendingSubRoute}"]`
-    );
-    if (subBtn) {
-      pendingSubRoute = null;
-      subBtn.click();
-    }
-  }
-});
-
-window.addEventListener('DOMContentLoaded', () => {
-  const savedTopRoute = sessionStorage.getItem('vibeos_top_route');
-  if (savedTopRoute) {
-    const topBtn = document.querySelector(
-      `.vibe-btn[hx-get="${savedTopRoute}"], .vibe-btn[data-hx-get="${savedTopRoute}"]`
-    );
-    if (topBtn) {
-      topBtn.click();
-    }
-  }
-});
-</script>
-
-
+  <!-- Aesthetic & Three.js Controllers -->
+  <script type="module" src="js/aesthetics/controller.js"></script>
+  <script type="module" src="js/meta/index.js"></script>
 </body>
 </html>
-

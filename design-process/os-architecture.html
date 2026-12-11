@@ -1,4 +1,5 @@
-<div class="vibeos-window-content design-process-container">
+<!-- design-process/os-architecture.html -->
+<div id="dp-view" class="vibeos-window-content design-process-container">
 
   <!-- Header Section -->
   <header class="process-header">
@@ -12,16 +13,16 @@
     </div>
 
     <nav class="pipeline-nav" aria-label="Design Process Navigation">
-      <button type="button" class="btn-retro" hx-get="design-process/index.html" hx-target="closest .drawer-output" hx-swap="innerHTML">
+      <button type="button" class="btn-retro" hx-get="/design-process/index.html" hx-select="#dp-view" hx-target="#dp-view" hx-swap="outerHTML">
         🎨 Vision &amp; Disciplines
       </button>
-      <button type="button" class="btn-retro" hx-get="design-process/taxonomy.html" hx-target="closest .drawer-output" hx-swap="innerHTML">
+      <button type="button" class="btn-retro" hx-get="/design-process/taxonomy.html" hx-select="#dp-view" hx-target="#dp-view" hx-swap="outerHTML">
         📊 Taxonomy &amp; Differentiation
       </button>
-      <button type="button" class="btn-retro is-active" hx-get="design-process/os-architecture.html" hx-target="closest .drawer-output" hx-swap="innerHTML">
+      <button type="button" class="btn-retro is-active" hx-get="/design-process/os-architecture.html" hx-select="#dp-view" hx-target="#dp-view" hx-swap="outerHTML">
         ⚙️ Under the Hood (OS &amp; CS)
       </button>
-      <button type="button" class="btn-retro" hx-get="design-process/faq.html" hx-target="closest .drawer-output" hx-swap="innerHTML">
+      <button type="button" class="btn-retro" hx-get="/design-process/faq.html" hx-select="#dp-view" hx-target="#dp-view" hx-swap="outerHTML">
         💬 Philosophy &amp; FAQ
       </button>
     </nav>
@@ -140,7 +141,6 @@
     </div>
   </article>
 
-
   <!-- Section 2: What OS Knowledge Other Disciplines Need (vs. What They Don't) -->
   <article class="card">
     <h3>🧭 What Designers &amp; Builders Actually Need to Know</h3>
@@ -186,7 +186,7 @@
   <!-- Section 3: Core OS Systems & UI Translation -->
   <article class="card">
     <h3>🖥️ How These Rules Work Inside VibeOS</h3>
-    
+
     <div class="process-grid">
       <div class="card process-subcard">
         <h4>1. Window &amp; Drawer Lifecycle 🔄</h4>
@@ -221,13 +221,12 @@
     </div>
   </article>
 
-
   <!-- Bottom Progression -->
   <nav class="process-bottom-pager" aria-label="Section Pagination">
-    <button type="button" class="btn-retro" hx-get="design-process/taxonomy.html" hx-target="closest .drawer-output" hx-swap="innerHTML">
+    <button type="button" class="btn-retro" hx-get="/design-process/taxonomy.html" hx-select="#dp-view" hx-target="#dp-view" hx-swap="outerHTML">
       &larr; Taxonomy &amp; Differentiation
     </button>
-    <button type="button" class="btn-retro" hx-get="design-process/faq.html" hx-target="closest .drawer-output" hx-swap="innerHTML">
+    <button type="button" class="btn-retro" hx-get="/design-process/faq.html" hx-select="#dp-view" hx-target="#dp-view" hx-swap="outerHTML">
       Next: Philosophy &amp; FAQ &rarr;
     </button>
   </nav>

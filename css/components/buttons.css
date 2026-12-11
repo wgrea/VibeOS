@@ -26,6 +26,7 @@
 .btn-purple { background: linear-gradient(180deg, #d180ff 0%, #7000cc 100%); color: #26003b; border-color: #f0c2ff; box-shadow: 0 6px 0px #420077, 0 8px 15px rgba(157, 0, 255, 0.4); }
 
 .btn-doc {
+  width: 100%;
   background: rgba(0, 0, 0, 0.25);
   border: 2px dashed var(--border-outer);
   border-radius: var(--radius-box);
