@@ -30,7 +30,7 @@
 
   <!-- Section 1: Interactive Three.js OS Fundamentals Visualizers -->
   <article class="card">
-    <h3>🧊 See It in 3D: Six OS Ideas That Power VibeOS</h3>
+    <h3>🧊 See It in 3D: OS Ideas That Power VibeOS</h3>
     <p>
       Operating systems are built to juggle many apps safely without slowing down. Each live 3D scene below shows how VibeOS borrows a practical rule from operating systems—and lets you toggle on the low-level browser work hidden behind the scenes.
     </p>
@@ -138,8 +138,46 @@
         </p>
       </div>
 
+            <!-- Mini-Scene 7: Kernel, Processes & Threads -->
+      <div class="card process-subcard">
+        <div class="os-card-top">
+          <h4>7. Core Scheduler (Kernel, Processes &amp; Threads)</h4>
+          <button type="button" class="btn-noise-toggle" data-noise-target="kernel" aria-pressed="false">
+            Toggle Low-Level Noise
+          </button>
+        </div>
+        <div class="os-three-viewport" data-os-demo="kernel" aria-label="3D animation showing a central kernel sphere coordinating orbiting processes and threads"></div>
+        <p class="os-noise-note" data-noise-note="kernel" hidden>
+          <strong>Hidden Browser Work:</strong> OS kernel thread scheduling, Web Worker message passing, and browser event-loop time slicing—abstracted behind smooth animation frames.
+        </p>
+        <p>
+          <strong>How VibeOS uses it:</strong> The glowing center sphere is the core kernel keeping system state stable. Outer spheres are independent app processes (aesthetics and labs), while fast inner dots are lightweight threads handling audio, input, and UI updates simultaneously without freezing the screen.
+        </p>
+      </div>
+
+            <!-- Mini-Scene 8: Internal & External Fragmentation -->
+      <div class="card process-subcard">
+        <div class="os-card-top">
+          <h4>8. Layout Efficiency (Internal &amp; External Fragmentation)</h4>
+          <button type="button" class="btn-noise-toggle" data-noise-target="fragmentation" aria-pressed="false">
+            Toggle Low-Level Noise
+          </button>
+        </div>
+        <div class="os-three-viewport" data-os-demo="fragmentation" aria-label="3D animation showing wasted space inside oversized blocks and unusable gaps between scattered blocks"></div>
+        <p class="os-noise-note" data-noise-note="fragmentation" hidden>
+          <strong>Hidden Browser Work:</strong> CSS Grid/Flexbox box-model recalculations, GPU texture atlas packing, and browser heap memory compaction—handled automatically by the layout and JS engines.
+        </p>
+        <p>
+          <strong>How VibeOS uses it:</strong> In OS memory, <em>internal fragmentation</em> wastes unused space inside oversized blocks, while <em>external fragmentation</em> leaves awkward, unusable gaps between scattered blocks. VibeOS avoids both by clamping card text, sizing drawers to their content, and packing aesthetic cards into unified horizontal scroll rails.
+        </p>
+      </div>
+
+
+
     </div>
   </article>
+
+  
 
   <!-- Section 2: What OS Knowledge Other Disciplines Need (vs. What They Don't) -->
   <article class="card">
@@ -178,6 +216,14 @@
         <ul>
           <li><strong>Worth Knowing:</strong> Keeping animations smooth (60 frames per second) and storing colors/fonts in one shared theme file (<code>css/tokens.css</code>).</li>
           <li><strong>Skip:</strong> Graphics card bus wiring and raw pixel memory addresses.</li>
+        </ul>
+      </div>
+
+      <div class="card process-subcard">
+        <h4>IT Help Desk, Service Desk &amp; Field Technician</h4>
+        <ul>
+          <li><strong>Worth Knowing:</strong> Process lifecycles (spotting frozen apps or memory leaks), process isolation (knowing why one crashed tab won't take down the whole OS), permissions, and I/O stream troubleshooting (diagnosing mouse, keyboard, audio, and display driver issues).</li>
+          <li><strong>Skip:</strong> Writing custom kernel schedulers in C or calculating raw virtual-to-physical page table offsets by hand.</li>
         </ul>
       </div>
     </div>

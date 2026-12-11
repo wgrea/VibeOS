@@ -1,0 +1,155 @@
+/* css/spiritual-skills/spiritual-skills.css */
+
+body.spiritual-theme {
+  background: linear-gradient(160deg, #dff3ff 0%, #f8fcff 50%, #d2eeff 100%);
+  color: #0b253a;
+  min-height: 100vh;
+}
+
+body.spiritual-theme .os-container {
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid #7ce8ff;
+  box-shadow:
+    0 0 24px rgba(0, 212, 255, 0.35),
+    inset 0 0 18px rgba(173, 238, 255, 0.45);
+}
+
+/* Header & Title — Pure Ice-Blue Neon (Zero Pink) */
+.ss-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid #7ce8ff;
+  box-shadow: 0 0 18px rgba(0, 212, 255, 0.3);
+}
+
+.ss-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #0369a1;
+  background: #e0f7ff;
+  border: 1px solid #38bdf8;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 0.65rem;
+}
+
+.ss-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00d4ff;
+  box-shadow: 0 0 8px #00d4ff;
+}
+
+.ss-title {
+  color: #0077b6 !important;
+  text-shadow:
+    0 0 6px #ffffff,
+    0 0 14px rgba(0, 217, 255, 0.75),
+    0 0 26px rgba(56, 189, 248, 0.55) !important;
+  filter: none !important;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.ss-pipeline-trail {
+  font-size: 0.85rem;
+  color: #2c5d7c;
+  margin-bottom: 1rem;
+}
+
+.ss-pipeline-trail code {
+  background: #eaf8ff;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Navigation Buttons (.btn-retro) */
+body.spiritual-theme .pipeline-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+body.spiritual-theme .btn-retro {
+  background: #ffffff;
+  color: #0369a1;
+  border: 1.5px solid #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
+  transition: all 0.2s ease;
+}
+
+body.spiritual-theme .btn-retro:hover,
+body.spiritual-theme .btn-retro.is-active {
+  background: #e0f7ff;
+  color: #02457a;
+  border-color: #00d4ff;
+  box-shadow:
+    0 0 12px rgba(0, 212, 255, 0.75),
+    0 0 24px rgba(125, 211, 252, 0.55);
+}
+
+/* Frosted White Cards */
+body.spiritual-theme .card {
+  background: rgba(255, 255, 255, 0.95);
+  color: #0f2942;
+  border: 1px solid #9be7ff;
+  box-shadow: 0 4px 16px rgba(14, 165, 233, 0.12);
+}
+
+body.spiritual-theme .card h3 {
+  color: #0284c7;
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+}
+
+/* Tables & Details */
+.skill-matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.skill-matrix-table th,
+.skill-matrix-table td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #cbeeff;
+  line-height: 1.45;
+}
+
+.skill-matrix-table th {
+  color: #0369a1;
+  font-weight: 700;
+  background: #eaf8ff;
+}
+
+#ss-view details {
+  margin-top: 0.75rem;
+  padding: 10px 14px;
+  border: 1px solid #7dd3fc;
+  border-radius: 6px;
+  background: #f2fbff;
+}
+
+#ss-view details summary {
+  cursor: pointer;
+  color: #0284c7;
+  font-weight: 700;
+}
+
+.process-bottom-pager {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.25rem;
+}

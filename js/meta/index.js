@@ -5,6 +5,8 @@ import { mountIpcBus } from './ipc-bus.js';
 import { mountIsolation } from './isolation.js';
 import { mountIoStreams } from './io-streams.js';
 import { mountPermissions } from './permissions.js';
+import { mountKernel } from './kernel.js';
+import { mountFragmentation } from './fragmentation.js';
 
 const DEMO_REGISTRY = {
   paging: mountDemandPaging,
@@ -12,8 +14,12 @@ const DEMO_REGISTRY = {
   ipc: mountIpcBus,
   isolation: mountIsolation,
   io: mountIoStreams,
-  permissions: mountPermissions
+  permissions: mountPermissions,
+  kernel: mountKernel,
+  fragmentation: mountFragmentation
 };
+
+
 
 // Store { el, instance } per key so stale DOM nodes are detected after swaps
 const activeDemos = new Map();
