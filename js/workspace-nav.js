@@ -74,8 +74,11 @@ document.body.addEventListener('htmx:beforeRequest', (evt) => {
         evt.preventDefault();
         targetFamilyDrawer.innerHTML = '';
         sessionStorage.removeItem('vibeos_sub_route');
+        sessionStorage.removeItem('vibeos_active_era');
         return;
       }
+
+
     }
 
     if (subRoute) {
@@ -113,6 +116,8 @@ document.body.addEventListener('htmx:afterSettle', () => {
   }
 });
 
+let hasRestoredInitialState = false;
+
 function restoreWorkspaceState() {
   if (sessionStorage.getItem('vibeos_top_route') === 'aesthetics/index.html') {
     sessionStorage.removeItem('vibeos_top_route');
@@ -128,21 +133,23 @@ function restoreWorkspaceState() {
     const topBtn = document.querySelector(
       `button.vibe-btn[hx-get="${savedTopRoute}"], button.vibe-btn[data-hx-get="${savedTopRoute}"]`
     );
-    if (topBtn) {
-      topBtn.click();
+    const targetDrawer = topBtn?.nextElementSibling;
+    if (topBtn && targetDrawer) {
+      htmx.ajax('GET', savedTopRoute, { target: targetDrawer, swap: 'innerHTML' });
     }
   } else if (savedSubRoute) {
     const subBtn = document.querySelector(
       `.family-card[hx-get="${savedSubRoute}"], .family-card[data-hx-get="${savedSubRoute}"]`
     );
-    if (subBtn) {
-      subBtn.click();
+    const targetFamilyDrawer = subBtn?.nextElementSibling;
+    if (subBtn && targetFamilyDrawer) {
+      htmx.ajax('GET', savedSubRoute, { target: targetFamilyDrawer, swap: 'innerHTML' });
     }
   }
 }
 
 if (document.readyState === 'loading') {
-  window.addEventListener('DOMContentLoaded', restoreWorkspaceState, { once: true });
+  window.addEventListener('DOMContentLoaded', () => setTimeout(restoreWorkspaceState, 0), { once: true });
 } else {
-  restoreWorkspaceState();
+  setTimeout(restoreWorkspaceState, 0);
 }

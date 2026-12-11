@@ -70,17 +70,8 @@ const toggles = section.querySelectorAll('[aria-controls="outfit-controls"]');
     currentView = mode;
     if (workspace) workspace.dataset.view = mode;
 
-    // Dock mannequin inside the top-right of the menu card in "desktop" (Both) mode
-    if (viewportContainer && workspace) {
-      if (mode === 'desktop') {
-        if (selectedTray) {
-          selectedTray.after(viewportContainer);
-        } else {
-          panel.prepend(viewportContainer);
-        }
-      } else if (viewportContainer.parentElement !== workspace) {
-        workspace.appendChild(viewportContainer);
-      }
+    if (viewportContainer && workspace && viewportContainer.parentElement !== workspace) {
+      workspace.appendChild(viewportContainer);
     }
 
     section.querySelectorAll('[data-view-mode]').forEach((b) => {
@@ -92,6 +83,30 @@ const toggles = section.querySelectorAll('[aria-controls="outfit-controls"]');
 
 
   setViewMode(currentView);
+
+    function updateStickyMannequin() {
+    if (!workspace || !viewportContainer) return;
+
+    if (currentView !== 'desktop' || !workspace.classList.contains('is-outfit-mode')) {
+      viewportContainer.style.transform = '';
+      return;
+    }
+
+    const wsRect = workspace.getBoundingClientRect();
+    const topMargin = 12; // 0.75rem from top of screen
+    const maxOffset = Math.max(0, workspace.offsetHeight - viewportContainer.offsetHeight);
+
+    // Clamp vertical offset so it never leaves the top or bottom of #lab-workspace
+    const offset = Math.min(maxOffset, Math.max(0, topMargin - wsRect.top));
+    viewportContainer.style.transform = `translate3d(0, ${offset}px, 0)`;
+  }
+
+  window.addEventListener('scroll', updateStickyMannequin, { passive: true });
+  window.addEventListener('resize', updateStickyMannequin, { passive: true });
+  // Also listen in capture phase in case a nested container is what scrolls
+  document.addEventListener('scroll', updateStickyMannequin, { passive: true, capture: true });
+  requestAnimationFrame(updateStickyMannequin);
+
 
   section.addEventListener('click', (e) => {
     const viewBtn = e.target.closest('[data-view-mode]');

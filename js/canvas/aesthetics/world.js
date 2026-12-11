@@ -10,7 +10,7 @@ import { createTangIt } from '../../aesthetics/world/tang-it.js';
 
 createExperienceViewer({
   containerId: 'world-canvas-container',
-  defaultEra: 'vice-city',
+  defaultEra: 'foreign-grocery',
   eraFactories: {
     'foreign-grocery': createForeignGrocery,
     'adult-animation': createAdultAnimation,
