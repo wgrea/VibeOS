@@ -32,15 +32,14 @@
   border-radius: var(--radius-box);
   padding: var(--spacing-lg);
   box-shadow: 0 0 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 0, 127, 0.2);
-  
-  display: grid;
-  grid-template-rows: auto 1fr auto;
+
+  display: flex;
+  flex-direction: column;
   gap: var(--spacing-md);
-  max-height: 90vh;
-  overflow-y: auto;
 }
 
 .os-header {
+  position: static;
   text-align: center;
   padding: var(--spacing-sm) 0 var(--spacing-xs) 0;
 }
@@ -49,9 +48,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-md);
-  min-height: 0;
-  overflow-y: auto;
-  padding-right: 4px;
 }
 
 .nav-row-top {
@@ -98,4 +94,24 @@
 
 .taxonomy-group {
   margin-top: 1.25rem;
+}
+
+/* Place at the bottom of css/layout.css after base rules */
+@media (max-width: 640px) {
+  .os-container {
+    border-width: 2px;
+    padding: var(--spacing-sm);
+    box-shadow: none;
+    border-radius: 8px;
+  }
+
+  .nav-row-top {
+    grid-template-columns: 1fr;
+  }
+
+  .vibe-btn {
+    min-height: 48px;
+    padding: 12px 14px;
+    font-size: 0.9rem;
+  }
 }
