@@ -1,33 +1,19 @@
 /* css/layout.css */
-/* --- Mobile Responsive Fixes for VibeOS --- */
-@media (max-width: 640px) {
-  .os-container {
-    max-height: none;         /* Lets the page scroll naturally on mobile */
-    border-width: 2px;
-    padding: var(--spacing-sm);
-    box-shadow: none;
-    border-radius: 8px;
-  }
-
-  .nav-row-top {
-    grid-template-columns: 1fr; /* Stack top nav buttons on small screens */
-  }
-
-  .os-workspace {
-    padding-right: 0;
-  }
-
-  .vibe-btn {
-    min-height: 48px;         /* Standard touch-target size */
-    padding: 12px 14px;
-    font-size: 0.9rem;
-  }
-}
-
 .os-container {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   max-width: 900px;
-  background-color: var(--bg-card);
+  background-color: #160926;
+  background-image:
+    linear-gradient(45deg, #24103d 25%, transparent 25%),
+    linear-gradient(-45deg, #24103d 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #24103d 75%),
+    linear-gradient(-45deg, transparent 75%, #24103d 75%);
+  background-size: 72px 72px;
+  background-position: 0 0, 0 36px, 36px -36px, -36px 0;
+  animation: sb5-checker-drift 18s linear infinite;
+
   border: 4px solid var(--border-outer);
   border-radius: var(--radius-box);
   padding: var(--spacing-lg);
@@ -38,8 +24,31 @@
   gap: var(--spacing-md);
 }
 
+@keyframes sb5-checker-drift {
+  to {
+    background-position: 72px 72px, 72px 108px, 108px 36px, 36px 72px;
+  }
+}
+
+/* Three.js canvas fitted strictly inside .os-container */
+#bg-figurines-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Keep UI layers above the Three.js figurines */
+.os-header,
+.os-workspace,
+.os-footer-nav {
+  position: relative;
+  z-index: 1;
+}
+
 .os-header {
-  position: static;
   text-align: center;
   padding: var(--spacing-sm) 0 var(--spacing-xs) 0;
 }
@@ -96,9 +105,10 @@
   margin-top: 1.25rem;
 }
 
-/* Place at the bottom of css/layout.css after base rules */
+/* Mobile Responsive Fixes */
 @media (max-width: 640px) {
   .os-container {
+    max-height: none;
     border-width: 2px;
     padding: var(--spacing-sm);
     box-shadow: none;
@@ -107,6 +117,10 @@
 
   .nav-row-top {
     grid-template-columns: 1fr;
+  }
+
+  .os-workspace {
+    padding-right: 0;
   }
 
   .vibe-btn {
