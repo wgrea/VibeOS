@@ -74,23 +74,30 @@ createExperienceViewer({
 
 // --- Vaporwave Canvas Audio Controller ---
 (() => {
-const VAPORWAVE_TUNES = {
-  corecore: './tunes/corecore.mp3',
-  mallsoft: './tunes/mallsoft.mp3',
-  hypnagogicdrift: './tunes/hypnagogicdrift.mp3',
-  'hypnagogic-drift': './tunes/hypnagogicdrift.mp3',
-  lofi: './tunes/late-night-lofi.mp3',
-  'late-night-lofi': './tunes/late-night-lofi.mp3',
-  slushwave: './tunes/slushwave.mp3',
-  utopian: './tunes/utopianvirtual.mp3',
-  'utopian-virtual': './tunes/utopianvirtual.mp3',
-  hardvapor: './tunes/hardvapor.mp3',
-  oceangrunge: './tunes/oceangrunge.mp3',
-  'ocean-grunge': './tunes/oceangrunge.mp3',
-  'barber-beats': './tunes/barberbeats.mp3',
-  dreampunk: './tunes/dreampunk.mp3',
-  'faux-utopian': './tunes/fauxutopian.mp3',
-};
+  const VAPORWAVE_TUNES = {
+    corecore: './tunes/corecore.mp3',
+    mallsoft: './tunes/mallsoft.mp3',
+    hypnagogicdrift: './tunes/hypnagogicdrift.mp3',
+    'hypnagogic-drift': './tunes/hypnagogicdrift.mp3',
+    lofi: './tunes/late-night-lofi.mp3',
+    'late-night-lofi': './tunes/late-night-lofi.mp3',
+    slushwave: './tunes/slushwave.mp3',
+    utopian: './tunes/utopianvirtual.mp3',
+    'utopian-virtual': './tunes/utopianvirtual.mp3',
+    hardvapor: './tunes/hardvapor.mp3',
+    hardvapour: './tunes/hardvapor.mp3',
+    oceangrunge: './tunes/oceangrunge.mp3',
+    'ocean-grunge': './tunes/oceangrunge.mp3',
+    barberbeats: './tunes/barberbeats.mp3',
+    'barber-beats': './tunes/barberbeats.mp3',
+    dreampunk: './tunes/dreampunk.mp3',
+    fauxutopian: './tunes/fauxutopian.mp3',
+    'faux-utopian': './tunes/fauxutopian.mp3',
+    hexd: './tunes/hexd.mp3',
+    voidgaze: './tunes/voidgaze.mp3',
+    ghostpop: './tunes/ghost-pop.mp3',
+    'ghost-pop': './tunes/ghost-pop.mp3',
+  };
 
 
 

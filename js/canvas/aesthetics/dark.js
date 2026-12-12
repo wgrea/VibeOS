@@ -52,7 +52,8 @@ createExperienceViewer({
 
 // --- Dark Canvas Audio Controller (Scoped Strictly to Dark) ---
 const DARK_TUNES = {
-  carnival: './tunes/carnival.mp3',
+  doomer: './tunes/doomer.mp3',
+  gybercore: './tunes/gybercore.mp3',
 };
 
 if (!window.__vibeAudio) {

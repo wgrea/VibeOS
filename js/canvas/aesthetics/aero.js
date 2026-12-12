@@ -110,7 +110,7 @@ const AERO_TUNES = {
   dark: '/tunes/frutigeraero.mp3',
   aurora: '/tunes/frutigeraero.mp3',
   metalheart: '/tunes/frutigeraero.mp3',
-  galaxy: '/tunes/frutiger-galaxy.mp3',
+  galaxy: '/tunes/frutigeraero.mp3',
   dorfic: '/tunes/frutigeraero.mp3',
   garden: '/tunes/frutigeraero.mp3',
   darkmetro: '/tunes/frutigeraero.mp3',

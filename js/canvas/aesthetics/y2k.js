@@ -23,7 +23,10 @@ createExperienceViewer({
 });
 // --- Y2K Canvas Audio Controller (Scoped Strictly to Y2K) ---
 const ERA_TUNES = {
-  'arena': new URL('/tunes/y2karena.mp3', import.meta.url).href,
+  arena: './tunes/y2karena.mp3',
+  cyber: './tunes/y2kcyber.mp3',
+  bubblegum: './tunes/bubblegum.mp3',
+  hyperpop: './tunes/hyperpop.mp3',
 };
 
 // Shared singleton audio player so menu & family canvases never overlap

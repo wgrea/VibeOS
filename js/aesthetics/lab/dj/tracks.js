@@ -9,22 +9,6 @@ export const TRACKS = [
     locationLabel: 'Comfort / Golden Hour',
     jukeboxOnly: false
   },
-{
-    id: 'frutiger-aero',
-    title: 'Frutiger Aero',
-    src: './tunes/frutigeraero.mp3',
-    location: 'frutiger-aero',
-    locationLabel: 'Frutiger Aero',
-    jukeboxOnly: false
-  },
-  {
-    id: 'frutiger-galaxy',
-    title: 'Frutiger Galaxy',
-    src: './tunes/frutigergalaxy.mp3',
-    location: 'frutiger-galaxy',
-    locationLabel: 'Frutiger Aero / Frutiger Galaxy',
-    jukeboxOnly: false
-  },
   {
     id: 'mallsoft',
     title: 'Japan 2000',
@@ -348,6 +332,274 @@ export const TRACKS = [
     locationLabel: 'Webcore / Weirdcore',
     jukeboxOnly: false
   },
-
-
+// new
+  {
+    id: '2000s-fps',
+    title: '2000s FPS',
+    src: './tunes/2000s-fps.mp3',
+    location: '2000s-fps',
+    locationLabel: 'Gaming / 2000s FPS',
+    jukeboxOnly: false
+  },
+  // new
+  {
+    id: '2019',
+    title: '2019',
+    src: './tunes/2019.mp3',
+    location: '2019-ambience',
+    locationLabel: 'Gaming / 2019 Ambience',
+    jukeboxOnly: false
+  },
+  // new
+  {
+    id: 'after-hours-transit',
+    title: 'After Hour Transit',
+    src: './tunes/after-hours-transit.mp3',
+    location: 'after-hours-transit',
+    locationLabel: 'Liminal / After Hour Transit',
+    jukeboxOnly: false
+  },
+  // new
+  {
+    id: 'back-story',
+    title: 'Back Story',
+    src: './tunes/back-story.mp3',
+    location: 'back-story',
+    locationLabel: 'Comfort / Back Story',
+    jukeboxOnly: false
+  },
+  // new
+  {
+    id: 'bedroom-pop',
+    title: 'Bedroom Pop',
+    src: './tunes/bedroom-pop.mp3',
+    location: 'bedroom-pop',
+    locationLabel: 'Comfort / Bedroom Pop',
+    jukeboxOnly: false
+  },
+  // new
+  {
+    id: 'bubblegum',
+    title: 'Bubblegum',
+    src: './tunes/bubblegum.mp3',
+    location: 'bubblegum',
+    locationLabel: 'Y2K / Bubblegum',
+    jukeboxOnly: false
+  },
+  // new
+  {
+    id: 'cute-alism',
+    title: 'Cute-alism',
+    src: './tunes/cute-alism.mp3',
+    location: 'cute-alism',
+    locationLabel: 'Kidcore / Cute-alism',
+    jukeboxOnly: false
+  },
+  // new
+  {
+    id: 'cybercore',
+    title: 'Cybercore',
+    src: './tunes/cybercore.mp3',
+    location: 'cybercore',
+    locationLabel: 'Sci-Fi / Cybercore',
+    jukeboxOnly: false
+  },
+  // new
+  {
+    id: 'detour-core',
+    title: 'Detour Core',
+    src: './tunes/detour-core.mp3',
+    location: 'detour-core',
+    locationLabel: 'Liminal / Detour Core',
+    jukeboxOnly: false
+  },
+  // new
+  {
+    id: 'dinosaur',
+    title: 'Dinosaur',
+    src: './tunes/dinosaur.mp3',
+    location: 'dinosaur',
+    locationLabel: 'Kidcore',
+    jukeboxOnly: false
+  },
+  // new
+  {
+    id: 'doomer',
+    title: 'Doomer',
+    src: './tunes/doomer.mp3',
+    location: 'doomer',
+    locationLabel: 'Dark / Doomer',
+    jukeboxOnly: false
+  },
+  // new
+  {
+    id: 'elixir-era',
+    title: 'Elixir Era',
+    src: './tunes/elixir-era.mp3',
+    location: 'elixir-era',
+    locationLabel: 'Comfort / Elixir Era',
+    jukeboxOnly: false
+  },
+  // new
+  {
+    id: 'frutigeraero',
+    title: 'Frutiger Aero',
+    src: './tunes/frutigeraero.mp3',
+    location: 'frutiger-aero',
+    locationLabel: 'Frutiger Aero',
+    jukeboxOnly: false
+  },
+  // new
+  {
+    id: 'ghost-pop',
+    title: 'Ghost Pop',
+    src: './tunes/ghost-pop.mp3',
+    location: 'ghost-pop',
+    locationLabel: 'Vaporwave / Ghost Pop',
+    jukeboxOnly: false
+  },
+  // new
+  {
+    id: 'gybercore',
+    title: 'Gybercore',
+    src: './tunes/gybercore.mp3',
+    location: 'gybercore',
+    locationLabel: 'Dark / Gybercore',
+    jukeboxOnly: false
+  },
+  // new
+  {
+    id: 'hexd',
+    title: 'Hexd',
+    src: './tunes/hexd.mp3',
+    location: 'hexd',
+    locationLabel: 'Vaporwave / Hexd',
+    jukeboxOnly: false
+  },
+  // new
+  {
+    id: 'hyperpop',
+    title: 'Hyperpop',
+    src: './tunes/hyperpop.mp3',
+    location: 'hyperpop',
+    locationLabel: 'Y2K / Hyperpop',
+    jukeboxOnly: false
+  },
+  // new
+  {
+    id: 'indie-pop',
+    title: 'Indie Pop',
+    src: './tunes/indie-pop.mp3',
+    location: 'indie-pop',
+    locationLabel: 'Comfort / Indie Pop',
+    jukeboxOnly: false
+  },
+  // new
+  {
+    id: 'mainmenu',
+    title: 'Main Menu',
+    src: './tunes/mainmenu.mp3',
+    location: 'main-menu',
+    locationLabel: 'Home Page',
+    jukeboxOnly: false
+  },
+  // new
+  {
+    id: 'neighborhoodelectroclassical',
+    title: 'Neighborhood (Electro-Classical)',
+    src: './tunes/neighborhoodelectroclassical.mp3',
+    location: 'neighborhood-electro-classical',
+    locationLabel: 'Jukebox Only',
+    jukeboxOnly: true
+  },
+  // new
+  {
+    id: 'poetcore',
+    title: 'Poetcore',
+    src: './tunes/poetcore.mp3',
+    location: 'poetcore',
+    locationLabel: 'Academia / Poetcore',
+    jukeboxOnly: false
+  },
+  // new
+  {
+    id: 'slowcore',
+    title: 'Slowcore',
+    src: './tunes/slowcore.mp3',
+    location: 'slowcore',
+    locationLabel: 'Comfort / Slowcore',
+    jukeboxOnly: false
+  },
+  // new
+  {
+    id: 'slumber-squads',
+    title: 'Slumber Squads',
+    src: './tunes/slumber-squads.mp3',
+    location: 'slumber-squads',
+    locationLabel: 'Comfort / Slumber Squad',
+    jukeboxOnly: false
+  },
+  // new
+  {
+    id: 'tokyoelectroclassical',
+    title: 'Tokyo (Electro-Classical)',
+    src: './tunes/tokyoelectroclassical.mp3',
+    location: 'tokyo-electro-classical',
+    locationLabel: 'Jukebox Only',
+    jukeboxOnly: true
+  },
+  // new
+  {
+    id: 'upallnightelectroclassical',
+    title: 'Up All Night (Electro-Classical)',
+    src: './tunes/upallnightelectroclassical.mp3',
+    location: 'up-all-night-electro-classical',
+    locationLabel: 'Jukebox Only',
+    jukeboxOnly: true
+  },
+  // new
+  {
+    id: 'utopian-scholastic',
+    title: 'Utopian Scholastic',
+    src: './tunes/utopian-scholastic.mp3',
+    location: 'utopian-scholastic',
+    locationLabel: 'Kidcore / Utopian Scholastic',
+    jukeboxOnly: false
+  },
+  // new
+  {
+    id: 'vector',
+    title: 'Vector',
+    src: './tunes/vector.mp3',
+    location: 'vector',
+    locationLabel: 'Kidcore / Vector',
+    jukeboxOnly: false
+  },
+  // new
+  {
+    id: 'voidgaze',
+    title: 'Voidgaze',
+    src: './tunes/voidgaze.mp3',
+    location: 'voidgaze',
+    locationLabel: 'Vaporwave / Ghost Pop',
+    jukeboxOnly: false
+  },
+  // new
+  {
+    id: 'wishyouloveelectroclassical',
+    title: 'Wish You Love (Electro-Classical)',
+    src: './tunes/wishyouloveelectroclassical.mp3',
+    location: 'wish-you-love-electro-classical',
+    locationLabel: 'Jukebox Only',
+    jukeboxOnly: true
+  },
+  // new
+  {
+    id: 'y2kcyber',
+    title: 'Y2K Cyber',
+    src: './tunes/y2kcyber.mp3',
+    location: 'cyber',
+    locationLabel: 'Y2K / Cyber',
+    jukeboxOnly: false
+  }
 ];

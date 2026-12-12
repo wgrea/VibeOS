@@ -32,6 +32,8 @@ const ERA_TUNES = {
   'liberty-core': './tunes/libertycore.mp3',
   'san-andreas': './tunes/sanandreas.mp3',
   'vice-city': './tunes/vicecity.mp3',
+  '2000s-fps': './tunes/2000s-fps.mp3',
+  '2019-ambience': './tunes/2019.mp3',
 };
 
 // Shared singleton audio player so menu & family canvases never overlap

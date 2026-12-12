@@ -38,10 +38,14 @@ createExperienceViewer({
 
 // --- Kidcore Canvas Audio Controller (Scoped Strictly to Kidcore) ---
 const KIDCORE_TUNES = {
-  toyurism: '/tunes/toyurism.mp3',
-  kawaii: '/tunes/kawaii.mp3',
+  toyurism: './tunes/toyurism.mp3',
+  kawaii: './tunes/kawaii.mp3',
   imaginarium: './tunes/imaginarium.mp3',
   whimsical: './tunes/whimsical.mp3',
+  dinosaur: './tunes/dinosaur.mp3',
+  'utopian-scholastic': './tunes/utopian-scholastic.mp3',
+  'cute-alism': './tunes/cute-alism.mp3',
+  'wubbzy-vector': './tunes/vector.mp3',
 };
 
 if (!window.__vibeAudio) {

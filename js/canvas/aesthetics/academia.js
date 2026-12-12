@@ -27,8 +27,8 @@ createExperienceViewer({
 // --- Academia Canvas Audio Controller (Scoped Strictly to Academia) ---
 const ERA_TUNES = {
   'dark-academia': './tunes/dark.mp3',
+  'poetcore': './tunes/poetcore.mp3',
 };
-
 // Shared singleton audio player so menu & family canvases never overlap
 if (!window.__vibeAudio) {
   window.__vibeAudio = new Audio();

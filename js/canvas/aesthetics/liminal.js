@@ -32,9 +32,11 @@ createExperienceViewer({
 // --- Liminal Canvas Audio Controller ---
 (() => {
   const LIMINAL_TUNES = {
-    'poolcore':  './tunes/poolcore.mp3',
-    'dreamcore': './tunes/dreamcore.mp3',
-    'weirdcore': './tunes/weirdcore.mp3',
+    'poolcore':            './tunes/poolcore.mp3',
+    'dreamcore':           './tunes/dreamcore.mp3',
+    'weirdcore':           './tunes/weirdcore.mp3',
+    'after-hours-transit': './tunes/after-hours-transit.mp3',
+    'detour-core':         './tunes/detour-core.mp3',
   };
 
   if (!window.__vibeAudio) {
