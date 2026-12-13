@@ -1,5 +1,6 @@
 // aesthetics/lab/dj/pads/retro.js
 // Instrument menu
+// NOTE: File/bank names may be misleading; some banks/pads contain filler that may be moved to MODERN_ERA via '='.
 
 const HIGH_NOTES = [
   { note: 'C5', f: 523.25 }, { note: 'D5', f: 587.33 }, { note: 'E5', f: 659.25 }, { note: 'F5', f: 698.46 },
@@ -15,79 +16,88 @@ export const RETRO_ERA = {
   // Keys 1-4 -> Left Hand (QWER / ASDF / ZXCV)
   leftBanks: [
     {
+      // [USER CHOSEN] Bank 1 — First instrument addition across all 12 keys (no Z-V drift)
       key: '1',
-      name: '16BIT BS',
+      name: 'MIDI PNO',
       color: '#38bdf8',
       pads: [
-        { note: 'C2', freqs: Array.of(65.41), type: 'fm16Bass', dur: 0.44 },
-        { note: 'D2', freqs: Array.of(73.42), type: 'fm16Bass', dur: 0.44 },
-        { note: 'E2', freqs: Array.of(82.41), type: 'fm16Bass', dur: 0.44 },
-        { note: 'F2', freqs: Array.of(87.31), type: 'fm16Bass', dur: 0.44 },
-        { note: 'G2', freqs: Array.of(98.00), type: 'fm16Bass', dur: 0.44 },
-        { note: 'A2', freqs: Array.of(110.00), type: 'fm16Bass', dur: 0.44 },
-        { note: 'B2', freqs: Array.of(123.47), type: 'fm16Bass', dur: 0.44 },
-        { note: 'C3', freqs: Array.of(130.81), type: 'fm16Bass', dur: 0.44 },
-        { note: 'D3', freqs: Array.of(146.83), type: 'fm16Bass', dur: 0.44 },
-        { note: 'E3', freqs: Array.of(164.81), type: 'fm16Bass', dur: 0.44 },
-        { note: 'G3', freqs: Array.of(196.00), type: 'fm16Bass', dur: 0.44 },
-        { note: 'A3', freqs: Array.of(220.00), type: 'fm16Bass', dur: 0.44 }
+        { note: 'C3', freqs: [130.81], type: 'userKey1', dur: 0.45 },
+        { note: 'D3', freqs: [146.83], type: 'userKey1', dur: 0.45 },
+        { note: 'E3', freqs: [164.81], type: 'userKey1', dur: 0.45 },
+        { note: 'F3', freqs: [174.61], type: 'userKey1', dur: 0.45 },
+        { note: 'G3', freqs: [196.00], type: 'userKey1', dur: 0.45 },
+        { note: 'A3', freqs: [220.00], type: 'userKey1', dur: 0.45 },
+        { note: 'B3', freqs: [246.94], type: 'userKey1', dur: 0.45 },
+        { note: 'C4', freqs: [261.63], type: 'userKey1', dur: 0.45 },
+        { note: 'D4', freqs: [293.66], type: 'userKey1', dur: 0.45 },
+        { note: 'E4', freqs: [329.63], type: 'userKey1', dur: 0.45 },
+        { note: 'G4', freqs: [392.00], type: 'userKey1', dur: 0.45 },
+        { note: 'A4', freqs: [440.00], type: 'userKey1', dur: 0.45 }
       ]
     },
     {
+      // [USER CHOSEN] Bank 2 — Thomas synth
       key: '2',
-      name: '90s STAB',
+      name: 'THMS SYN',
       color: '#34d399',
       pads: [
-        { note: 'Cm', freqs: [261.63, 311.13, 392.00], type: 'raveStab', dur: 0.42 },
-        { note: 'Dm', freqs: [293.66, 349.23, 440.00], type: 'raveStab', dur: 0.42 },
-        { note: 'Eb', freqs: [311.13, 392.00, 466.16], type: 'raveStab', dur: 0.42 },
-        { note: 'Fm', freqs: [349.23, 415.30, 523.25], type: 'raveStab', dur: 0.42 },
-        { note: 'Gm', freqs: [392.00, 466.16, 587.33], type: 'raveStab', dur: 0.42 },
-        { note: 'Ab', freqs: [415.30, 523.25, 622.25], type: 'raveStab', dur: 0.42 },
-        { note: 'Bb', freqs: [466.16, 587.33, 698.46], type: 'raveStab', dur: 0.42 },
-        { note: 'Cm7', freqs: [261.63, 311.13, 466.16], type: 'raveStab', dur: 0.42 },
-        { note: 'F9', freqs: [349.23, 440.00, 523.25], type: 'raveStab', dur: 0.42 },
-        { note: 'G7', freqs: [392.00, 493.88, 587.33], type: 'raveStab', dur: 0.42 },
-        { note: 'AbM7', freqs: [415.30, 523.25, 783.99], type: 'raveStab', dur: 0.42 },
-        { note: 'Cm9', freqs: [311.13, 392.00, 587.33], type: 'raveStab', dur: 0.42 }
+        { note: 'C3', freqs: [130.81], type: 'thomasSynth', dur: 0.45 },
+        { note: 'D3', freqs: [146.83], type: 'thomasSynth', dur: 0.45 },
+        { note: 'E3', freqs: [164.81], type: 'thomasSynth', dur: 0.45 },
+        { note: 'F3', freqs: [174.61], type: 'thomasSynth', dur: 0.45 },
+        { note: 'G3', freqs: [196.00], type: 'thomasSynth', dur: 0.45 },
+        { note: 'A3', freqs: [220.00], type: 'thomasSynth', dur: 0.45 },
+        { note: 'B3', freqs: [246.94], type: 'thomasSynth', dur: 0.45 },
+        { note: 'C4', freqs: [261.63], type: 'thomasSynth', dur: 0.45 },
+        // [PLACEHOLDER] Filler pads inside Bank 2
+        { note: 'FILL 1', freqs: [293.66], type: 'thomasSynth', dur: 0.45 },
+        { note: 'FILL 2', freqs: [329.63], type: 'thomasSynth', dur: 0.45 },
+        { note: 'FILL 3', freqs: [392.00], type: 'thomasSynth', dur: 0.45 },
+        { note: 'FILL 4', freqs: [440.00], type: 'thomasSynth', dur: 0.45 }
       ]
     },
     {
+      // [USER CHOSEN] Bank 3 — SNES orchestral sound (starts at 3)
       key: '3',
-      name: 'HOOVER',
+      name: 'SNES ORC',
       color: '#f472b6',
       pads: [
-        { note: 'C3', freqs: [130.81, 261.63], type: 'hoover', dur: 0.5 },
-        { note: 'D3', freqs: [146.83, 293.66], type: 'hoover', dur: 0.5 },
-        { note: 'Eb3', freqs: [155.56, 311.13], type: 'hoover', dur: 0.5 },
-        { note: 'F3', freqs: [174.61, 349.23], type: 'hoover', dur: 0.5 },
-        { note: 'G3', freqs: [196.00, 392.00], type: 'hoover', dur: 0.5 },
-        { note: 'Ab3', freqs: [207.65, 415.30], type: 'hoover', dur: 0.5 },
-        { note: 'Bb3', freqs: [233.08, 466.16], type: 'hoover', dur: 0.5 },
-        { note: 'C4', freqs: [261.63, 523.25], type: 'hoover', dur: 0.5 },
-        { note: 'D4', freqs: [293.66, 587.33], type: 'hoover', dur: 0.5 },
-        { note: 'Eb4', freqs: [311.13, 622.25], type: 'hoover', dur: 0.5 },
-        { note: 'G4', freqs: [392.00, 783.99], type: 'hoover', dur: 0.5 },
-        { note: 'C5', freqs: [523.25, 1046.50], type: 'hoover', dur: 0.5 }
+        { note: 'C3', freqs: [130.81, 261.63], type: 'snesOrchestral', dur: 0.55 },
+        { note: 'D3', freqs: [146.83, 293.66], type: 'snesOrchestral', dur: 0.55 },
+        { note: 'Eb3', freqs: [155.56, 311.13], type: 'snesOrchestral', dur: 0.55 },
+        { note: 'F3', freqs: [174.61, 349.23], type: 'snesOrchestral', dur: 0.55 },
+        { note: 'G3', freqs: [196.00, 392.00], type: 'snesOrchestral', dur: 0.55 },
+        { note: 'Ab3', freqs: [207.65, 415.30], type: 'snesOrchestral', dur: 0.55 },
+        { note: 'Bb3', freqs: [233.08, 466.16], type: 'snesOrchestral', dur: 0.55 },
+        { note: 'C4', freqs: [261.63, 523.25], type: 'snesOrchestral', dur: 0.55 },
+        // [PLACEHOLDER] Filler pads inside Bank 3
+        { note: 'FILL 5', freqs: [293.66, 587.33], type: 'snesOrchestral', dur: 0.55 },
+        { note: 'FILL 6', freqs: [311.13, 622.25], type: 'snesOrchestral', dur: 0.55 },
+        { note: 'FILL 7', freqs: [392.00, 783.99], type: 'snesOrchestral', dur: 0.55 },
+        { note: 'FILL 8', freqs: [523.25, 1046.50], type: 'snesOrchestral', dur: 0.55 }
       ]
     },
     {
+      // [USER CHOSEN] Bank 4 — Indie guitar, House music piano, and Doomer guitar in order
       key: '4',
-      name: 'GB PULSE',
+      name: 'IND/HS/DM',
       color: '#a3e635',
       pads: [
-        { note: 'C3', freqs: Array.of(130.81), type: 'chip8', dur: 0.28 },
-        { note: 'D3', freqs: Array.of(146.83), type: 'chip8', dur: 0.28 },
-        { note: 'Eb3', freqs: Array.of(155.56), type: 'chip8', dur: 0.28 },
-        { note: 'F3', freqs: Array.of(174.61), type: 'chip8', dur: 0.28 },
-        { note: 'G3', freqs: Array.of(196.00), type: 'chip8', dur: 0.28 },
-        { note: 'Ab3', freqs: Array.of(207.65), type: 'chip8', dur: 0.28 },
-        { note: 'Bb3', freqs: Array.of(233.08), type: 'chip8', dur: 0.28 },
-        { note: 'C4', freqs: Array.of(261.63), type: 'chip8', dur: 0.28 },
-        { note: 'D4', freqs: Array.of(293.66), type: 'chip8', dur: 0.28 },
-        { note: 'Eb4', freqs: Array.of(311.13), type: 'chip8', dur: 0.28 },
-        { note: 'G4', freqs: Array.of(392.00), type: 'chip8', dur: 0.28 },
-        { note: 'C5', freqs: Array.of(523.25), type: 'chip8', dur: 0.28 }
+        // [USER CHOSEN] Indie guitar
+        { note: 'IND C', freqs: [261.63, 329.63, 392.00], type: 'indieGuitar', dur: 0.45 },
+        { note: 'IND G', freqs: [196.00, 246.94, 392.00], type: 'indieGuitar', dur: 0.45 },
+        { note: 'IND Am', freqs: [220.00, 261.63, 329.63], type: 'indieGuitar', dur: 0.45 },
+        { note: 'IND F', freqs: [174.61, 220.00, 349.23], type: 'indieGuitar', dur: 0.45 },
+        // [USER CHOSEN] House music piano
+        { note: 'HSE Cm', freqs: [261.63, 311.13, 392.00], type: 'housePiano', dur: 0.42 },
+        { note: 'HSE Fm', freqs: [174.61, 207.65, 261.63], type: 'housePiano', dur: 0.42 },
+        { note: 'HSE Ab', freqs: [207.65, 261.63, 311.13], type: 'housePiano', dur: 0.42 },
+        { note: 'HSE G7', freqs: [196.00, 246.94, 349.23], type: 'housePiano', dur: 0.42 },
+        // [USER CHOSEN] Doomer guitar
+        { note: 'DMR D2', freqs: [73.42], type: 'doomerGuitar', dur: 0.55 },
+        { note: 'DMR F2', freqs: [87.31], type: 'doomerGuitar', dur: 0.55 },
+        { note: 'DMR G2', freqs: [98.00], type: 'doomerGuitar', dur: 0.55 },
+        { note: 'DMR A2', freqs: [110.00], type: 'doomerGuitar', dur: 0.55 }
       ]
     }
   ],
@@ -95,30 +105,35 @@ export const RETRO_ERA = {
   // Keys 5-0 -> Right Hand (UIOP / JKL; / M,./)
   rightBanks: [
     {
+      // [PLACEHOLDER] Bank 5 filler (may move to MODERN_ERA)
       key: '5',
       name: '16BIT LD',
       color: '#38bdf8',
-      pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: Array.of(n.f), type: 'fm16', dur: 0.36 }))
+      pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: [n.f], type: 'fm16', dur: 0.36 }))
     },
     {
+      // [PLACEHOLDER] Bank 6 filler
       key: '6',
       name: 'SNES BEL',
       color: '#c084fc',
-      pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: Array.of(n.f), type: 'bell16', dur: 0.48 }))
+      pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: [n.f], type: 'bell16', dur: 0.48 }))
     },
     {
+      // [PLACEHOLDER] Bank 7 filler
       key: '7',
       name: '8BIT LD',
       color: '#a3e635',
-      pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: Array.of(n.f), type: 'chip8', dur: 0.24 }))
+      pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: [n.f], type: 'chip8', dur: 0.24 }))
     },
     {
+      // [PLACEHOLDER] Bank 8 filler
       key: '8',
       name: '16B BRAS',
       color: '#fbbf24',
       pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: [n.f * 0.5, n.f], type: 'concertBrass', dur: 0.4 }))
     },
     {
+      // [PLACEHOLDER] Bank 9 mixed SFX/filler
       key: '9',
       name: 'GB BOMB',
       color: '#fb923c',
@@ -138,6 +153,7 @@ export const RETRO_ERA = {
       ]
     },
     {
+      // [PLACEHOLDER] Bank 0 mixed SFX/filler
       key: '0',
       name: 'ARCADE',
       color: '#f87171',
@@ -152,19 +168,23 @@ export const RETRO_ERA = {
         { note: 'ALARM', type: 'siren', dur: 0.4 },
         { note: 'LASER', type: 'laser', dur: 0.22 },
         { note: 'AIRHORN', type: 'airhorn', dur: 0.48 },
-        { note: '16B TOM', freqs: Array.of(220), type: 'tom', dur: 0.24 },
+        { note: '16B TOM', freqs: [220], type: 'tom', dur: 0.24 },
         { note: '16B KCK', type: 'kick', dur: 0.28 }
       ]
     }
   ],
 
-  // Center Column (T Y G H B N) -> Always ready Game Boy Bomb + Retro Rhythm
+  // Center Column (T Y G H B N) -> Game Boy Bomb, Sir Topham Hatt (Y), Gravity Falls "Yeah!", and center pads
   centerPads: {
     color: '#fb923c',
     pads: [
+      // [USER CHOSEN] T — Game Boy bomb on middle keys
       { note: 'GB BOMB', type: 'gbBomb', dur: 0.72 },
-      { note: '1-UP', type: 'powerup', dur: 0.38 },
-      { note: '8B SNAR', type: 'snare', dur: 0.18 },
+      // [USER CHOSEN] Y — Sir Topham Hatt motif (consider swapping to an .mp3 clip if desired)
+      { note: 'TOPHAM', type: 'tophamTheme', dur: 0.75 },
+      // [USER CHOSEN] G — Gravity Falls "Yeah!" (.mp3 backed)
+      { note: 'YEAH!', type: 'gravityFallsYeah', dur: 0.65 },
+      // [PLACEHOLDER] Remaining center pads (swap later)
       { note: '8B HAT', type: 'hihat', dur: 0.08 },
       { note: '8B KICK', type: 'kick', dur: 0.26 },
       { note: 'COIN', freqs: [987.77, 1318.51], type: 'coin', dur: 0.24 }

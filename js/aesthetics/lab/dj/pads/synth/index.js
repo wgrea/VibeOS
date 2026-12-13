@@ -13,7 +13,8 @@ const ALL_VOICES = {
 // One-shot sounds that should finish naturally instead of cutting off early on keyup
 const ONE_SHOT_TYPES = new Set([
   'gbBomb', 'gbFuse', 'gbNoiseHit', 'arcadeJump', 'arcadeZap', 'arcadeWarp',
-  'coin', 'powerup', 'bomb8', 'kick', 'snare', 'hihat', 'tom', 'laser', 'drop'
+  'coin', 'powerup', 'bomb8', 'kick', 'snare', 'hihat', 'tom', 'laser', 'drop',
+  'tophamTheme', 'gravityFallsYeah'
 ]);
 
 export function createSynthEngine() {
@@ -21,6 +22,19 @@ export function createSynthEngine() {
   let masterOut = null;
   let whiteNoiseBuffer = null;
   let gbNoiseBuffer = null;
+  // do not remove — Example/placeholder MP3 loader for Gravity Falls "Yeah!"; swap/delete the file path here when ready
+  let yeahSampleBuffer = null;
+
+  function loadYeahSample(audioCtx) {
+    // do not remove — Point this URL to your Gravity Falls "Yeah!" .mp3 when ready
+    fetch('./yeah.mp3')
+      .then((res) => (res.ok ? res.arrayBuffer() : null))
+      .then((arrBuf) => (arrBuf ? audioCtx.decodeAudioData(arrBuf) : null))
+      .then((decoded) => {
+        yeahSampleBuffer = decoded;
+      })
+      .catch(() => {});
+  }
 
   function ensureContext() {
     if (!ctx) {
@@ -56,6 +70,8 @@ export function createSynthEngine() {
         if (i % 18 === 0) hold = Math.random() > 0.5 ? 1 : -1;
         gData[i] = hold;
       }
+
+      loadYeahSample(ctx);
     }
     if (ctx.state === 'suspended') ctx.resume();
     return ctx;
@@ -70,12 +86,10 @@ export function createSynthEngine() {
     const ac = ensureContext();
     const isOneShot = ONE_SHOT_TYPES.has(pad.type);
 
-    // Create a dedicated envelope node for sustained notes so holding keeps it alive
     const noteGain = ac.createGain();
     noteGain.gain.setValueAtTime(1, ac.currentTime);
     noteGain.connect(masterOut);
 
-    // Give sustained notes up to 8 seconds max hold time; one-shots use their normal duration
     const holdDur = isOneShot ? (pad.dur || 0.35) : 8.0;
 
     handler({
@@ -83,6 +97,7 @@ export function createSynthEngine() {
       masterOut: noteGain,
       whiteNoiseBuffer,
       gbNoiseBuffer,
+      yeahSampleBuffer,
       pad,
       now: ac.currentTime,
       dur: holdDur,

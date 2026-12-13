@@ -601,5 +601,45 @@ export const TRACKS = [
     location: 'cyber',
     locationLabel: 'Y2K / Cyber',
     jukeboxOnly: false
+  },
+  {
+    id: 'coquette-balletcore',
+    title: 'Coquette & Balletcore',
+    src: './tunes/coquette-balletcore.mp3',
+    location: 'glam',
+    locationLabel: 'Glam / Coquette & Balletcore',
+    jukeboxOnly: false,
+  },
+  {
+    id: 'hopecore',
+    title: 'Hopecore',
+    src: './tunes/hopecore.mp3',
+    location: 'comfort',
+    locationLabel: 'Comfort / Hopecore',
+    jukeboxOnly: false,
+  },
+  {
+    id: 'boutique',
+    title: 'Boutique Domestic-Lounge',
+    src: './tunes/boutique-domestic-lounge.mp3',
+    location: 'comfort',
+    locationLabel: 'Comfort / Boutique Domestic-Lounge',
+    jukeboxOnly: false,
+  },
+  {
+    id: 'deadmall',
+    title: 'Japan 2000 (Dead Mall)',
+    src: './tunes/dead-mall.mp3',
+    location: 'liminal',
+    locationLabel: 'Liminal / Dead Mall',
+    jukeboxOnly: false,
+  },
+  {
+    id: 'main-menu',
+    title: 'Main Menu Theme',
+    src: './tunes/mainmenu.mp3', // update path/filename to match where your main menu MP3 sits
+    location: 'main-menu',
+    locationLabel: 'Home Page',
+    jukeboxOnly: false // or false if you also want it available in the jukebox
   }
 ];

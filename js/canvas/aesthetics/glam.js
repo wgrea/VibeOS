@@ -30,7 +30,9 @@ createExperienceViewer({
 });
 
 // --- Glam Canvas Audio Controller (Scoped Strictly to Glam) ---
-const ERA_TUNES = {};
+const ERA_TUNES = {
+  'coquette-balletcore': './tunes/coquette-balletcore.mp3'
+};
 
 // Shared singleton audio player so menu & family canvases never overlap
 if (!window.__vibeAudio) {

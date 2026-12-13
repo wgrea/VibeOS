@@ -61,6 +61,8 @@ const COMFORT_TUNES = {
   slowcore: './tunes/slowcore.mp3',
   'bedroom-pop': './tunes/bedroom-pop.mp3',
   'indie-pop': './tunes/indie-pop.mp3',
+  boutique: './tunes/boutique-domestic-lounge.mp3',
+  hope: './tunes/hopecore.mp3',
   'elixir-era': './tunes/elixir-era.mp3',
   'back-story': './tunes/back-story.mp3',
   'slumber-squads': './tunes/slumber-squads.mp3',

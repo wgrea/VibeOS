@@ -35,6 +35,7 @@ createExperienceViewer({
     'poolcore':            './tunes/poolcore.mp3',
     'dreamcore':           './tunes/dreamcore.mp3',
     'weirdcore':           './tunes/weirdcore.mp3',
+    'dead-mall':           './tunes/dead-mall.mp3',
     'after-hours-transit': './tunes/after-hours-transit.mp3',
     'detour-core':         './tunes/detour-core.mp3',
   };
