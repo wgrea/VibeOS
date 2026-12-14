@@ -359,7 +359,6 @@ offset: i * 0.55,
 }
 return {
 group,
-draggable: heroJelly.mesh,
 description:
 'Step into sunny undersea slapstick, Jellyfish Fields meadows, and Polynesian tiki charm—steer the floating jellyfish with WASD or Arrow keys across speckled sands and sky-flower waters.',
 background: 'linear-gradient(180deg, #38bdf8 0%, #2dd4bf 58%, #fde047 100%)',

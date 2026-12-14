@@ -258,49 +258,61 @@ export const RETRO_VOICES = {
     });
   },
 
-  // 8. Transposed Motif across scale root notes
-  tophamTheme({ ac, masterOut, pad, now }) {
-    const ratio = getPitchRatio(pad, 392.00);
-    const notes = [
-      { f: 392.00 * ratio, t: 0.00, d: 0.14 },
-      { f: 523.25 * ratio, t: 0.15, d: 0.14 },
-      { f: 659.25 * ratio, t: 0.30, d: 0.14 },
-      { f: 587.33 * ratio, t: 0.45, d: 0.24 }
-    ];
-    notes.forEach(({ f, t, d }) => {
-      const start = now + t;
-      const gain = makeGain(ac, masterOut, start, d, 0.28, 0.006);
-      const osc = ac.createOscillator();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(f, start);
-      osc.connect(gain);
-      osc.start(start);
-      osc.stop(start + d + 0.02);
-    });
+// 8. Single-note Muted Acoustic Upright Pluck (for Key 8 playable bank)
+  uprightPluck({ ac, masterOut, pad, now, dur = 0.45 }) {
+    const base = getRootFreq(pad, 392.00);
+    const pDur = Math.max(0.26, dur);
+
+    // Warm fundamental note body
+    const bodyGain = makeGain(ac, masterOut, now, pDur, 0.34, 0.004);
+    const bodyOsc = ac.createOscillator();
+    bodyOsc.type = 'sine';
+    bodyOsc.frequency.setValueAtTime(base, now);
+    bodyOsc.connect(bodyGain);
+    bodyOsc.start(now);
+    bodyOsc.stop(now + pDur + 0.02);
+
+    // Gentle octave harmonic so pitch reads clearly on standard speakers
+    const octGain = makeGain(ac, masterOut, now, pDur * 0.55, 0.12, 0.003);
+    const octOsc = ac.createOscillator();
+    octOsc.type = 'triangle';
+    octOsc.frequency.setValueAtTime(base * 2, now);
+    octOsc.connect(octGain);
+    octOsc.start(now);
+    octOsc.stop(now + pDur * 0.55 + 0.02);
+
+    // Short finger/string click transient
+    const clickGain = makeGain(ac, masterOut, now, 0.025, 0.16, 0.001);
+    const clickOsc = ac.createOscillator();
+    clickOsc.type = 'triangle';
+    clickOsc.frequency.setValueAtTime(base * 3.5, now);
+    clickOsc.frequency.exponentialRampToValueAtTime(base * 1.2, now + 0.022);
+    clickOsc.connect(clickGain);
+    clickOsc.start(now);
+    clickOsc.stop(now + 0.03);
   },
-
-  // 9. Pitch-scaled sample trigger (with safe triangle fallback if buffer isn't loaded)
-  gravityFallsYeah({ ac, masterOut, yeahSampleBuffer, pad, now, dur = 0.45 }) {
-    const ratio = getPitchRatio(pad, 523.25);
-    if (yeahSampleBuffer) {
-      const src = ac.createBufferSource();
-      src.buffer = yeahSampleBuffer;
-      src.playbackRate.setValueAtTime(ratio, now);
-      src.connect(masterOut);
-      src.start(now);
-      return;
-    }
-
+// 9. Clear single-note glass/celesta voice
+  glassCelestaNote({ ac, masterOut, pad, now, dur = 0.45 }) {
     const base = getRootFreq(pad, 523.25);
-    const fDur = Math.max(0.2, dur);
-    const gain = makeGain(ac, masterOut, now, fDur, 0.24, 0.005);
+    const fDur = Math.max(0.25, dur);
+
+    // Main note body
+    const gain = makeGain(ac, masterOut, now, fDur, 0.28, 0.004);
     const osc = ac.createOscillator();
     osc.type = 'triangle';
     osc.frequency.setValueAtTime(base, now);
-    osc.frequency.exponentialRampToValueAtTime(base * 1.25, now + fDur * 0.6);
     osc.connect(gain);
     osc.start(now);
     osc.stop(now + fDur + 0.02);
+
+    // Soft octave overtone so note pitch stands out clearly on standard speakers
+    const octaveGain = makeGain(ac, masterOut, now, fDur * 0.65, 0.11, 0.003);
+    const octaveOsc = ac.createOscillator();
+    octaveOsc.type = 'sine';
+    octaveOsc.frequency.setValueAtTime(base * 2, now);
+    octaveOsc.connect(octaveGain);
+    octaveOsc.start(now);
+    octaveOsc.stop(now + fDur * 0.65 + 0.02);
   },
 
   // 10. Scale-pitched Low Impact + Sub Drop
@@ -331,5 +343,47 @@ export const RETRO_VOICES = {
     sub.connect(sGain);
     sub.start(now);
     sub.stop(now + bDur * 0.65 + 0.02);
-  }
+  },
+  // Transposed Motif across scale root notes
+  tophamTheme({ ac, masterOut, pad, now }) {
+    const ratio = getPitchRatio(pad, 392.00);
+    const notes = [
+      { f: 392.00 * ratio, t: 0.00, d: 0.14 },
+      { f: 523.25 * ratio, t: 0.15, d: 0.14 },
+      { f: 659.25 * ratio, t: 0.30, d: 0.14 },
+      { f: 587.33 * ratio, t: 0.45, d: 0.24 }
+    ];
+    notes.forEach(({ f, t, d }) => {
+      const start = now + t;
+      const gain = makeGain(ac, masterOut, start, d, 0.28, 0.006);
+      const osc = ac.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(f, start);
+      osc.connect(gain);
+      osc.start(start);
+      osc.stop(start + d + 0.02);
+    });
+  },
+
+  // Transposed Lydian / Fifth Motif across scale root notes
+  lydianFifthArp({ ac, masterOut, pad, now }) {
+    const ratio = getPitchRatio(pad, 392.00);
+    const base = 392.00 * ratio;
+    const notes = [
+      { f: base, t: 0.00, d: 0.14 },
+      { f: base * 1.4983, t: 0.15, d: 0.14 },
+      { f: base * 2.2449, t: 0.30, d: 0.14 },
+      { f: base * 2.0000, t: 0.45, d: 0.24 }
+    ];
+    notes.forEach(({ f, t, d }) => {
+      const start = now + t;
+      const gain = makeGain(ac, masterOut, start, d, 0.28, 0.006);
+      const osc = ac.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(f, start);
+      osc.connect(gain);
+      osc.start(start);
+      osc.stop(start + d + 0.02);
+    });
+  },
 };

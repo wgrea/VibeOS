@@ -31,7 +31,7 @@ function createVectorStripeTexture() {
   return tex;
 }
 
-export function createWubbzyVector() {
+export function createVector() {
   const group = new THREE.Group();
   const disposables = [];
   const track = (x) => (disposables.push(x), x);

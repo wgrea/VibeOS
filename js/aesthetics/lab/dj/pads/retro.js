@@ -87,17 +87,17 @@ export const RETRO_ERA = {
       color: '#a3e635',
       pads: LOW_BASS_12.map((n) => ({ note: n.note, freqs: [n.f], type: 'doomerGuitar', dur: 0.65 }))
     },
-    {
+{
       key: '8',
-      name: 'TOPHAM',
+      name: 'UPRIGHT',
       color: '#38bdf8',
-      pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: [n.f], type: 'tophamTheme', dur: 0.75 }))
+      pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: [n.f], type: 'uprightPluck', dur: 0.45 }))
     },
-    {
+{
       key: '9',
-      name: 'YEAH!',
+      name: 'CELESTA',
       color: '#fb923c',
-      pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: [n.f], type: 'gravityFallsYeah', dur: 0.45 }))
+      pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: [n.f], type: 'glassCelestaNote', dur: 0.45 }))
     },
 // In RETRO_ERA.rightBanks -> key: '0'
 {
@@ -108,7 +108,7 @@ export const RETRO_ERA = {
 }
   ],
 
-  // Center Column (TYGHBN) -> Varied pitches and contrast on N
+// Center Column (TYGHBN) — 6 equalized pads with distinct pitch & timbre contrast
   centerPads: {
     color: '#fb923c',
     pads: [

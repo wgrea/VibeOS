@@ -14,7 +14,7 @@ import { createSwanAffair } from '../../aesthetics/glam/swan-affair.js';
 createExperienceViewer({
   containerId: 'glam-canvas-container',
   stageId: 'era-stage',
-  defaultEra: 'catwalk',
+  defaultEra: 'quiet-luxury',
   eraFactories: {
     catwalk: createCatwalk,
     disco: createDisco,

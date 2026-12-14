@@ -93,15 +93,15 @@ export const MODERN_ERA = {
       color: '#f472b6',
       pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: [n.f * 0.5], type: 'riser', dur: 0.72 }))
     },
-    {
+{
       key: '0',
-      name: 'BOMB 8',
+      name: 'TIMPANI',
       color: '#38bdf8',
-      pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: [n.f * 0.25], type: 'bomb8', dur: 0.75 }))
+      pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: [n.f * 0.25], type: 'timpani', dur: 0.75 }))
     }
   ],
 
-  // Center Column (TYGHBN) -> Varied pitches and contrast on N
+// Center Column (TYGHBN) — 6 equalized pads
   centerPads: {
     color: '#e879f9',
     pads: [

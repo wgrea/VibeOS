@@ -24,7 +24,7 @@ import { createMossBoss } from '../../aesthetics/dark/moss-boss.js';
 createExperienceViewer({
   containerId: 'dark-canvas-container',
   stageId: 'dark-stage',
-  defaultEra: 'cornfield',
+  defaultEra: 'eery',
   eraFactories: {
     cornfield: createCornfield,
     eery: createEery,

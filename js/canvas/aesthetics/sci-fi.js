@@ -18,7 +18,7 @@ import { createDieselpunkSprite }
 createExperienceViewer({
   containerId: 'sci-fi-canvas-container',
   stageId: 'era-stage',
-  defaultEra: 'cyberpunk',
+  defaultEra: 'atompunk',
   eraFactories: {
     cyberpunk: createCyberpunk,
     cassette: createCassetteFuturism,

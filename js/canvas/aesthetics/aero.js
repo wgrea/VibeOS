@@ -68,7 +68,7 @@ import { createCleancore }
 createExperienceViewer({
   containerId: 'aero-canvas-container',
 
-  defaultEra: 'xp',
+  defaultEra: 'metalheart',
 
   eraFactories: {
     xp: createXpBliss,

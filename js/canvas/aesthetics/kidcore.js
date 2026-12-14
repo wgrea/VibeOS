@@ -10,7 +10,7 @@ import { createWhimsical } from '../../aesthetics/kidcore/whimsical.js';
 import { createUtopianScholastic } from '../../aesthetics/kidcore/utopian-scholastic.js';
 import { createHeisei } from '../../aesthetics/kidcore/heisei.js';
 import { createCuteAlism } from '../../aesthetics/kidcore/cute-alism.js';
-import { createWubbzyVector } from '../../aesthetics/kidcore/wubbzy-vector.js';
+import { createVector } from '../../aesthetics/kidcore/vector.js';
 import { createPixiedusted } from '../../aesthetics/kidcore/pixiedusted.js';
 import { createWingWoman } from '../../aesthetics/kidcore/wing-woman.js';
 
@@ -29,7 +29,7 @@ createExperienceViewer({
     'utopian-scholastic': createUtopianScholastic,
     heisei: createHeisei,
     'cute-alism': createCuteAlism,
-    'wubbzy-vector': createWubbzyVector,
+    'vector': createVector,
         pixiedusted: createPixiedusted,
     'wing-woman': createWingWoman,
 
@@ -45,7 +45,7 @@ const KIDCORE_TUNES = {
   dinosaur: './tunes/dinosaur.mp3',
   'utopian-scholastic': './tunes/utopian-scholastic.mp3',
   'cute-alism': './tunes/cute-alism.mp3',
-  'wubbzy-vector': './tunes/vector.mp3',
+  'vector': './tunes/vector.mp3',
 };
 
 if (!window.__vibeAudio) {

@@ -8,7 +8,7 @@ import { createExtradressed } from '../../aesthetics/indie-sleaze/extradressed.j
 createExperienceViewer({
   containerId: 'indie-sleaze-canvas-container',
   stageId: 'era-stage',
-  defaultEra: 'club',
+  defaultEra: 'extradressed',
   eraFactories: {
     club: createClubSleaze,
     tumblr: createTumblrMySpace,

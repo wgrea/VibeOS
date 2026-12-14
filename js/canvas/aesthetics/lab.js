@@ -7,7 +7,7 @@ import { createKeyboard } from '../../aesthetics/lab/dj/index.js';
 createExperienceViewer({
   containerId: 'lab-canvas-container',
   stageId: 'lab-stage',
-  defaultEra: 'outfit',
+  defaultEra: 'keyboard',
   eraFactories: {
     outfit: createOutfit,
     keyboard: createKeyboard

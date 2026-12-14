@@ -143,38 +143,51 @@ export const MODERN_VOICES = {
     const root = getRootFreq(pad, 261.63);
     const ratio = root / 261.63;
 
-    const thumpGain = makeEnvelope(ac, masterOut, now, 0.38, { peak: 0.42, attack: 0.008 });
+    // Sub thump (tucked underneath so pitch stays clear)
+    const thumpGain = makeEnvelope(ac, masterOut, now, 0.34, { peak: 0.28, attack: 0.008 });
     const thump = ac.createOscillator();
     thump.type = 'sine';
     thump.frequency.setValueAtTime(125 * ratio, now);
-    thump.frequency.exponentialRampToValueAtTime(Math.max(28, 38 * ratio), now + 0.34);
+    thump.frequency.exponentialRampToValueAtTime(Math.max(28, 38 * ratio), now + 0.30);
     thump.connect(thumpGain);
     thump.start(now);
-    thump.stop(now + 0.42);
+    thump.stop(now + 0.38);
 
+    // Air wash (lighter burst so it doesn't mask the note)
     if (whiteNoiseBuffer) {
       const rush = ac.createBufferSource();
       rush.buffer = whiteNoiseBuffer;
       const lp = ac.createBiquadFilter();
       lp.type = 'lowpass';
-      lp.frequency.setValueAtTime(1100, now);
+      lp.frequency.setValueAtTime(950, now);
       lp.frequency.exponentialRampToValueAtTime(140, now + lDur);
-      const rGain = makeEnvelope(ac, masterOut, now, lDur, { peak: 0.24, attack: 0.025 });
+      const rGain = makeEnvelope(ac, masterOut, now, lDur, { peak: 0.14, attack: 0.02 });
       rush.connect(lp);
       lp.connect(rGain);
       rush.start(now);
       rush.stop(now + lDur + 0.03);
     }
 
+    // Clear tonal arrival note + octave overtone for unmistakable pitch
     const chord = pad?.freqs?.length ? pad.freqs : [root, root * 1.498, root * 2.245];
     chord.forEach((f) => {
-      const padGain = makeEnvelope(ac, masterOut, now + 0.1, lDur - 0.1, { peak: 0.12, attack: 0.16 });
+      // Primary note (immediate attack, louder presence)
+      const padGain = makeEnvelope(ac, masterOut, now, lDur, { peak: 0.28, attack: 0.02 });
       const osc = ac.createOscillator();
       osc.type = 'triangle';
-      osc.frequency.setValueAtTime(f, now + 0.1);
+      osc.frequency.setValueAtTime(f, now);
       osc.connect(padGain);
-      osc.start(now + 0.1);
+      osc.start(now);
       osc.stop(now + lDur + 0.03);
+
+      // Octave shimmer so low notes cut through clearly
+      const highGain = makeEnvelope(ac, masterOut, now, lDur * 0.85, { peak: 0.11, attack: 0.015 });
+      const highOsc = ac.createOscillator();
+      highOsc.type = 'sine';
+      highOsc.frequency.setValueAtTime(f * 2, now);
+      highOsc.connect(highGain);
+      highOsc.start(now);
+      highOsc.stop(now + lDur + 0.03);
     });
   },
 
@@ -238,19 +251,47 @@ export const MODERN_VOICES = {
     });
   },
 
-  // 7. Scale-pitched Sub Bass
+// 7. Scale-pitched Sub Bass
   sub808({ ac, masterOut, pad, now, dur }) {
     const freq = getRootFreq(pad, 55.0);
-    const sDur = Math.max(0.35, dur);
+    const sDur = Math.max(0.45, dur);
 
-    const gain = makeEnvelope(ac, masterOut, now, sDur, { peak: 0.62, attack: 0.005 });
+    // Soft saturation shaper so low sine frequencies translate clearly on any speaker
+    const shaper = ac.createWaveShaper();
+    const curve = new Float32Array(256);
+    for (let i = 0; i < 256; i++) {
+      const x = (i * 2) / 256 - 1;
+      curve[i] = Math.tanh(x * 2.2);
+    }
+    shaper.curve = curve;
+
+    const lp = ac.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(Math.max(260, freq * 5), now);
+
+    // 1. Primary saturated sub body
+    const gain = makeEnvelope(ac, shaper, now, sDur, { peak: 0.65, attack: 0.005 });
     const osc = ac.createOscillator();
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq * 1.9, now);
-    osc.frequency.exponentialRampToValueAtTime(freq, now + 0.06);
+    osc.frequency.setValueAtTime(freq * 1.6, now);
+    osc.frequency.exponentialRampToValueAtTime(freq, now + 0.045);
     osc.connect(gain);
+
+    // 2. Octave harmonic layer so note changes stand out immediately
+    const overtoneGain = makeEnvelope(ac, shaper, now, sDur * 0.85, { peak: 0.22, attack: 0.008 });
+    const overtone = ac.createOscillator();
+    overtone.type = 'triangle';
+    overtone.frequency.setValueAtTime(freq * 3.2, now);
+    overtone.frequency.exponentialRampToValueAtTime(freq * 2, now + 0.045);
+    overtone.connect(overtoneGain);
+
+    shaper.connect(lp);
+    lp.connect(masterOut);
+
     osc.start(now);
+    overtone.start(now);
     osc.stop(now + sDur + 0.02);
+    overtone.stop(now + sDur + 0.02);
   },
 
   // 8. Surreal Harmonic Shimmer
@@ -272,61 +313,96 @@ export const MODERN_VOICES = {
     });
   },
 
-  // 9. Pitched Riser Swell
+// 9. Warm Harmonic Swell (musical lift without siren pitch sweep)
   riser({ ac, masterOut, whiteNoiseBuffer, pad, now, dur }) {
-    const rDur = Math.max(0.4, dur);
-    const ratio = getPitchRatio(pad, 523.25);
+    const rDur = Math.max(0.45, dur);
+    const root = getRootFreq(pad, 261.63);
 
-    const oscGain = makeEnvelope(ac, masterOut, now, rDur, { peak: 0.24, attack: rDur * 0.72 });
-    const osc = ac.createOscillator();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(180 * ratio, now);
-    osc.frequency.exponentialRampToValueAtTime(960 * ratio, now + rDur);
-    osc.connect(oscGain);
-    osc.start(now);
-    osc.stop(now + rDur + 0.02);
+    const lp = ac.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(320, now);
+    lp.frequency.exponentialRampToValueAtTime(2200, now + rDur * 0.9);
 
+    const busGain = makeEnvelope(ac, masterOut, now, rDur, { peak: 0.28, attack: rDur * 0.65 });
+    lp.connect(busGain);
+
+    // Musical fifth & octave swell at steady pitch so notes stay clear
+    const intervals = [1, 1.4983, 2];
+    intervals.forEach((mult, idx) => {
+      const osc = ac.createOscillator();
+      osc.type = idx === 0 ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(root * mult, now);
+
+      const voiceGain = makeEnvelope(ac, lp, now, rDur, {
+        peak: idx === 0 ? 0.34 : 0.16,
+        attack: rDur * (0.55 + idx * 0.08)
+      });
+      osc.connect(voiceGain);
+      osc.start(now);
+      osc.stop(now + rDur + 0.03);
+    });
+
+    // Soft air cushion (kept low so it never sounds like an alarm or harsh rush)
     if (whiteNoiseBuffer) {
-      const nGain = makeEnvelope(ac, masterOut, now, rDur, { peak: 0.2, attack: rDur * 0.68 });
       const bp = ac.createBiquadFilter();
       bp.type = 'bandpass';
-      bp.frequency.setValueAtTime(300, now);
-      bp.frequency.exponentialRampToValueAtTime(2800, now + rDur);
+      bp.frequency.setValueAtTime(450, now);
+      bp.frequency.exponentialRampToValueAtTime(1600, now + rDur);
+      bp.Q.setValueAtTime(0.8, now);
+
+      const nGain = makeEnvelope(ac, masterOut, now, rDur, { peak: 0.08, attack: rDur * 0.7 });
       const src = ac.createBufferSource();
       src.buffer = whiteNoiseBuffer;
       src.connect(bp);
       bp.connect(nGain);
       src.start(now);
-      src.stop(now + rDur + 0.02);
+      src.stop(now + rDur + 0.03);
     }
   },
+// 10. Pitched Concert Timpani / Kettle Drum (musical low-end impact)
+  timpani({ ac, masterOut, whiteNoiseBuffer, pad, now, dur }) {
+    const tDur = Math.max(0.55, dur);
+    const root = getRootFreq(pad, 130.81);
 
-  // 10. Pitched Impact Boom
-  bomb8({ ac, masterOut, whiteNoiseBuffer, pad, now, dur }) {
-    const bDur = Math.max(0.45, dur);
-    const ratio = getPitchRatio(pad, 261.63);
+    // 1. Resonant drumhead fundamental (brief mallet pitch dip, then holds true pitch)
+    const bodyGain = makeEnvelope(ac, masterOut, now, tDur, { peak: 0.44, attack: 0.005 });
+    const bodyOsc = ac.createOscillator();
+    bodyOsc.type = 'sine';
+    bodyOsc.frequency.setValueAtTime(root * 1.28, now);
+    bodyOsc.frequency.exponentialRampToValueAtTime(root, now + 0.045);
+    bodyOsc.connect(bodyGain);
+    bodyOsc.start(now);
+    bodyOsc.stop(now + tDur + 0.03);
 
-    const subGain = makeEnvelope(ac, masterOut, now, bDur, { peak: 0.52, attack: 0.004 });
-    const sub = ac.createOscillator();
-    sub.type = 'sine';
-    sub.frequency.setValueAtTime(110 * ratio, now);
-    sub.frequency.exponentialRampToValueAtTime(Math.max(26, 34 * ratio), now + bDur * 0.85);
-    sub.connect(subGain);
-    sub.start(now);
-    sub.stop(now + bDur + 0.02);
+    // 2. Tuned drumhead overtones (fifth + octave so low notes cut through clearly)
+    [
+      { mult: 1.4983, peak: 0.16, decayScale: 0.65 },
+      { mult: 2.0000, peak: 0.14, decayScale: 0.55 }
+    ].forEach(({ mult, peak, decayScale }) => {
+      const ovGain = makeEnvelope(ac, masterOut, now, tDur * decayScale, { peak, attack: 0.004 });
+      const ovOsc = ac.createOscillator();
+      ovOsc.type = 'triangle';
+      ovOsc.frequency.setValueAtTime(root * mult * 1.15, now);
+      ovOsc.frequency.exponentialRampToValueAtTime(root * mult, now + 0.04);
+      ovOsc.connect(ovGain);
+      ovOsc.start(now);
+      ovOsc.stop(now + tDur * decayScale + 0.03);
+    });
 
+    // 3. Soft felt-mallet skin strike (short burst instead of explosion wash)
     if (whiteNoiseBuffer) {
       const lp = ac.createBiquadFilter();
       lp.type = 'lowpass';
-      lp.frequency.setValueAtTime(750, now);
-      lp.frequency.exponentialRampToValueAtTime(110, now + bDur);
-      const nGain = makeEnvelope(ac, masterOut, now, bDur, { peak: 0.24, attack: 0.004 });
+      lp.frequency.setValueAtTime(650, now);
+      lp.frequency.exponentialRampToValueAtTime(160, now + 0.06);
+
+      const malletGain = makeEnvelope(ac, masterOut, now, 0.07, { peak: 0.18, attack: 0.002 });
       const src = ac.createBufferSource();
       src.buffer = whiteNoiseBuffer;
       src.connect(lp);
-      lp.connect(nGain);
+      lp.connect(malletGain);
       src.start(now);
-      src.stop(now + bDur + 0.02);
+      src.stop(now + 0.08);
     }
-  }
+  },
 };

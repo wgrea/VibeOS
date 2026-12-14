@@ -14,7 +14,7 @@ createExperienceViewer({
   containerId: 'liminal-canvas-container',
   allowFirstPerson: true,
 
-  defaultEra: 'poolcore',
+  defaultEra: 'after-hours-transit',
 
   eraFactories: {
     'poolcore':            createPoolcore,
