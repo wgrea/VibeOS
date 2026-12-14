@@ -1,433 +1,335 @@
 // aesthetics/lab/dj/pads/synth/retroVoices.js
-// Retro Sound Recipes
+// Acoustic, Mallet, Orchestral & Motif Recipes
+
+function makeGain(ac, dest, now, dur, peak = 0.28, attack = 0.008) {
+  const safeDur = Math.max(0.04, dur);
+  const g = ac.createGain();
+  g.gain.setValueAtTime(0.0005, now);
+  g.gain.linearRampToValueAtTime(peak, now + Math.min(attack, safeDur * 0.45));
+  g.gain.exponentialRampToValueAtTime(0.0005, now + safeDur);
+  g.connect(dest);
+  return g;
+}
+
+function getRootFreq(pad, fallback = 261.63) {
+  const f = pad?.freqs?.[0];
+  return typeof f === 'number' && Number.isFinite(f) && f > 0 ? f : fallback;
+}
+
+function getPitchRatio(pad, refFreq = 261.63) {
+  return getRootFreq(pad, refFreq) / refFreq;
+}
 
 export const RETRO_VOICES = {
-  // [USER CHOSEN] Sir Topham Hatt motif (tune or swap for an .mp3 buffer if preferred)
-  tophamTheme({ ac, masterOut, now }) {
-    const notes = [
-      { f: 392.00, t: 0.00, d: 0.14 }, // G4
-      { f: 523.25, t: 0.15, d: 0.14 }, // C5
-      { f: 659.25, t: 0.30, d: 0.14 }, // E5
-      { f: 587.33, t: 0.45, d: 0.24 }  // D5
-    ];
+  // 1. Woody resonant marimba (fundamental + 4th harmonic overtone + mallet knock)
+  marimba({ ac, masterOut, pad, now, dur }) {
+    const freq = getRootFreq(pad, 392.00);
+    const hitDur = Math.max(0.35, dur);
 
-    notes.forEach(({ f, t, d }) => {
-      const osc = ac.createOscillator();
-      const gain = ac.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(f, now + t);
-      gain.gain.setValueAtTime(0.28, now + t);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + t + d);
-      osc.connect(gain);
-      gain.connect(masterOut);
-      osc.start(now + t);
-      osc.stop(now + t + d + 0.02);
-    });
+    const fundGain = makeGain(ac, masterOut, now, hitDur, 0.38, 0.003);
+    const fund = ac.createOscillator();
+    fund.type = 'sine';
+    fund.frequency.setValueAtTime(freq, now);
+    fund.connect(fundGain);
+    fund.start(now);
+    fund.stop(now + hitDur + 0.02);
+
+    const overDur = Math.min(0.14, hitDur * 0.35);
+    const overGain = makeGain(ac, masterOut, now, overDur, 0.16, 0.002);
+    const over = ac.createOscillator();
+    over.type = 'sine';
+    over.frequency.setValueAtTime(freq * 4, now);
+    over.connect(overGain);
+    over.start(now);
+    over.stop(now + overDur + 0.02);
+
+    const knockGain = makeGain(ac, masterOut, now, 0.035, 0.22, 0.001);
+    const knock = ac.createOscillator();
+    knock.type = 'triangle';
+    knock.frequency.setValueAtTime(freq * 2.2, now);
+    knock.frequency.exponentialRampToValueAtTime(freq * 0.6, now + 0.03);
+    knock.connect(knockGain);
+    knock.start(now);
+    knock.stop(now + 0.04);
   },
 
-  // [USER CHOSEN] Gravity Falls "Yeah!" MP3 trigger (do not remove buffer hookup)
-  gravityFallsYeah({ ac, masterOut, yeahSampleBuffer, now }) {
-    if (!yeahSampleBuffer) return;
-    const src = ac.createBufferSource();
-    src.buffer = yeahSampleBuffer;
-    src.connect(masterOut);
-    src.start(now);
-  },
+  // 2. Plucked acoustic-style strings + body resonance
+  indieGuitar({ ac, masterOut, whiteNoiseBuffer, pad, now, dur }) {
+    const freqs = pad?.freqs?.length ? pad.freqs : [261.63, 329.63, 392.00];
+    const strumDur = Math.max(0.65, dur);
 
-  // [USER CHOSEN] Bank 1 — MIDI-style piano voice (brighter attack + filter decay)
-  userKey1({ ac, masterOut, pad, now, dur }) {
-    const freq = pad.freqs?.at(0) ?? 261.63;
-    const osc1 = ac.createOscillator();
-    const osc2 = ac.createOscillator();
-    const filter = ac.createBiquadFilter();
-    const gain = ac.createGain();
+    const body = ac.createBiquadFilter();
+    body.type = 'peaking';
+    body.frequency.setValueAtTime(240, now);
+    body.Q.setValueAtTime(1.8, now);
+    body.gain.setValueAtTime(6, now);
 
-    osc1.type = 'triangle';
-    osc2.type = 'sine';
-    osc1.frequency.setValueAtTime(freq, now);
-    osc2.frequency.setValueAtTime(freq * 2, now);
+    const sparkle = ac.createBiquadFilter();
+    sparkle.type = 'highshelf';
+    sparkle.frequency.setValueAtTime(2400, now);
+    sparkle.gain.setValueAtTime(4, now);
 
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(Math.min(freq * 8, 4500), now);
-    filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.5, 220), now + dur);
-
-    const harmGain = ac.createGain();
-    harmGain.gain.setValueAtTime(0.18, now);
-    harmGain.gain.exponentialRampToValueAtTime(0.001, now + dur * 0.45);
-
-    gain.gain.setValueAtTime(0.32, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-
-    osc1.connect(filter);
-    osc2.connect(harmGain);
-    harmGain.connect(filter);
-    filter.connect(gain);
-    gain.connect(masterOut);
-
-    osc1.start(now);
-    osc2.start(now);
-    osc1.stop(now + dur);
-    osc2.stop(now + dur);
-  },
-
-  // [USER CHOSEN] Bank 2 — Thomas synth lead
-  thomasSynth({ ac, masterOut, pad, now, dur }) {
-    const freq = pad.freqs?.at(0) ?? 392.00;
-    const osc1 = ac.createOscillator();
-    const osc2 = ac.createOscillator();
-    const filter = ac.createBiquadFilter();
-    const gain = ac.createGain();
-
-    osc1.type = 'square';
-    osc2.type = 'triangle';
-    osc1.frequency.setValueAtTime(freq, now);
-    osc2.frequency.setValueAtTime(freq * 1.005, now);
-
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(freq * 5, now);
-
-    gain.gain.setValueAtTime(0.24, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-
-    osc1.connect(filter);
-    osc2.connect(filter);
-    filter.connect(gain);
-    gain.connect(masterOut);
-
-    osc1.start(now);
-    osc2.start(now);
-    osc1.stop(now + dur);
-    osc2.stop(now + dur);
-  },
-
-// [USER CHOSEN] Bank 3 — SNES JRPG / Final Fantasy-style string/pad swell
-  snesOrchestral({ ac, masterOut, pad, now, dur }) {
-    const freqs = pad.freqs?.length ? pad.freqs : [261.63];
-    const filter = ac.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(600, now);
-    filter.frequency.linearRampToValueAtTime(1950, now + Math.min(0.28, dur * 0.5));
-    filter.frequency.exponentialRampToValueAtTime(520, now + dur);
-
-    const outGain = ac.createGain();
-    outGain.gain.setValueAtTime(0.001, now);
-    outGain.gain.linearRampToValueAtTime(0.26, now + Math.min(0.14, dur * 0.35));
-    outGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-
-    filter.connect(outGain);
-    outGain.connect(masterOut);
+    body.connect(sparkle);
+    sparkle.connect(masterOut);
 
     freqs.forEach((f, idx) => {
+      const strumOffset = idx * 0.022;
+      const t0 = now + strumOffset;
+      const noteDur = Math.max(0.08, strumDur - strumOffset);
+
+      if (whiteNoiseBuffer) {
+        const pick = ac.createBufferSource();
+        pick.buffer = whiteNoiseBuffer;
+        const bp = ac.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(2800, t0);
+        const pGain = makeGain(ac, body, t0, 0.018, 0.09, 0.001);
+        pick.connect(bp);
+        bp.connect(pGain);
+        pick.start(t0);
+        pick.stop(t0 + 0.025);
+      }
+
       [-6, 6].forEach((det) => {
+        const lp = ac.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(Math.min(f * 9, 4600), t0);
+        lp.frequency.exponentialRampToValueAtTime(Math.max(f * 2.0, 380), t0 + noteDur);
+
+        const sGain = makeGain(ac, body, t0, noteDur, 0.14, 0.004);
+        lp.connect(sGain);
+
         const osc = ac.createOscillator();
-        osc.type = idx % 2 === 0 ? 'sawtooth' : 'triangle';
-        osc.frequency.setValueAtTime(f, now);
-        osc.detune.setValueAtTime(det, now);
-        osc.connect(filter);
-        osc.start(now);
-        osc.stop(now + dur);
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(f, t0);
+        osc.detune.setValueAtTime(det, t0);
+        osc.connect(lp);
+        osc.start(t0);
+        osc.stop(t0 + noteDur + 0.02);
       });
     });
   },
 
-  // [USER CHOSEN] Indie guitar — bright jangly pluck
-  indieGuitar({ ac, masterOut, pad, now, dur }) {
-    const freqs = pad.freqs?.length ? pad.freqs : [220.00];
-    const filter = ac.createBiquadFilter();
-    filter.type = 'peaking';
-    filter.frequency.setValueAtTime(1800, now);
-    filter.Q.setValueAtTime(2.2, now);
-    filter.gain.setValueAtTime(5, now);
+  // 3. Percussive chord piano / hammer strike
+  housePiano({ ac, masterOut, whiteNoiseBuffer, pad, now, dur }) {
+    const freqs = pad?.freqs?.length ? pad.freqs : [261.63, 311.13, 392.00];
+    const pDur = Math.max(0.48, dur);
 
-    const gain = ac.createGain();
-    gain.gain.setValueAtTime(0.3, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-
-    filter.connect(gain);
-    gain.connect(masterOut);
-
-    freqs.forEach((f, i) => {
-      const osc = ac.createOscillator();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(f, now + i * 0.012);
-      osc.connect(filter);
-      osc.start(now + i * 0.012);
-      osc.stop(now + dur);
-    });
-  },
-
-  // [USER CHOSEN] House music piano — punchy chord stab with fast filter snap
-  housePiano({ ac, masterOut, pad, now, dur }) {
-    const freqs = pad.freqs?.length ? pad.freqs : [261.63, 311.13, 392.00];
-    const filter = ac.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(5200, now);
-    filter.frequency.exponentialRampToValueAtTime(620, now + Math.min(0.24, dur * 0.65));
-
-    const gain = ac.createGain();
-    gain.gain.setValueAtTime(0.32, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-
-    filter.connect(gain);
-    gain.connect(masterOut);
+    if (whiteNoiseBuffer) {
+      const hammer = ac.createBufferSource();
+      hammer.buffer = whiteNoiseBuffer;
+      const bp = ac.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(3400, now);
+      const hGain = makeGain(ac, masterOut, now, 0.022, 0.16, 0.001);
+      hammer.connect(bp);
+      bp.connect(hGain);
+      hammer.start(now);
+      hammer.stop(now + 0.03);
+    }
 
     freqs.forEach((f) => {
-      const osc = ac.createOscillator();
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(f, now);
-      osc.connect(filter);
-      osc.start(now);
-      osc.stop(now + dur);
+      const lp = ac.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(5200, now);
+      lp.frequency.exponentialRampToValueAtTime(880, now + 0.16);
+      lp.frequency.exponentialRampToValueAtTime(420, now + pDur);
+
+      const gain = makeGain(ac, masterOut, now, pDur, 0.16, 0.002);
+      lp.connect(gain);
+
+      [
+        { mult: 1, type: 'triangle', det: -4 },
+        { mult: 1, type: 'sine', det: 5 },
+        { mult: 2, type: 'sine', det: 0 }
+      ].forEach(({ mult, type, det }) => {
+        const osc = ac.createOscillator();
+        osc.type = type;
+        osc.frequency.setValueAtTime(f * mult, now);
+        osc.detune.setValueAtTime(det, now);
+        osc.connect(lp);
+        osc.start(now);
+        osc.stop(now + pDur + 0.02);
+      });
     });
   },
 
-  // [USER CHOSEN] Doomer guitar — moody, slightly detuned post-punk tone
-  doomerGuitar({ ac, masterOut, pad, now, dur }) {
-    const freq = pad.freqs?.at(0) ?? 146.83;
-    const filter = ac.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(1150, now);
-    filter.frequency.exponentialRampToValueAtTime(320, now + dur);
+  // 4. Acoustic-leaning Electric / MIDI Piano
+  userKey1({ ac, masterOut, pad, now, dur }) {
+    const freq = getRootFreq(pad, 261.63);
+    const pDur = Math.max(0.55, dur);
 
-    const gain = ac.createGain();
-    gain.gain.setValueAtTime(0.28, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    const lp = ac.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(Math.min(freq * 9, 4800), now);
+    lp.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.4, 240), now + pDur);
 
-    filter.connect(gain);
-    gain.connect(masterOut);
+    const gain = makeGain(ac, masterOut, now, pDur, 0.34, 0.004);
+    lp.connect(gain);
 
-    [-9, 9].forEach((det) => {
+    const body = ac.createOscillator();
+    body.type = 'triangle';
+    body.frequency.setValueAtTime(freq, now);
+    body.connect(lp);
+    body.start(now);
+    body.stop(now + pDur + 0.02);
+
+    const tine = ac.createOscillator();
+    tine.type = 'sine';
+    tine.frequency.setValueAtTime(freq * 3, now);
+    const tineGain = makeGain(ac, lp, now, Math.min(0.16, pDur * 0.3), 0.14, 0.002);
+    tine.connect(tineGain);
+    tine.start(now);
+    tine.stop(now + 0.18);
+  },
+
+  // 5. Warm Reed / Wind Motif
+  thomasSynth({ ac, masterOut, pad, now, dur }) {
+    const freq = getRootFreq(pad, 392.00);
+    const tDur = Math.max(0.35, dur);
+
+    const lp = ac.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(freq * 3.8, now);
+    lp.frequency.exponentialRampToValueAtTime(freq * 1.8, now + tDur);
+
+    const gain = makeGain(ac, masterOut, now, tDur, 0.28, 0.018);
+    lp.connect(gain);
+
+    [-6, 6].forEach((det) => {
       const osc = ac.createOscillator();
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(freq, now);
       osc.detune.setValueAtTime(det, now);
-      osc.connect(filter);
+      osc.connect(lp);
       osc.start(now);
-      osc.stop(now + dur);
+      osc.stop(now + tDur + 0.02);
     });
   },
 
-  gbBomb({ ac, masterOut, gbNoiseBuffer, now, dur }) {
-    const noise = ac.createBufferSource();
-    noise.buffer = gbNoiseBuffer;
+  // 6. Orchestral String Ensemble
+  snesOrchestral({ ac, masterOut, pad, now, dur }) {
+    const freqs = pad?.freqs?.length ? pad.freqs : [261.63];
+    const sDur = Math.max(0.65, dur);
 
-    const filter = ac.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(1400, now);
-    filter.frequency.exponentialRampToValueAtTime(95, now + dur);
+    const lp = ac.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(520, now);
+    lp.frequency.linearRampToValueAtTime(1850, now + Math.min(0.28, sDur * 0.45));
+    lp.frequency.exponentialRampToValueAtTime(620, now + sDur);
 
-    const nGain = ac.createGain();
-    nGain.gain.setValueAtTime(0.58, now);
-    nGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    const gain = makeGain(ac, masterOut, now, sDur, 0.24, Math.min(0.16, sDur * 0.3));
+    lp.connect(gain);
 
-    noise.connect(filter);
-    filter.connect(nGain);
-    nGain.connect(masterOut);
-    noise.start(now);
-    noise.stop(now + dur);
+    freqs.forEach((f) => {
+      [-10, 0, 10].forEach((det) => {
+        const osc = ac.createOscillator();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(f, now);
+        osc.detune.setValueAtTime(det, now);
+        osc.connect(lp);
+        osc.start(now);
+        osc.stop(now + sDur + 0.02);
+      });
+    });
+  },
+
+  // 7. Chorus-drenched Low String / Bass Voice
+  doomerGuitar({ ac, masterOut, pad, now, dur }) {
+    const freq = getRootFreq(pad, 110.00);
+    const gDur = Math.max(0.65, dur);
+
+    const lp = ac.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(Math.max(750, freq * 12), now);
+    lp.frequency.exponentialRampToValueAtTime(Math.max(240, freq * 3), now + gDur);
+
+    const gain = makeGain(ac, masterOut, now, gDur, 0.32, 0.006);
+    lp.connect(gain);
+
+    [-12, 12].forEach((det) => {
+      const osc = ac.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+      osc.detune.setValueAtTime(det, now);
+      osc.connect(lp);
+      osc.start(now);
+      osc.stop(now + gDur + 0.02);
+    });
+  },
+
+  // 8. Transposed Motif across scale root notes
+  tophamTheme({ ac, masterOut, pad, now }) {
+    const ratio = getPitchRatio(pad, 392.00);
+    const notes = [
+      { f: 392.00 * ratio, t: 0.00, d: 0.14 },
+      { f: 523.25 * ratio, t: 0.15, d: 0.14 },
+      { f: 659.25 * ratio, t: 0.30, d: 0.14 },
+      { f: 587.33 * ratio, t: 0.45, d: 0.24 }
+    ];
+    notes.forEach(({ f, t, d }) => {
+      const start = now + t;
+      const gain = makeGain(ac, masterOut, start, d, 0.28, 0.006);
+      const osc = ac.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(f, start);
+      osc.connect(gain);
+      osc.start(start);
+      osc.stop(start + d + 0.02);
+    });
+  },
+
+  // 9. Pitch-scaled sample trigger (with safe triangle fallback if buffer isn't loaded)
+  gravityFallsYeah({ ac, masterOut, yeahSampleBuffer, pad, now, dur = 0.45 }) {
+    const ratio = getPitchRatio(pad, 523.25);
+    if (yeahSampleBuffer) {
+      const src = ac.createBufferSource();
+      src.buffer = yeahSampleBuffer;
+      src.playbackRate.setValueAtTime(ratio, now);
+      src.connect(masterOut);
+      src.start(now);
+      return;
+    }
+
+    const base = getRootFreq(pad, 523.25);
+    const fDur = Math.max(0.2, dur);
+    const gain = makeGain(ac, masterOut, now, fDur, 0.24, 0.005);
+    const osc = ac.createOscillator();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(base, now);
+    osc.frequency.exponentialRampToValueAtTime(base * 1.25, now + fDur * 0.6);
+    osc.connect(gain);
+    osc.start(now);
+    osc.stop(now + fDur + 0.02);
+  },
+
+  // 10. Scale-pitched Low Impact + Sub Drop
+  gbBomb({ ac, masterOut, gbNoiseBuffer, pad, now, dur }) {
+    const bDur = Math.max(0.4, dur);
+    const ratio = getPitchRatio(pad, 261.63);
+
+    if (gbNoiseBuffer) {
+      const noise = ac.createBufferSource();
+      noise.buffer = gbNoiseBuffer;
+      const filter = ac.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1400, now);
+      filter.frequency.exponentialRampToValueAtTime(95, now + bDur);
+
+      const nGain = makeGain(ac, masterOut, now, bDur, 0.52, 0.005);
+      noise.connect(filter);
+      filter.connect(nGain);
+      noise.start(now);
+      noise.stop(now + bDur + 0.02);
+    }
 
     const sub = ac.createOscillator();
-    const sGain = ac.createGain();
-    sub.type = 'square';
-    sub.frequency.setValueAtTime(110, now);
-    sub.frequency.exponentialRampToValueAtTime(32, now + dur * 0.65);
-    sGain.gain.setValueAtTime(0.32, now);
-    sGain.gain.exponentialRampToValueAtTime(0.001, now + dur * 0.65);
+    const sGain = makeGain(ac, masterOut, now, bDur * 0.65, 0.32, 0.005);
+    sub.type = 'sine';
+    sub.frequency.setValueAtTime(110 * ratio, now);
+    sub.frequency.exponentialRampToValueAtTime(Math.max(26, 32 * ratio), now + bDur * 0.65);
     sub.connect(sGain);
-    sGain.connect(masterOut);
     sub.start(now);
-    sub.stop(now + dur * 0.65);
-  },
-
-  gbFuse({ ac, masterOut, gbNoiseBuffer, now, dur }) {
-    const noise = ac.createBufferSource();
-    noise.buffer = gbNoiseBuffer;
-    const filter = ac.createBiquadFilter();
-    filter.type = 'bandpass';
-    filter.frequency.setValueAtTime(2600, now);
-    const gain = ac.createGain();
-    gain.gain.setValueAtTime(0.28, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-    noise.connect(filter);
-    filter.connect(gain);
-    gain.connect(masterOut);
-    noise.start(now);
-    noise.stop(now + dur);
-  },
-
-  gbNoiseHit({ ac, masterOut, gbNoiseBuffer, now, dur }) {
-    const noise = ac.createBufferSource();
-    noise.buffer = gbNoiseBuffer;
-    const gain = ac.createGain();
-    gain.gain.setValueAtTime(0.42, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-    noise.connect(gain);
-    gain.connect(masterOut);
-    noise.start(now);
-    noise.stop(now + dur);
-  },
-
-  arcadeJump({ ac, masterOut, now, dur }) {
-    const osc = ac.createOscillator();
-    const gain = ac.createGain();
-    osc.type = 'square';
-    osc.frequency.setValueAtTime(190, now);
-    osc.frequency.exponentialRampToValueAtTime(680, now + dur);
-    gain.gain.setValueAtTime(0.24, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-    osc.connect(gain);
-    gain.connect(masterOut);
-    osc.start(now);
-    osc.stop(now + dur);
-  },
-
-  arcadeZap({ ac, masterOut, now, dur }) {
-    const osc = ac.createOscillator();
-    const gain = ac.createGain();
-    osc.type = 'square';
-    osc.frequency.setValueAtTime(1600, now);
-    osc.frequency.exponentialRampToValueAtTime(110, now + dur);
-    gain.gain.setValueAtTime(0.26, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-    osc.connect(gain);
-    gain.connect(masterOut);
-    osc.start(now);
-    osc.stop(now + dur);
-  },
-
-  arcadeWarp({ ac, masterOut, now, dur }) {
-    const osc = ac.createOscillator();
-    const gain = ac.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(320, now);
-    osc.frequency.linearRampToValueAtTime(180, now + dur * 0.33);
-    osc.frequency.linearRampToValueAtTime(480, now + dur * 0.66);
-    osc.frequency.linearRampToValueAtTime(220, now + dur);
-    gain.gain.setValueAtTime(0.32, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-    osc.connect(gain);
-    gain.connect(masterOut);
-    osc.start(now);
-    osc.stop(now + dur);
-  },
-
-  fm16Bass({ ac, masterOut, pad, now, dur }) {
-    const freq = pad.freqs.at(0);
-    const carrier = ac.createOscillator();
-    const mod = ac.createOscillator();
-    const modGain = ac.createGain();
-    const outGain = ac.createGain();
-
-    carrier.type = 'triangle';
-    carrier.frequency.setValueAtTime(freq, now);
-
-    mod.type = 'sawtooth';
-    mod.frequency.setValueAtTime(freq * 2, now);
-    modGain.gain.setValueAtTime(freq * 2.4, now);
-    modGain.gain.exponentialRampToValueAtTime(15, now + dur * 0.6);
-
-    outGain.gain.setValueAtTime(0.55, now);
-    outGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-
-    mod.connect(modGain);
-    modGain.connect(carrier.frequency);
-    carrier.connect(outGain);
-    outGain.connect(masterOut);
-
-    carrier.start(now);
-    mod.start(now);
-    carrier.stop(now + dur);
-    mod.stop(now + dur);
-  },
-
-  fm16({ ac, masterOut, pad, now, dur }) {
-    const freq = pad.freqs.at(0);
-    const carrier = ac.createOscillator();
-    const mod = ac.createOscillator();
-    const modGain = ac.createGain();
-    const outGain = ac.createGain();
-
-    carrier.type = 'triangle';
-    carrier.frequency.setValueAtTime(freq, now);
-
-    mod.type = 'sine';
-    mod.frequency.setValueAtTime(freq * 2, now);
-    modGain.gain.setValueAtTime(freq * 1.6, now);
-    modGain.gain.exponentialRampToValueAtTime(10, now + dur * 0.7);
-
-    outGain.gain.setValueAtTime(0.32, now);
-    outGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-
-    mod.connect(modGain);
-    modGain.connect(carrier.frequency);
-    carrier.connect(outGain);
-    outGain.connect(masterOut);
-
-    carrier.start(now);
-    mod.start(now);
-    carrier.stop(now + dur);
-    mod.stop(now + dur);
-  },
-
-  bell16({ ac, masterOut, pad, now, dur }) {
-    const f = pad.freqs.at(0);
-    [f, f * 2.5].forEach((freq, i) => {
-      const osc = ac.createOscillator();
-      const gain = ac.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(i === 0 ? 0.28 : 0.1, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-      osc.connect(gain);
-      gain.connect(masterOut);
-      osc.start(now);
-      osc.stop(now + dur);
-    });
-  },
-
-  chip8({ ac, masterOut, pad, now, dur }) {
-    const osc = ac.createOscillator();
-    const gain = ac.createGain();
-    osc.type = 'square';
-    osc.frequency.setValueAtTime(pad.freqs.at(0), now);
-    gain.gain.setValueAtTime(0.24, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-    osc.connect(gain);
-    gain.connect(masterOut);
-    osc.start(now);
-    osc.stop(now + dur);
-  },
-
-  coin({ ac, masterOut, pad, now }) {
-    pad.freqs.forEach((f, i) => {
-      const osc = ac.createOscillator();
-      const gain = ac.createGain();
-      const start = now + i * 0.075;
-      osc.type = 'square';
-      osc.frequency.setValueAtTime(f, start);
-      gain.gain.setValueAtTime(0.24, start);
-      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.18);
-      osc.connect(gain);
-      gain.connect(masterOut);
-      osc.start(start);
-      osc.stop(start + 0.18);
-    });
-  },
-
-  powerup({ ac, masterOut, now }) {
-    const notes = [330, 392, 659.25, 523.25, 587.33, 783.99];
-    notes.forEach((f, i) => {
-      const osc = ac.createOscillator();
-      const gain = ac.createGain();
-      const start = now + i * 0.055;
-      osc.type = 'square';
-      osc.frequency.setValueAtTime(f, start);
-      gain.gain.setValueAtTime(0.22, start);
-      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.08);
-      osc.connect(gain);
-      gain.connect(masterOut);
-      osc.start(start);
-      osc.stop(start + 0.08);
-    });
+    sub.stop(now + bDur * 0.65 + 0.02);
   }
 };
