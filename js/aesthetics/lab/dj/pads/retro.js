@@ -1,5 +1,5 @@
 // aesthetics/lab/dj/pads/retro.js
-// Instrument menu aligned to RETRO_VOICES order (1..10 -> keys 1..9, 0)
+// Keys reassigned by preference (best -> worst = 1 -> 0) and sorted in key order (1..9, 0)
 
 const HIGH_NOTES = [
   { note: 'C5', f: 523.25 }, { note: 'D5', f: 587.33 }, { note: 'E5', f: 659.25 }, { note: 'F5', f: 698.46 },
@@ -39,7 +39,7 @@ export const RETRO_ERA = {
   label: 'RETRO',
   badgeColor: '#38bdf8',
 
-  // Keys 1-4 -> Left Hand (QWERASDFZXCV, matches RETRO_VOICES // 1..4)
+  // Keys 1-4 (sorted in key order: 1, 2, 3, 4)
   leftBanks: [
     {
       key: '1',
@@ -49,66 +49,65 @@ export const RETRO_ERA = {
     },
     {
       key: '2',
-      name: 'INDIE GT',
-      color: '#38bdf8',
-      pads: CHORD_12.map((c) => ({ note: c.note, freqs: c.freqs, type: 'indieGuitar', dur: 0.65 }))
-    },
-    {
-      key: '3',
       name: 'HOUSE PN',
       color: '#fbbf24',
       pads: CHORD_12.map((c) => ({ note: c.note, freqs: c.freqs, type: 'housePiano', dur: 0.48 }))
     },
     {
+      key: '3',
+      name: 'DOOMER',
+      color: '#a3e635',
+      gainBoost: 1.45,
+      pads: LOW_BASS_12.map((n) => ({ note: n.note, freqs: [n.f], type: 'doomerGuitar', dur: 0.65, gainBoost: 1.45 }))
+    },
+    {
       key: '4',
-      name: 'MIDI PNO',
-      color: '#34d399',
-      pads: MID_12.map((n) => ({ note: n.note, freqs: [n.f], type: 'userKey1', dur: 0.55 }))
+      name: 'HOUSE HI',
+      color: '#fbbf24',
+      pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: [n.f * 0.5, n.f], type: 'housePiano', dur: 0.42 }))
     }
   ],
 
-  // Keys 5-0 -> Right Hand (UIOPJKL:M<>?, matches RETRO_VOICES // 5..10)
+  // Keys 5-0 (sorted in key order: 5, 6, 7, 8, 9, 0)
   rightBanks: [
     {
       key: '5',
-      name: 'REED HI',
-      color: '#34d399',
-      pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: [n.f], type: 'thomasSynth', dur: 0.44 }))
-    },
-    {
-      key: '6',
       name: 'SNES ORC',
       color: '#f472b6',
       pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: [n.f * 0.5, n.f], type: 'snesOrchestral', dur: 0.65 }))
     },
     {
-      key: '7',
-      name: 'DOOMER',
-      color: '#a3e635',
-      pads: LOW_BASS_12.map((n) => ({ note: n.note, freqs: [n.f], type: 'doomerGuitar', dur: 0.65 }))
+      key: '6',
+      name: 'MIDI PNO',
+      color: '#34d399',
+      pads: MID_12.map((n) => ({ note: n.note, freqs: [n.f], type: 'userKey1', dur: 0.55 }))
     },
-{
+    {
+      key: '7',
+      name: 'INDIE GT',
+      color: '#38bdf8',
+      pads: CHORD_12.map((c) => ({ note: c.note, freqs: c.freqs, type: 'indieGuitar', dur: 0.65 }))
+    },
+    {
       key: '8',
       name: 'UPRIGHT',
       color: '#38bdf8',
       pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: [n.f], type: 'uprightPluck', dur: 0.45 }))
     },
-{
+    {
       key: '9',
+      name: 'REED HI',
+      color: '#34d399',
+      pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: [n.f], type: 'thomasSynth', dur: 0.44 }))
+    },
+    {
+      key: '0',
       name: 'CELESTA',
       color: '#fb923c',
       pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: [n.f], type: 'glassCelestaNote', dur: 0.45 }))
-    },
-// In RETRO_ERA.rightBanks -> key: '0'
-{
-  key: '0',
-  name: 'HOUSE HI',
-  color: '#fbbf24',
-  pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: [n.f * 0.5, n.f], type: 'housePiano', dur: 0.42 }))
-}
+    }
   ],
 
-// Center Column (TYGHBN) — 6 equalized pads with distinct pitch & timbre contrast
   centerPads: {
     color: '#fb923c',
     pads: [

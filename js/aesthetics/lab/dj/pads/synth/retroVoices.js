@@ -1,5 +1,5 @@
 // aesthetics/lab/dj/pads/synth/retroVoices.js
-// Acoustic, Mallet, Orchestral & Motif Recipes
+// Acoustic, Mallet, Orchestral & Motif Recipes (ordered by new key assignment 1..9, 0)
 
 function makeGain(ac, dest, now, dur, peak = 0.28, attack = 0.008) {
   const safeDur = Math.max(0.04, dur);
@@ -21,7 +21,7 @@ function getPitchRatio(pad, refFreq = 261.63) {
 }
 
 export const RETRO_VOICES = {
-  // 1. Woody resonant marimba (fundamental + 4th harmonic overtone + mallet knock)
+  // Key 1: MARIMBA
   marimba({ ac, masterOut, pad, now, dur }) {
     const freq = getRootFreq(pad, 392.00);
     const hitDur = Math.max(0.35, dur);
@@ -53,7 +53,132 @@ export const RETRO_VOICES = {
     knock.stop(now + 0.04);
   },
 
-  // 2. Plucked acoustic-style strings + body resonance
+  // Key 2 & Key 4: HOUSE PN / HOUSE HI
+  housePiano({ ac, masterOut, whiteNoiseBuffer, pad, now, dur }) {
+    const freqs = pad?.freqs?.length ? pad.freqs : [261.63, 311.13, 392.00];
+    const pDur = Math.max(0.48, dur);
+
+    if (whiteNoiseBuffer) {
+      const hammer = ac.createBufferSource();
+      hammer.buffer = whiteNoiseBuffer;
+      const bp = ac.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(3400, now);
+      const hGain = makeGain(ac, masterOut, now, 0.022, 0.16, 0.001);
+      hammer.connect(bp);
+      bp.connect(hGain);
+      hammer.start(now);
+      hammer.stop(now + 0.03);
+    }
+
+    freqs.forEach((f) => {
+      const lp = ac.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(5200, now);
+      lp.frequency.exponentialRampToValueAtTime(880, now + 0.16);
+      lp.frequency.exponentialRampToValueAtTime(420, now + pDur);
+
+      const gain = makeGain(ac, masterOut, now, pDur, 0.16, 0.002);
+      lp.connect(gain);
+
+      [
+        { mult: 1, type: 'triangle', det: -4 },
+        { mult: 1, type: 'sine', det: 5 },
+        { mult: 2, type: 'sine', det: 0 }
+      ].forEach(({ mult, type, det }) => {
+        const osc = ac.createOscillator();
+        osc.type = type;
+        osc.frequency.setValueAtTime(f * mult, now);
+        osc.detune.setValueAtTime(det, now);
+        osc.connect(lp);
+        osc.start(now);
+        osc.stop(now + pDur + 0.02);
+      });
+    });
+  },
+
+  // Key 3: DOOMER (boosted)
+  doomerGuitar({ ac, masterOut, pad, now, dur }) {
+    const freq = getRootFreq(pad, 110.00);
+    const gDur = Math.max(0.65, dur);
+    const boost = pad?.gainBoost ?? 1;
+
+    const lp = ac.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(Math.max(950, freq * 14), now);
+    lp.frequency.exponentialRampToValueAtTime(Math.max(300, freq * 3.5), now + gDur);
+
+    const gain = makeGain(ac, masterOut, now, gDur, Math.min(0.55, 0.34 * boost), 0.006);
+    lp.connect(gain);
+
+    [-12, 12].forEach((det) => {
+      const osc = ac.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+      osc.detune.setValueAtTime(det, now);
+      osc.connect(lp);
+      osc.start(now);
+      osc.stop(now + gDur + 0.02);
+    });
+  },
+
+  // Key 5: SNES ORC
+  snesOrchestral({ ac, masterOut, pad, now, dur }) {
+    const freqs = pad?.freqs?.length ? pad.freqs : [261.63];
+    const sDur = Math.max(0.65, dur);
+
+    const lp = ac.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(520, now);
+    lp.frequency.linearRampToValueAtTime(1850, now + Math.min(0.28, sDur * 0.45));
+    lp.frequency.exponentialRampToValueAtTime(620, now + sDur);
+
+    const gain = makeGain(ac, masterOut, now, sDur, 0.24, Math.min(0.16, sDur * 0.3));
+    lp.connect(gain);
+
+    freqs.forEach((f) => {
+      [-10, 0, 10].forEach((det) => {
+        const osc = ac.createOscillator();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(f, now);
+        osc.detune.setValueAtTime(det, now);
+        osc.connect(lp);
+        osc.start(now);
+        osc.stop(now + sDur + 0.02);
+      });
+    });
+  },
+
+  // Key 6: MIDI PNO
+  userKey1({ ac, masterOut, pad, now, dur }) {
+    const freq = getRootFreq(pad, 261.63);
+    const pDur = Math.max(0.55, dur);
+
+    const lp = ac.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(Math.min(freq * 9, 4800), now);
+    lp.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.4, 240), now + pDur);
+
+    const gain = makeGain(ac, masterOut, now, pDur, 0.34, 0.004);
+    lp.connect(gain);
+
+    const body = ac.createOscillator();
+    body.type = 'triangle';
+    body.frequency.setValueAtTime(freq, now);
+    body.connect(lp);
+    body.start(now);
+    body.stop(now + pDur + 0.02);
+
+    const tine = ac.createOscillator();
+    tine.type = 'sine';
+    tine.frequency.setValueAtTime(freq * 3, now);
+    const tineGain = makeGain(ac, lp, now, Math.min(0.16, pDur * 0.3), 0.14, 0.002);
+    tine.connect(tineGain);
+    tine.start(now);
+    tine.stop(now + 0.18);
+  },
+
+  // Key 7: INDIE GT
   indieGuitar({ ac, masterOut, whiteNoiseBuffer, pad, now, dur }) {
     const freqs = pad?.freqs?.length ? pad.freqs : [261.63, 329.63, 392.00];
     const strumDur = Math.max(0.65, dur);
@@ -110,80 +235,38 @@ export const RETRO_VOICES = {
     });
   },
 
-  // 3. Percussive chord piano / hammer strike
-  housePiano({ ac, masterOut, whiteNoiseBuffer, pad, now, dur }) {
-    const freqs = pad?.freqs?.length ? pad.freqs : [261.63, 311.13, 392.00];
-    const pDur = Math.max(0.48, dur);
+  // Key 8: UPRIGHT
+  uprightPluck({ ac, masterOut, pad, now, dur = 0.45 }) {
+    const base = getRootFreq(pad, 392.00);
+    const pDur = Math.max(0.26, dur);
 
-    if (whiteNoiseBuffer) {
-      const hammer = ac.createBufferSource();
-      hammer.buffer = whiteNoiseBuffer;
-      const bp = ac.createBiquadFilter();
-      bp.type = 'bandpass';
-      bp.frequency.setValueAtTime(3400, now);
-      const hGain = makeGain(ac, masterOut, now, 0.022, 0.16, 0.001);
-      hammer.connect(bp);
-      bp.connect(hGain);
-      hammer.start(now);
-      hammer.stop(now + 0.03);
-    }
+    const bodyGain = makeGain(ac, masterOut, now, pDur, 0.34, 0.004);
+    const bodyOsc = ac.createOscillator();
+    bodyOsc.type = 'sine';
+    bodyOsc.frequency.setValueAtTime(base, now);
+    bodyOsc.connect(bodyGain);
+    bodyOsc.start(now);
+    bodyOsc.stop(now + pDur + 0.02);
 
-    freqs.forEach((f) => {
-      const lp = ac.createBiquadFilter();
-      lp.type = 'lowpass';
-      lp.frequency.setValueAtTime(5200, now);
-      lp.frequency.exponentialRampToValueAtTime(880, now + 0.16);
-      lp.frequency.exponentialRampToValueAtTime(420, now + pDur);
+    const octGain = makeGain(ac, masterOut, now, pDur * 0.55, 0.12, 0.003);
+    const octOsc = ac.createOscillator();
+    octOsc.type = 'triangle';
+    octOsc.frequency.setValueAtTime(base * 2, now);
+    octOsc.connect(octGain);
+    octOsc.start(now);
+    octOsc.stop(now + pDur * 0.55 + 0.02);
 
-      const gain = makeGain(ac, masterOut, now, pDur, 0.16, 0.002);
-      lp.connect(gain);
-
-      [
-        { mult: 1, type: 'triangle', det: -4 },
-        { mult: 1, type: 'sine', det: 5 },
-        { mult: 2, type: 'sine', det: 0 }
-      ].forEach(({ mult, type, det }) => {
-        const osc = ac.createOscillator();
-        osc.type = type;
-        osc.frequency.setValueAtTime(f * mult, now);
-        osc.detune.setValueAtTime(det, now);
-        osc.connect(lp);
-        osc.start(now);
-        osc.stop(now + pDur + 0.02);
-      });
-    });
+    const clickGain = makeGain(ac, masterOut, now, 0.025, 0.16, 0.001);
+    const clickOsc = ac.createOscillator();
+    clickOsc.type = 'triangle';
+    clickOsc.frequency.setValueAtTime(base * 3.5, now);
+    clickOsc.frequency.exponentialRampToValueAtTime(base * 1.2, now + 0.022);
+    clickOsc.connect(clickGain);
+    clickOsc.start(now);
+    clickOsc.stop(now + 0.03);
   },
 
-  // 4. Acoustic-leaning Electric / MIDI Piano
-  userKey1({ ac, masterOut, pad, now, dur }) {
-    const freq = getRootFreq(pad, 261.63);
-    const pDur = Math.max(0.55, dur);
-
-    const lp = ac.createBiquadFilter();
-    lp.type = 'lowpass';
-    lp.frequency.setValueAtTime(Math.min(freq * 9, 4800), now);
-    lp.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.4, 240), now + pDur);
-
-    const gain = makeGain(ac, masterOut, now, pDur, 0.34, 0.004);
-    lp.connect(gain);
-
-    const body = ac.createOscillator();
-    body.type = 'triangle';
-    body.frequency.setValueAtTime(freq, now);
-    body.connect(lp);
-    body.start(now);
-    body.stop(now + pDur + 0.02);
-
-    const tine = ac.createOscillator();
-    tine.type = 'sine';
-    tine.frequency.setValueAtTime(freq * 3, now);
-    const tineGain = makeGain(ac, lp, now, Math.min(0.16, pDur * 0.3), 0.14, 0.002);
-    tine.connect(tineGain);
-    tine.start(now);
-    tine.stop(now + 0.18);
-  },
-
-  // 5. Warm Reed / Wind Motif
+  // Key 9: REED HI
   thomasSynth({ ac, masterOut, pad, now, dur }) {
     const freq = getRootFreq(pad, 392.00);
     const tDur = Math.max(0.35, dur);
@@ -207,96 +290,11 @@ export const RETRO_VOICES = {
     });
   },
 
-  // 6. Orchestral String Ensemble
-  snesOrchestral({ ac, masterOut, pad, now, dur }) {
-    const freqs = pad?.freqs?.length ? pad.freqs : [261.63];
-    const sDur = Math.max(0.65, dur);
-
-    const lp = ac.createBiquadFilter();
-    lp.type = 'lowpass';
-    lp.frequency.setValueAtTime(520, now);
-    lp.frequency.linearRampToValueAtTime(1850, now + Math.min(0.28, sDur * 0.45));
-    lp.frequency.exponentialRampToValueAtTime(620, now + sDur);
-
-    const gain = makeGain(ac, masterOut, now, sDur, 0.24, Math.min(0.16, sDur * 0.3));
-    lp.connect(gain);
-
-    freqs.forEach((f) => {
-      [-10, 0, 10].forEach((det) => {
-        const osc = ac.createOscillator();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(f, now);
-        osc.detune.setValueAtTime(det, now);
-        osc.connect(lp);
-        osc.start(now);
-        osc.stop(now + sDur + 0.02);
-      });
-    });
-  },
-
-  // 7. Chorus-drenched Low String / Bass Voice
-  doomerGuitar({ ac, masterOut, pad, now, dur }) {
-    const freq = getRootFreq(pad, 110.00);
-    const gDur = Math.max(0.65, dur);
-
-    const lp = ac.createBiquadFilter();
-    lp.type = 'lowpass';
-    lp.frequency.setValueAtTime(Math.max(750, freq * 12), now);
-    lp.frequency.exponentialRampToValueAtTime(Math.max(240, freq * 3), now + gDur);
-
-    const gain = makeGain(ac, masterOut, now, gDur, 0.32, 0.006);
-    lp.connect(gain);
-
-    [-12, 12].forEach((det) => {
-      const osc = ac.createOscillator();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, now);
-      osc.detune.setValueAtTime(det, now);
-      osc.connect(lp);
-      osc.start(now);
-      osc.stop(now + gDur + 0.02);
-    });
-  },
-
-// 8. Single-note Muted Acoustic Upright Pluck (for Key 8 playable bank)
-  uprightPluck({ ac, masterOut, pad, now, dur = 0.45 }) {
-    const base = getRootFreq(pad, 392.00);
-    const pDur = Math.max(0.26, dur);
-
-    // Warm fundamental note body
-    const bodyGain = makeGain(ac, masterOut, now, pDur, 0.34, 0.004);
-    const bodyOsc = ac.createOscillator();
-    bodyOsc.type = 'sine';
-    bodyOsc.frequency.setValueAtTime(base, now);
-    bodyOsc.connect(bodyGain);
-    bodyOsc.start(now);
-    bodyOsc.stop(now + pDur + 0.02);
-
-    // Gentle octave harmonic so pitch reads clearly on standard speakers
-    const octGain = makeGain(ac, masterOut, now, pDur * 0.55, 0.12, 0.003);
-    const octOsc = ac.createOscillator();
-    octOsc.type = 'triangle';
-    octOsc.frequency.setValueAtTime(base * 2, now);
-    octOsc.connect(octGain);
-    octOsc.start(now);
-    octOsc.stop(now + pDur * 0.55 + 0.02);
-
-    // Short finger/string click transient
-    const clickGain = makeGain(ac, masterOut, now, 0.025, 0.16, 0.001);
-    const clickOsc = ac.createOscillator();
-    clickOsc.type = 'triangle';
-    clickOsc.frequency.setValueAtTime(base * 3.5, now);
-    clickOsc.frequency.exponentialRampToValueAtTime(base * 1.2, now + 0.022);
-    clickOsc.connect(clickGain);
-    clickOsc.start(now);
-    clickOsc.stop(now + 0.03);
-  },
-// 9. Clear single-note glass/celesta voice
+  // Key 0: CELESTA
   glassCelestaNote({ ac, masterOut, pad, now, dur = 0.45 }) {
     const base = getRootFreq(pad, 523.25);
     const fDur = Math.max(0.25, dur);
 
-    // Main note body
     const gain = makeGain(ac, masterOut, now, fDur, 0.28, 0.004);
     const osc = ac.createOscillator();
     osc.type = 'triangle';
@@ -305,7 +303,6 @@ export const RETRO_VOICES = {
     osc.start(now);
     osc.stop(now + fDur + 0.02);
 
-    // Soft octave overtone so note pitch stands out clearly on standard speakers
     const octaveGain = makeGain(ac, masterOut, now, fDur * 0.65, 0.11, 0.003);
     const octaveOsc = ac.createOscillator();
     octaveOsc.type = 'sine';
@@ -315,7 +312,7 @@ export const RETRO_VOICES = {
     octaveOsc.stop(now + fDur * 0.65 + 0.02);
   },
 
-  // 10. Scale-pitched Low Impact + Sub Drop
+  // Center / Motif voices
   gbBomb({ ac, masterOut, gbNoiseBuffer, pad, now, dur }) {
     const bDur = Math.max(0.4, dur);
     const ratio = getPitchRatio(pad, 261.63);
@@ -344,7 +341,7 @@ export const RETRO_VOICES = {
     sub.start(now);
     sub.stop(now + bDur * 0.65 + 0.02);
   },
-  // Transposed Motif across scale root notes
+
   tophamTheme({ ac, masterOut, pad, now }) {
     const ratio = getPitchRatio(pad, 392.00);
     const notes = [
@@ -365,7 +362,6 @@ export const RETRO_VOICES = {
     });
   },
 
-  // Transposed Lydian / Fifth Motif across scale root notes
   lydianFifthArp({ ac, masterOut, pad, now }) {
     const ratio = getPitchRatio(pad, 392.00);
     const base = 392.00 * ratio;
@@ -385,5 +381,5 @@ export const RETRO_VOICES = {
       osc.start(start);
       osc.stop(start + d + 0.02);
     });
-  },
+  }
 };

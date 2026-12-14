@@ -1,5 +1,5 @@
 // aesthetics/lab/dj/pads/modern.js
-// Instrument menu aligned to MODERN_VOICES order (1..10 -> keys 1..9, 0)
+// Keys reassigned by preference (best -> worst = 1 -> 0) and sorted in key order (1..9, 0)
 
 const HIGH_NOTES = [
   { note: 'C5', f: 523.25 }, { note: 'D5', f: 587.33 }, { note: 'E5', f: 659.25 }, { note: 'F5', f: 698.46 },
@@ -33,83 +33,83 @@ export const MODERN_ERA = {
   label: 'MODERN',
   badgeColor: '#e879f9',
 
-  // Keys 1-4 -> Left Hand (QWERASDFZXCV, matches MODERN_VOICES // 1..4)
+  // Keys 1-4 (sorted in key order: 1, 2, 3, 4)
   leftBanks: [
     {
       key: '1',
-      name: 'CHOIR',
-      color: '#2dd4bf',
-      pads: CHORD_12.map((c) => ({ note: c.note, freqs: c.freqs, type: 'surrealChoir', dur: 1.1 }))
-    },
-    {
-      key: '2',
       name: 'DAYDREAM',
       color: '#38bdf8',
       pads: CHORD_12.map((c) => ({ note: c.note, freqs: c.freqs, type: 'daydreamBloom', dur: 0.85 }))
     },
     {
+      key: '2',
+      name: 'CHOIR',
+      color: '#2dd4bf',
+      pads: CHORD_12.map((c) => ({ note: c.note, freqs: c.freqs, type: 'surrealChoir', dur: 1.1 }))
+    },
+    {
       key: '3',
-      name: 'LIFT OFF',
-      color: '#fbbf24',
-      pads: LOW_12.map((n) => ({ note: n.note, freqs: [n.f * 2], type: 'airportLift', dur: 0.9 }))
+      name: 'REESE BS',
+      color: '#e879f9',
+      pads: LOW_12.map((n) => ({ note: n.note, freqs: [n.f], type: 'reeseBass', dur: 0.58 }))
     },
     {
       key: '4',
-      name: 'TOUCHDWN',
-      color: '#a3e635',
-      pads: LOW_12.map((n) => ({ note: n.note, freqs: [n.f], type: 'airportTouchdown', dur: 0.78 }))
-    }
-  ],
-
-  // Keys 5-0 -> Right Hand (UIOPJKL:M<>?, matches MODERN_VOICES // 5..10)
-  rightBanks: [
-    {
-      key: '5',
-      name: 'RUSH FX',
-      color: '#fb7185',
-      pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: [n.f * 0.5], type: 'adrenalineRush', dur: 0.45 }))
-    },
-    {
-      key: '6',
-      name: 'REESE BS',
-      color: '#e879f9',
-      pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: [n.f * 0.25], type: 'reeseBass', dur: 0.55 }))
-    },
-    {
-      key: '7',
-      name: 'SUB 808',
-      color: '#818cf8',
-      pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: [n.f * 0.125], type: 'sub808', dur: 0.65 }))
-    },
-    {
-      key: '8',
       name: 'SHIMMER',
       color: '#c084fc',
       pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: [n.f], type: 'surrealShimmer', dur: 0.75 }))
-    },
-    {
-      key: '9',
-      name: 'RISER',
-      color: '#f472b6',
-      pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: [n.f * 0.5], type: 'riser', dur: 0.72 }))
-    },
-{
-      key: '0',
-      name: 'TIMPANI',
-      color: '#38bdf8',
-      pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: [n.f * 0.25], type: 'timpani', dur: 0.75 }))
     }
   ],
 
-// Center Column (TYGHBN) — 6 equalized pads
+  // Keys 5-0 (sorted in key order: 5, 6, 7, 8, 9, 0)
+  rightBanks: [
+    {
+      key: '5',
+      name: 'DUB CHORD',
+      color: '#fbbf24',
+      pads: CHORD_12.map((c) => ({ note: c.note, freqs: c.freqs, type: 'dubChordNote', dur: 0.72 }))
+    },
+    {
+      key: '6',
+      name: 'VELVET PAD',
+      color: '#38bdf8',
+      pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: [n.f * 0.5], type: 'velvetPad', dur: 0.85 }))
+    },
+    {
+      key: '7',
+      name: 'GLIDE PLUCK',
+      color: '#fb7185',
+      pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: [n.f], type: 'glidePluck', dur: 0.45 }))
+    },
+    {
+      key: '8',
+      name: 'TOUCHDWN',
+      color: '#a3e635',
+      pads: LOW_12.map((n) => ({ note: n.note, freqs: [n.f], type: 'airportTouchdown', dur: 0.78 }))
+    },
+    {
+      key: '9',
+      name: 'SUB 808',
+      color: '#818cf8',
+      pads: LOW_12.map((n) => ({ note: n.note, freqs: [n.f], type: 'sub808', dur: 0.72 }))
+    },
+    {
+      key: '0',
+      name: 'HAZE SWELL',
+      color: '#f472b6',
+      pads: HIGH_NOTES.map((n) => ({ note: n.note, freqs: [n.f * 0.5], type: 'hazeSwell', dur: 0.78 }))
+    }
+  ],
+
+  // Center Column (TYGHBN) — 6 equalized pads
   centerPads: {
     color: '#e879f9',
     pads: [
       { note: 'CHOIR C4', freqs: [261.63, 329.63, 392.00], type: 'surrealChoir', dur: 1.1 },
       { note: 'DREAM G4', freqs: [392.00, 493.88, 587.33], type: 'daydreamBloom', dur: 0.85 },
-      { note: 'LIFT D4', freqs: [293.66], type: 'airportLift', dur: 0.9 },
+      { note: 'VELVET D4', freqs: [293.66], type: 'velvetPad', dur: 0.9 },
       { note: 'LAND E4', freqs: [329.63], type: 'airportTouchdown', dur: 0.78 },
-      { note: 'RUSH F4', freqs: [349.23], type: 'adrenalineRush', dur: 0.45 },
+      { note: 'PLUCK F4', freqs: [349.23], type: 'glidePluck', dur: 0.45 },
       { note: 'SHIMMER A5', freqs: [880.00], type: 'surrealShimmer', dur: 0.8 }
     ]
   }
