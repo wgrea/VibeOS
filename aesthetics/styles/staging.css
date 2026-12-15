@@ -44,18 +44,22 @@
     inset -2px -2px 0px #4a2107;
 }
 
-/* 3. Subtitle Plaque (Dark Brown Text) */
+/* 3. Subtitle Plaque (High-Contrast Dark Espresso Text) */
 .aesthetic-section[data-family="staging"] > p {
-  background: rgba(255, 248, 224, 0.92);
-  border: 2px solid #6e3814;
-  padding: var(--spacing-xs) var(--spacing-sm);
-  color: #2e1404 !important;
+  background: #fffbeb;
+  border: 3px solid #592b0c;
+  padding: var(--spacing-sm) var(--spacing-md);
+  color: #1f0d02 !important;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.55;
   opacity: 1 !important;
+  box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.35);
 }
 
 /* 4. Wooden Frame around Each Category Grid */
 .aesthetic-section[data-family="staging"] .families-grid {
-  background: rgba(34, 64, 24, 0.85);
+  background: rgba(24, 48, 16, 0.88);
   border: 6px solid #783b12;
   padding: var(--spacing-md);
   gap: var(--spacing-sm);
@@ -66,19 +70,27 @@
     5px 5px 0px rgba(0, 0, 0, 0.45);
 }
 
-/* 5. Static Parchment Plaques with Dark Brown Text */
-.aesthetic-section[data-family="staging"] .family-card {
-  background: #f5e6c4 !important;
-  color: #2e1404 !important;
-  border: 2px solid #5c2d0c !important;
+/* 5. Clean, High-Readability Parchment Plaques (Scoped inside drawer so outer Close button stays clickable) */
+.family-drawer .aesthetic-section[data-family="staging"] .family-card {
+  background: #fffbeb !important;
+  color: #1f0d02 !important;
+  border: 3px solid #5c2d0c !important;
   border-radius: 0;
-  font-weight: 700;
-  text-shadow: 1px 1px 0px #fff9eb;
+  padding: var(--spacing-md);
   cursor: default;
   pointer-events: none;
   box-shadow:
-    inset 2px 2px 0px #fff9eb,
-    inset -2px -2px 0px #c7ad7f,
-    2px 2px 0px rgba(0, 0, 0, 0.4);
+    inset 2px 2px 0px #ffffff,
+    inset -2px -2px 0px #d6c39c,
+    3px 3px 0px rgba(0, 0, 0, 0.4);
   transition: none;
+}
+
+.family-drawer .aesthetic-section[data-family="staging"] .family-card p {
+  color: #1f0d02 !important;
+  font-size: 1.02rem;
+  font-weight: 500;
+  line-height: 1.65;
+  text-shadow: none !important;
+  margin: 0;
 }

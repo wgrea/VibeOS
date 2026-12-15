@@ -44,4 +44,3 @@ git push
 • git add -A: Stages all new, modified, and deleted files across the entire project so GitHub mirrors your local folder 1:1.
 • git commit -m "...": Saves a snapshot with your message.
 • git push: Uploads the snapshot to https://github.com/wgrea/VibeOS.
-

@@ -9,6 +9,7 @@ import { createPhysicalMedia } from '../../aesthetics/gaming/physical-media.js';
 import { create2019Ambience } from '../../aesthetics/gaming/2019-ambience.js';
 import { createLibertyCore } from '../../aesthetics/gaming/liberty-core.js';
 import { createHardCopy } from '../../aesthetics/gaming/hard-copy.js';
+import { createFoosball } from '../../aesthetics/gaming/foosball/index.js';
 
 createExperienceViewer({
   containerId: 'gaming-canvas-container',
@@ -22,6 +23,7 @@ createExperienceViewer({
     '2019-ambience': create2019Ambience,
     'liberty-core': createLibertyCore,
     'hard-copy': createHardCopy,
+    'foosball': createFoosball,
 
   },
 
@@ -34,6 +36,7 @@ const ERA_TUNES = {
   'vice-city': './tunes/vicecity.mp3',
   '2000s-fps': './tunes/2000s-fps.mp3',
   '2019-ambience': './tunes/2019.mp3',
+  'foosball': './tunes/foosball.mp3',
 };
 
 // Shared singleton audio player so menu & family canvases never overlap

@@ -46,14 +46,14 @@
 }
 
 /* Visual indicator that clicking the open header closes/exits the drawer */
-.aesthetics-container .family-item:has(.family-drawer:not(:empty)) .family-card {
+.aesthetics-container .family-item:has(.family-drawer:not(:empty)) > .family-card {
   flex-direction: row;
   align-items: center;
   border-color: var(--card-color, var(--neon-cyan));
   background-color: color-mix(in srgb, var(--card-color, #00f0ff) 16%, transparent);
 }
 
-.aesthetics-container .family-item:has(.family-drawer:not(:empty)) .family-card::after {
+.aesthetics-container .family-item:has(.family-drawer:not(:empty)) > .family-card::after {
   content: "✕ Close";
   font-family: var(--font-ui);
   font-size: 0.85rem;
@@ -64,6 +64,7 @@
   border-radius: var(--radius-pill);
   white-space: nowrap;
 }
+
 
 .aesthetics-container .family-drawer {
   min-width: 0;

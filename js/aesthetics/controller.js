@@ -17,6 +17,25 @@ import "../canvas/aesthetics/indie-sleaze.js";
 import "../canvas/aesthetics/liminal.js";
 import "../canvas/aesthetics/tabula-rasa.js";
 
+// 0. Close an already-open family drawer when clicking its header card ("✕ Close")
+document.addEventListener(
+  "click",
+  (e) => {
+    const card = e.target.closest(".family-card");
+    if (!card || card.closest(".family-drawer")) return;
+
+    const drawer = card.closest(".family-item")?.querySelector(".family-drawer");
+    if (drawer && drawer.innerHTML.trim() !== "") {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      drawer.innerHTML = "";
+      syncMainMenuAudio();
+    }
+  },
+  true
+);
+
+
 // 1. Save the active Three.js era whenever any .era-pill is clicked
 document.addEventListener("click", (e) => {
   const pill = e.target.closest(".era-pill[data-era]");
