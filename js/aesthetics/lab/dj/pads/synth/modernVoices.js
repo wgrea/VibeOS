@@ -17,38 +17,65 @@ function getRootFreq(pad, fallback = 261.63) {
 }
 
 export const MODERN_VOICES = {
-  // Key 1: DAYDREAM
+// Key 1: DAYDREAM (weightless, floating harmonic bloom)
   daydreamBloom({ ac, masterOut, pad, now, dur }) {
     const freqs = pad?.freqs?.length ? pad.freqs : [261.63, 329.63, 392.00, 493.88];
-    const dDur = Math.max(1.0, dur);
+    const dDur = Math.max(1.35, dur);
+
+    // Trim low-end weight so the pad floats cleanly
+    const hp = ac.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.setValueAtTime(140, now);
 
     const lp = ac.createBiquadFilter();
     lp.type = 'lowpass';
-    lp.frequency.setValueAtTime(480, now);
-    lp.frequency.linearRampToValueAtTime(1550, now + dDur * 0.42);
-    lp.frequency.exponentialRampToValueAtTime(440, now + dDur);
+    lp.Q.setValueAtTime(0.9, now);
+    lp.frequency.setValueAtTime(420, now);
+    lp.frequency.linearRampToValueAtTime(1750, now + dDur * 0.45);
+    lp.frequency.exponentialRampToValueAtTime(520, now + dDur);
 
-    const outGain = makeEnvelope(ac, masterOut, now, dDur, { peak: 0.28, attack: 0.24 });
+    const outGain = makeEnvelope(ac, masterOut, now, dDur, {
+      peak: 0.26,
+      attack: 0.34,
+      release: 0.42,
+    });
+    hp.connect(lp);
     lp.connect(outGain);
 
+    // Slower, dreamier pitch drift
     const lfo = ac.createOscillator();
     const lfoDepth = ac.createGain();
     lfo.type = 'sine';
-    lfo.frequency.setValueAtTime(3.2, now);
-    lfoDepth.gain.setValueAtTime(8, now);
+    lfo.frequency.setValueAtTime(1.85, now);
+    lfoDepth.gain.setValueAtTime(9, now);
     lfo.connect(lfoDepth);
     lfo.start(now);
-    lfo.stop(now + dDur + 0.03);
+    lfo.stop(now + dDur + 0.45);
 
     freqs.forEach((f, idx) => {
       const osc = ac.createOscillator();
       osc.type = idx % 2 === 0 ? 'triangle' : 'sine';
       osc.frequency.setValueAtTime(f, now);
-      osc.detune.setValueAtTime((idx - 1.5) * 5, now);
+      osc.detune.setValueAtTime((idx - 1.5) * 7, now);
       lfoDepth.connect(osc.detune);
-      osc.connect(lp);
+      osc.connect(hp);
       osc.start(now);
-      osc.stop(now + dDur + 0.03);
+      osc.stop(now + dDur + 0.45);
+
+      // Subtle airy octave-up shimmer on upper voices
+      if (idx >= 1) {
+        const shimmer = ac.createOscillator();
+        const shimmerGain = ac.createGain();
+        shimmer.type = 'sine';
+        shimmer.frequency.setValueAtTime(f * 2, now);
+        shimmer.detune.setValueAtTime((idx - 1.5) * 10, now);
+        shimmerGain.gain.setValueAtTime(0.16, now);
+        lfoDepth.connect(shimmer.detune);
+        shimmer.connect(shimmerGain);
+        shimmerGain.connect(hp);
+        shimmer.start(now);
+        shimmer.stop(now + dDur + 0.45);
+      }
     });
   },
 
@@ -91,29 +118,58 @@ export const MODERN_VOICES = {
     });
   },
 
-  // Key 3: REESE BS (louder single-note low bass)
-  reeseBass({ ac, masterOut, pad, now, dur }) {
-    const freq = getRootFreq(pad, 65.41);
-    const bDur = Math.max(0.38, dur);
+// Key 3: REESE BS (swirling detuned sawtooth bass with sub weight)
+reeseBass({ ac, masterOut, pad, now, dur }) {
+  const freq = getRootFreq(pad, 65.41);
+  const bDur = Math.max(0.38, dur);
 
-    const filter = ac.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(Math.max(460, freq * 8.5), now);
-    filter.frequency.exponentialRampToValueAtTime(Math.max(160, freq * 2.8), now + bDur);
+  // Slow LFO for subtle Reese "swirl" / beating modulation
+  const lfo = ac.createOscillator();
+  const lfoGain = ac.createGain();
+  lfo.type = 'sine';
+  lfo.frequency.setValueAtTime(1.6, now);
+  lfoGain.gain.setValueAtTime(180, now);
+  lfo.connect(lfoGain);
 
-    const gain = makeEnvelope(ac, masterOut, now, bDur, { peak: 0.52, attack: 0.008 });
-    filter.connect(gain);
+  const filter = ac.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.Q.setValueAtTime(3.2, now);
+  filter.frequency.setValueAtTime(Math.max(520, freq * 9), now);
+  filter.frequency.exponentialRampToValueAtTime(Math.max(150, freq * 2.2), now + bDur);
+  lfoGain.connect(filter.frequency);
 
-    [-11, 11].forEach((detune) => {
-      const osc = ac.createOscillator();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, now);
-      osc.detune.setValueAtTime(detune, now);
-      osc.connect(filter);
-      osc.start(now);
-      osc.stop(now + bDur + 0.02);
-    });
-  },
+  const gain = makeEnvelope(ac, masterOut, now, bDur, {
+    peak: 0.52,
+    attack: 0.008,
+    release: 0.08,
+  });
+  filter.connect(gain);
+
+  // Detuned sawtooth pair creates the classic Reese beating texture
+  [-14, 14].forEach((detune) => {
+    const osc = ac.createOscillator();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(freq, now);
+    osc.detune.setValueAtTime(detune, now);
+    osc.connect(filter);
+    osc.start(now);
+    osc.stop(now + bDur + 0.03);
+  });
+
+  // Anchored sub oscillator so the low end stays solid while saws swirl
+  const sub = ac.createOscillator();
+  const subGain = ac.createGain();
+  sub.type = 'sine';
+  sub.frequency.setValueAtTime(freq * 0.5, now);
+  subGain.gain.setValueAtTime(0.35, now);
+  sub.connect(subGain);
+  subGain.connect(gain);
+  sub.start(now);
+  sub.stop(now + bDur + 0.03);
+
+  lfo.start(now);
+  lfo.stop(now + bDur + 0.03);
+},
 
   // Key 4: SHIMMER
   surrealShimmer({ ac, masterOut, pad, now, dur }) {
@@ -134,18 +190,34 @@ export const MODERN_VOICES = {
     });
   },
 
-  // Key 5: DUB CHORD (warm house/nostalgic chord bloom without retro console tone)
+  // Key 5: DUB CHORD (warm house/nostalgic chord bloom with deeper, warmer tail)
   dubChordNote({ ac, masterOut, pad, now, dur }) {
     const freqs = pad?.freqs?.length ? pad.freqs : [261.63, 311.13, 392.00];
-    const cDur = Math.max(0.65, dur);
+    const cDur = Math.max(0.75, dur);
 
     const lp = ac.createBiquadFilter();
     lp.type = 'lowpass';
-    lp.frequency.setValueAtTime(1900, now);
-    lp.frequency.exponentialRampToValueAtTime(520, now + cDur);
+    lp.Q.setValueAtTime(1.8, now);
+    lp.frequency.setValueAtTime(1750, now);
+    lp.frequency.exponentialRampToValueAtTime(340, now + cDur);
 
-    const outGain = makeEnvelope(ac, masterOut, now, cDur, { peak: 0.34, attack: 0.025 });
+    const outGain = makeEnvelope(ac, masterOut, now, cDur, {
+      peak: 0.34,
+      attack: 0.025,
+      release: 0.32,
+    });
     lp.connect(outGain);
+
+    // Subtle sub-octave root to deepen the tail
+    const subOsc = ac.createOscillator();
+    const subGain = ac.createGain();
+    subOsc.type = 'sine';
+    subOsc.frequency.setValueAtTime(freqs[0] * 0.5, now);
+    subGain.gain.setValueAtTime(0.28, now);
+    subOsc.connect(subGain);
+    subGain.connect(outGain);
+    subOsc.start(now);
+    subOsc.stop(now + cDur + 0.35);
 
     freqs.forEach((f, idx) => {
       [-6, 6].forEach((det) => {
@@ -155,11 +227,11 @@ export const MODERN_VOICES = {
         osc.detune.setValueAtTime(det, now);
         osc.connect(lp);
         osc.start(now);
-        osc.stop(now + cDur + 0.03);
+        osc.stop(now + cDur + 0.35);
       });
     });
   },
-
+  
   // Key 6: VELVET PAD (soft surreal pad replacing retro console/timpani)
   velvetPad({ ac, masterOut, pad, now, dur }) {
     const root = getRootFreq(pad, 261.63);

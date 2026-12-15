@@ -97,30 +97,54 @@ export const RETRO_VOICES = {
     });
   },
 
-  // Key 3: DOOMER (boosted)
-  doomerGuitar({ ac, masterOut, pad, now, dur }) {
-    const freq = getRootFreq(pad, 110.00);
-    const gDur = Math.max(0.65, dur);
-    const boost = pad?.gainBoost ?? 1;
+// Key 3: DOOMER (overdriven / fuzzy guitar tone with cabinet roll-off)
+doomerGuitar({ ac, masterOut, pad, now, dur }) {
+  const freq = getRootFreq(pad, 110.00);
+  const gDur = Math.max(0.65, dur);
+  const boost = pad?.gainBoost ?? 1;
 
-    const lp = ac.createBiquadFilter();
-    lp.type = 'lowpass';
-    lp.frequency.setValueAtTime(Math.max(950, freq * 14), now);
-    lp.frequency.exponentialRampToValueAtTime(Math.max(300, freq * 3.5), now + gDur);
+  const k = 65;
+  const nSamples = 44100;
+  const curve = new Float32Array(nSamples);
+  const deg = Math.PI / 180;
+  for (let i = 0; i < nSamples; ++i) {
+    const x = (i * 2) / nSamples - 1;
+    curve[i] = ((3 + k) * x * 20 * deg) / (Math.PI + k * Math.abs(x));
+  }
 
-    const gain = makeGain(ac, masterOut, now, gDur, Math.min(0.55, 0.34 * boost), 0.006);
-    lp.connect(gain);
+  const shaper = ac.createWaveShaper();
+  shaper.curve = curve;
+  shaper.oversample = '2x';
 
-    [-12, 12].forEach((det) => {
-      const osc = ac.createOscillator();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, now);
-      osc.detune.setValueAtTime(det, now);
-      osc.connect(lp);
-      osc.start(now);
-      osc.stop(now + gDur + 0.02);
-    });
-  },
+  const midBoost = ac.createBiquadFilter();
+  midBoost.type = 'peaking';
+  midBoost.frequency.setValueAtTime(680, now);
+  midBoost.Q.setValueAtTime(1.4, now);
+  midBoost.gain.setValueAtTime(5, now);
+
+  const cabLp = ac.createBiquadFilter();
+  cabLp.type = 'lowpass';
+  cabLp.Q.setValueAtTime(1.1, now);
+  cabLp.frequency.setValueAtTime(Math.min(3400, Math.max(1800, freq * 22)), now);
+  cabLp.frequency.exponentialRampToValueAtTime(Math.max(650, freq * 7), now + gDur);
+
+  const peakLevel = Math.min(0.55, 0.34 * boost);
+  const gain = makeGain(ac, masterOut, now, gDur, peakLevel, 0.005);
+
+  shaper.connect(midBoost);
+  midBoost.connect(cabLp);
+  cabLp.connect(gain);
+
+  [-6, 6].forEach((det) => {
+    const osc = ac.createOscillator();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(freq, now);
+    osc.detune.setValueAtTime(det, now);
+    osc.connect(shaper);
+    osc.start(now);
+    osc.stop(now + gDur + 0.03);
+  });
+},
 
   // Key 5: SNES ORC
   snesOrchestral({ ac, masterOut, pad, now, dur }) {
