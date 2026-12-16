@@ -166,7 +166,7 @@ export const TRACKS = [
     title: 'Dinosaur',
     src: './tunes/dinosaur.mp3',
     location: 'dinosaur',
-    locationLabel: 'Kidcore',
+    locationLabel: 'Kidcore / Dinosaur',
     jukeboxOnly: false
   },
   {
