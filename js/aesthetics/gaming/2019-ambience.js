@@ -92,6 +92,12 @@ export function create2019Ambience() {
     side: THREE.DoubleSide,
   });
 
+  const brownCushionMat = new THREE.MeshStandardMaterial({
+    color: 0x5c3a21,
+    roughness: 0.82,
+    metalness: 0.02,
+  });
+
   const blueChairMat = new THREE.MeshStandardMaterial({
     color: 0x2563eb,
     roughness: 0.78,
@@ -110,19 +116,13 @@ export function create2019Ambience() {
     roughness: 0.3,
   });
 
-  const frameMat = new THREE.MeshStandardMaterial({
-    color: 0x312e81,
-    roughness: 0.45,
-    metalness: 0.15,
-  });
-
   const twilightGlassMat = new THREE.MeshPhysicalMaterial({
     color: 0x818cf8,
     emissive: 0x4f46e5,
     emissiveIntensity: 0.25,
     roughness: 0.12,
     transparent: true,
-    opacity: 0.48,
+    opacity: 0.42,
   });
 
   const floorY = -0.78;
@@ -133,7 +133,7 @@ export function create2019Ambience() {
   carpet.position.set(0, floorY, 0.2);
   group.add(carpet);
 
-  // 1. Window with Sideways (Horizontal) White Blinds
+  // 1. Frameless Window with Horizontal White Blinds (No Outer Rectangle)
   const windowGroup = new THREE.Group();
   windowGroup.position.set(0, 0.18, -0.45);
 
@@ -141,20 +141,10 @@ export function create2019Ambience() {
   glassPane.position.z = -0.02;
   windowGroup.add(glassPane);
 
-  const outerTop = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.08, 0.1), frameMat);
-  outerTop.position.y = 0.54;
-  const outerBottom = outerTop.clone();
-  outerBottom.position.y = -0.54;
-
-  const outerLeft = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.16, 0.1), frameMat);
-  outerLeft.position.x = -0.7;
-  const outerRight = outerLeft.clone();
-  outerRight.position.x = 0.7;
-
-  const mullionV = new THREE.Mesh(new THREE.BoxGeometry(0.04, 1.06, 0.06), frameMat);
-  const mullionH = new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.04, 0.06), frameMat);
-
-  windowGroup.add(outerTop, outerBottom, outerLeft, outerRight, mullionV, mullionH);
+  // Slim white top blind headrail only
+  const blindHeadrail = new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.032, 0.055), whiteBlindsMat);
+  blindHeadrail.position.set(0, 0.5, 0.01);
+  windowGroup.add(blindHeadrail);
 
   // Horizontal (sideways) white venetian blind slats
   const blinds = [];
@@ -212,6 +202,63 @@ export function create2019Ambience() {
   }
 
   group.add(deskGroup);
+
+  // 2B. Wooden Desk Chair with Brown Cushion Facing the Desk (Seat Slightly Tucked Under)
+  const deskChairGroup = new THREE.Group();
+  deskChairGroup.position.set(-0.24, floorY, 0.04);
+  deskChairGroup.rotation.y = Math.PI; // Seat faces -Z toward the desk; tall back faces +Z into the room
+
+  const seatY = 0.28;
+  const seatW = 0.34;
+  const seatD = 0.33;
+
+  // Wooden seat base
+  const woodenSeat = new THREE.Mesh(new THREE.BoxGeometry(seatW, 0.032, seatD), woodMat);
+  woodenSeat.position.y = seatY;
+  deskChairGroup.add(woodenSeat);
+
+  // Plush brown seat cushion on top of the chair
+  const brownSeatCushion = new THREE.Mesh(
+    new THREE.BoxGeometry(seatW - 0.03, 0.042, seatD - 0.03),
+    brownCushionMat
+  );
+  brownSeatCushion.position.set(0, seatY + 0.036, 0.005);
+  deskChairGroup.add(brownSeatCushion);
+
+  // Four wooden chair legs
+  const chairLegGeo = new THREE.BoxGeometry(0.028, seatY - 0.015, 0.028);
+  const chairLegCoords = [
+    [-0.14, 0.13],
+    [0.14, 0.13],
+    [-0.14, -0.13],
+    [0.14, -0.13],
+  ];
+  for (const [lx, lz] of chairLegCoords) {
+    const cLeg = new THREE.Mesh(chairLegGeo, woodMat);
+    cLeg.position.set(lx, (seatY - 0.015) * 0.5, lz);
+    deskChairGroup.add(cLeg);
+  }
+
+  // Wooden backrest posts & slats (at local -Z, which points toward +Z / outside the desk)
+  const postH = 0.34;
+  const postGeo = new THREE.BoxGeometry(0.028, postH, 0.028);
+  const leftPost = new THREE.Mesh(postGeo, woodMat);
+  leftPost.position.set(-0.14, seatY + postH * 0.5, -0.145);
+  leftPost.rotation.x = -0.08;
+  const rightPost = new THREE.Mesh(postGeo, woodMat);
+  rightPost.position.set(0.14, seatY + postH * 0.5, -0.145);
+  rightPost.rotation.x = -0.08;
+
+  const topRail = new THREE.Mesh(new THREE.BoxGeometry(seatW, 0.055, 0.024), woodMat);
+  topRail.position.set(0, seatY + postH - 0.025, -0.158);
+  topRail.rotation.x = -0.08;
+
+  const midRail = new THREE.Mesh(new THREE.BoxGeometry(seatW - 0.02, 0.038, 0.02), woodMat);
+  midRail.position.set(0, seatY + postH * 0.55, -0.15);
+  midRail.rotation.x = -0.08;
+
+  deskChairGroup.add(leftPost, rightPost, topRail, midRail);
+  group.add(deskChairGroup);
 
   // 3. Blue Couch Chair (Armchair) with Cushion to the Right of the Window
   const chairGroup = new THREE.Group();
@@ -388,7 +435,7 @@ export function create2019Ambience() {
   return {
     group,
     description:
-      'Late-night pre-2020 room nostalgia—white carpet, horizontal white window blinds, a clean right-drawer wooden desk by the window, a cushioned blue couch chair with a matching square lid-top storage ottoman in front, and a wooden chest of drawers to the left.',
+      'Late-night pre-2020 room nostalgia—white carpet, frameless horizontal white window blinds, a clean right-drawer wooden desk with a brown-cushioned wooden chair tucked slightly beneath it facing in, a cushioned blue couch chair with a matching square lid-top storage ottoman in front, and a wooden chest of drawers to the left.',
     background: 'linear-gradient(180deg, #312e81 0%, #6d28d9 48%, #f472b6 82%, #fed7aa 100%)',
     update(t, bounce, spring) {
       blinds.forEach((b) => {

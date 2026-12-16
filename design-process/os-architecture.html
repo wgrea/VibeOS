@@ -9,7 +9,7 @@
     </div>
     <h2 class="process-title">⚙️ Under the Hood: How Operating System Ideas Power VibeOS</h2>
     <div class="process-pipeline-trail">
-      <code>Load Only What You Click</code> ➔ <code>Pause &amp; Clean Up</code> ➔ <code>Live Event Signals</code>
+      <code>Core &amp; On-Demand Load</code> ➔ <code>Pause &amp; Clean Up</code> ➔ <code>Live Event Signals</code>
     </div>
 
     <nav class="pipeline-nav" aria-label="Design Process Navigation">
@@ -36,10 +36,27 @@
     </p>
 
     <div class="process-grid">
-      <!-- Mini-Scene 1: Pre-Paging vs. Demand Paging -->
+      <!-- Mini-Scene 1: Kernel, Processes & Threads -->
       <div class="card process-subcard">
         <div class="os-card-top">
-          <h4>1. Load on Demand (Demand Paging)</h4>
+          <h4>1. Core Scheduler (Kernel, Processes &amp; Threads)</h4>
+          <button type="button" class="btn-noise-toggle" data-noise-target="kernel" aria-pressed="false">
+            Toggle Low-Level Noise
+          </button>
+        </div>
+        <div class="os-three-viewport" data-os-demo="kernel" aria-label="3D animation showing a central kernel sphere coordinating orbiting processes and threads"></div>
+        <p class="os-noise-note" data-noise-note="kernel" hidden>
+          <strong>Hidden Browser Work:</strong> OS kernel thread scheduling, Web Worker message passing, and browser event-loop time slicing—abstracted behind smooth animation frames.
+        </p>
+        <p>
+          <strong>How VibeOS uses it:</strong> The glowing center sphere is the core kernel keeping system state stable. Outer spheres are independent app processes (aesthetics and labs), while fast inner dots are lightweight threads handling audio, input, and UI updates simultaneously without freezing the screen.
+        </p>
+      </div>
+
+      <!-- Mini-Scene 2: Pre-Paging vs. Demand Paging -->
+      <div class="card process-subcard">
+        <div class="os-card-top">
+          <h4>2. Load on Demand (Demand Paging)</h4>
           <button type="button" class="btn-noise-toggle" data-noise-target="paging" aria-pressed="false">
             Toggle Low-Level Noise
           </button>
@@ -53,10 +70,10 @@
         </p>
       </div>
 
-      <!-- Mini-Scene 2: Process Lifecycle & Disposal -->
+      <!-- Mini-Scene 3: Process Lifecycle & Disposal -->
       <div class="card process-subcard">
         <div class="os-card-top">
-          <h4>2. Active, Paused &amp; Closed States</h4>
+          <h4>3. Active, Paused &amp; Closed States</h4>
           <button type="button" class="btn-noise-toggle" data-noise-target="lifecycle" aria-pressed="false">
             Toggle Low-Level Noise
           </button>
@@ -67,23 +84,6 @@
         </p>
         <p>
           <strong>How VibeOS uses it:</strong> Open windows run at full speed (green), background windows pause (orange), and closed windows wipe their 3D shapes from memory (wireframe) so the browser stays responsive.
-        </p>
-      </div>
-
-      <!-- Mini-Scene 3: Event-Driven IPC -->
-      <div class="card process-subcard">
-        <div class="os-card-top">
-          <h4>3. Cross-App Messaging (IPC)</h4>
-          <button type="button" class="btn-noise-toggle" data-noise-target="ipc" aria-pressed="false">
-            Toggle Low-Level Noise
-          </button>
-        </div>
-        <div class="os-three-viewport" data-os-demo="ipc" aria-label="3D animation showing signals traveling from a central hub to outer panels"></div>
-        <p class="os-noise-note" data-noise-note="ipc" hidden>
-          <strong>Hidden Browser Work:</strong> Hardware interrupt signals and low-level system queues—simplified into standard click and swap events.
-        </p>
-        <p>
-          <strong>How VibeOS uses it:</strong> Clicking a button sends a central signal telling other open drawers to close or update automatically, without tangling different parts of the code together.
         </p>
       </div>
 
@@ -104,10 +104,27 @@
         </p>
       </div>
 
-      <!-- Mini-Scene 5: I/O Streams -->
+      <!-- Mini-Scene 5: Event-Driven IPC -->
       <div class="card process-subcard">
         <div class="os-card-top">
-          <h4>5. Unified Controls (Input / Output Streams)</h4>
+          <h4>5. Cross-App Messaging (IPC)</h4>
+          <button type="button" class="btn-noise-toggle" data-noise-target="ipc" aria-pressed="false">
+            Toggle Low-Level Noise
+          </button>
+        </div>
+        <div class="os-three-viewport" data-os-demo="ipc" aria-label="3D animation showing signals traveling from a central hub to outer panels"></div>
+        <p class="os-noise-note" data-noise-note="ipc" hidden>
+          <strong>Hidden Browser Work:</strong> Hardware interrupt signals and low-level system queues—simplified into standard click and swap events.
+        </p>
+        <p>
+          <strong>How VibeOS uses it:</strong> Clicking a button sends a central signal telling other open drawers to close or update automatically, without tangling different parts of the code together.
+        </p>
+      </div>
+
+      <!-- Mini-Scene 6: I/O Streams -->
+      <div class="card process-subcard">
+        <div class="os-card-top">
+          <h4>6. Unified Controls (Input / Output Streams)</h4>
           <button type="button" class="btn-noise-toggle" data-noise-target="io" aria-pressed="false">
             Toggle Low-Level Noise
           </button>
@@ -121,10 +138,10 @@
         </p>
       </div>
 
-      <!-- Mini-Scene 6: Permissions -->
+      <!-- Mini-Scene 7: Permissions -->
       <div class="card process-subcard">
         <div class="os-card-top">
-          <h4>6. View-Only vs. Edit Access (Permissions)</h4>
+          <h4>7. View-Only vs. Edit Access (Permissions)</h4>
           <button type="button" class="btn-noise-toggle" data-noise-target="permissions" aria-pressed="false">
             Toggle Low-Level Noise
           </button>
@@ -138,24 +155,7 @@
         </p>
       </div>
 
-            <!-- Mini-Scene 7: Kernel, Processes & Threads -->
-      <div class="card process-subcard">
-        <div class="os-card-top">
-          <h4>7. Core Scheduler (Kernel, Processes &amp; Threads)</h4>
-          <button type="button" class="btn-noise-toggle" data-noise-target="kernel" aria-pressed="false">
-            Toggle Low-Level Noise
-          </button>
-        </div>
-        <div class="os-three-viewport" data-os-demo="kernel" aria-label="3D animation showing a central kernel sphere coordinating orbiting processes and threads"></div>
-        <p class="os-noise-note" data-noise-note="kernel" hidden>
-          <strong>Hidden Browser Work:</strong> OS kernel thread scheduling, Web Worker message passing, and browser event-loop time slicing—abstracted behind smooth animation frames.
-        </p>
-        <p>
-          <strong>How VibeOS uses it:</strong> The glowing center sphere is the core kernel keeping system state stable. Outer spheres are independent app processes (aesthetics and labs), while fast inner dots are lightweight threads handling audio, input, and UI updates simultaneously without freezing the screen.
-        </p>
-      </div>
-
-            <!-- Mini-Scene 8: Internal & External Fragmentation -->
+      <!-- Mini-Scene 8: Internal & External Fragmentation -->
       <div class="card process-subcard">
         <div class="os-card-top">
           <h4>8. Layout Efficiency (Internal &amp; External Fragmentation)</h4>
@@ -171,13 +171,8 @@
           <strong>How VibeOS uses it:</strong> In OS memory, <em>internal fragmentation</em> wastes unused space inside oversized blocks, while <em>external fragmentation</em> leaves awkward, unusable gaps between scattered blocks. VibeOS avoids both by clamping card text, sizing drawers to their content, and packing aesthetic cards into unified horizontal scroll rails.
         </p>
       </div>
-
-
-
     </div>
   </article>
-
-  
 
   <!-- Section 2: What OS Knowledge Other Disciplines Need (vs. What They Don't) -->
   <article class="card">

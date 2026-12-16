@@ -5,10 +5,8 @@ import { createNeoGeoStreet } from '../../aesthetics/gaming/neo-geo-street.js';
 import { create2000sFps } from '../../aesthetics/gaming/2000s-fps.js';
 import { createViceCity } from '../../aesthetics/gaming/vice-city.js';
 import { createSanAndreas } from '../../aesthetics/gaming/san-andreas.js';
-import { createPhysicalMedia } from '../../aesthetics/gaming/physical-media.js';
-import { create2019Ambience } from '../../aesthetics/gaming/2019-ambience.js';
+import { createPhysicalMedia } from '../../aesthetics/gaming/physical-media.js';import { create2019Ambience } from '../../aesthetics/gaming/2019-ambience.js';
 import { createLibertyCore } from '../../aesthetics/gaming/liberty-core.js';
-import { createHardCopy } from '../../aesthetics/gaming/hard-copy.js';
 import { createFoosball } from '../../aesthetics/gaming/foosball/index.js';
 
 createExperienceViewer({
@@ -22,7 +20,6 @@ createExperienceViewer({
     'physical-media': createPhysicalMedia,
     '2019-ambience': create2019Ambience,
     'liberty-core': createLibertyCore,
-    'hard-copy': createHardCopy,
     'foosball': createFoosball,
 
   },

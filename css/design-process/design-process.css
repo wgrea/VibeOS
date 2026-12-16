@@ -87,12 +87,59 @@
   border-top: 1px solid var(--border-outer, #2d284d);
 }
 
+/* Retro Pipeline & Pager Buttons */
+.design-process-container .btn-retro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.58rem 0.95rem;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  color: var(--text-main, #f4f6fb);
+  background: rgba(24, 22, 40, 0.9);
+  border: 1px solid var(--border-outer, #2d284d);
+  border-radius: 10px;
+  box-shadow: 0 3px 0 rgba(9, 13, 22, 0.85);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+}
+
+.design-process-container .btn-retro:hover {
+  color: #ffffff;
+  border-color: var(--neon-cyan, #00f0ff);
+  background: rgba(0, 240, 255, 0.1);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 240, 255, 0.16);
+}
+
+.design-process-container .btn-retro:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 rgba(9, 13, 22, 0.85);
+}
+
+.design-process-container .btn-retro:focus-visible {
+  outline: 2px solid var(--neon-cyan, #00f0ff);
+  outline-offset: 2px;
+}
+
 .pipeline-nav .btn-retro.is-active,
 .pipeline-nav .btn-retro.active {
   border-color: var(--neon-pink, #ff007f);
   background: rgba(255, 0, 127, 0.18);
   color: #ffffff;
   box-shadow: 0 0 12px rgba(255, 0, 127, 0.3);
+}
+
+.pipeline-nav .btn-retro.is-active:hover,
+.pipeline-nav .btn-retro.active:hover {
+  border-color: var(--neon-pink, #ff007f);
+  background: rgba(255, 0, 127, 0.25);
+  box-shadow: 0 0 14px rgba(255, 0, 127, 0.42);
 }
 
 /* Cards & Subcards */

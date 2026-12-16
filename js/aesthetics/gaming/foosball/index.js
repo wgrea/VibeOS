@@ -87,9 +87,8 @@ export function createFoosball({ camera, controls: orbitControls, box }) {
     defaultCameraPosition: defaultCamPos,
     defaultTarget,
     background: 'radial-gradient(circle at 50% 50%, #38bdf8 0%, #0284c7 55%, #1e3a8a 100%)',
-    description:
-      'Top-down retro stadium pitch foosball with single-line touch & cursor speed control, 1P/2P split play, and 3D arcade scoring.',
-
+description:
+  'Soccer/football is the most popular game genre in the world—reimagined here as a simpler, top-down retro stadium foosball pitch with single-line touch & cursor speed control, 1P/2P split play, and 3D arcade scoring.',
     onSelect(active) {
       isActive = active;
       gameControls.setVisible?.(active);
