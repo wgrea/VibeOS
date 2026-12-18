@@ -33,6 +33,14 @@ export const TRACKS = [
     locationLabel: 'Comfort / Back Story',
     jukeboxOnly: false
   },
+    {
+    id: 'neighborhoodelectroclassical',
+    title: 'Back Story (Electro-Classical)',
+    src: './tunes/neighborhoodelectroclassical.mp3',
+    location: 'neighborhood-electro-classical',
+    locationLabel: 'Jukebox / Neighborhood (Electro-Classical)',
+    jukeboxOnly: true
+  },
   {
     id: 'barber-beats',
     title: 'Barber Beats',
@@ -401,14 +409,7 @@ export const TRACKS = [
     locationLabel: 'Vaporwave / Mallsoft (Pastoral Toy Box)',
     jukeboxOnly: true
   },
-  {
-    id: 'neighborhoodelectroclassical',
-    title: 'Back Story (Electro-Classical)',
-    src: './tunes/neighborhoodelectroclassical.mp3',
-    location: 'neighborhood-electro-classical',
-    locationLabel: 'Jukebox / Neighborhood (Electro-Classical)',
-    jukeboxOnly: true
-  },
+
   {
     id: 'ocean-grunge',
     title: 'Ocean Grunge',
