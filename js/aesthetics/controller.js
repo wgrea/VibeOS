@@ -1,21 +1,41 @@
 // js/aesthetics/controller.js
-import "../../aesthetics/ui-history/index.js";
-import "../canvas/aesthetics/aero.js";
-import "../canvas/aesthetics/vaporwave.js";
-import "../canvas/aesthetics/comfort.js";
-import "../canvas/aesthetics/kidcore.js";
-import "../canvas/aesthetics/gaming.js";
-import "../canvas/aesthetics/world.js";
-import "../canvas/aesthetics/dark.js";
-import "../canvas/aesthetics/lab.js";
-import "../canvas/aesthetics/y2k.js";
-import "../canvas/aesthetics/sci-fi.js";
-import "../canvas/aesthetics/webcore.js";
-import "../canvas/aesthetics/academia.js";
-import "../canvas/aesthetics/glam.js";
-import "../canvas/aesthetics/indie-sleaze.js";
-import "../canvas/aesthetics/liminal.js";
-import "../canvas/aesthetics/tabula-rasa.js";
+// Replace the 16 static canvas imports at the top of js/aesthetics/controller.js with this map:
+const FAMILY_MODULES = {
+  "ui-history": () => import("../../aesthetics/ui-history/index.js"),
+  "frutiger-aero": () => import("../canvas/aesthetics/aero.js"),
+  "vaporwave": () => import("../canvas/aesthetics/vaporwave.js"),
+  "anti-hustle": () => import("../canvas/aesthetics/comfort.js"),
+  "kid-core": () => import("../canvas/aesthetics/kidcore.js"),
+  "gaming": () => import("../canvas/aesthetics/gaming.js"),
+  "world": () => import("../canvas/aesthetics/world.js"),
+  "dark": () => import("../canvas/aesthetics/dark.js"),
+  "lab": () => import("../canvas/aesthetics/lab.js"),
+  "y2k": () => import("../canvas/aesthetics/y2k.js"),
+  "sci-fi": () => import("../canvas/aesthetics/sci-fi.js"),
+  "webcore": () => import("../canvas/aesthetics/webcore.js"),
+  "academia": () => import("../canvas/aesthetics/academia.js"),
+  "glam": () => import("../canvas/aesthetics/glam.js"),
+  "indie-sleaze": () => import("../canvas/aesthetics/indie-sleaze.js"),
+  "liminal": () => import("../canvas/aesthetics/liminal.js"),
+  "tabula-rasa": () => import("../canvas/aesthetics/tabula-rasa.js")
+};
+
+const loadedFamilies = new Map();
+
+function ensureFamilyModule(family) {
+  if (!family || !FAMILY_MODULES[family]) return Promise.resolve();
+  if (!loadedFamilies.has(family)) {
+    loadedFamilies.set(
+      family,
+      FAMILY_MODULES[family]().catch((err) => {
+        loadedFamilies.delete(family);
+        console.error(`Failed to load module for ${family}:`, err);
+      })
+    );
+  }
+  return loadedFamilies.get(family);
+}
+
 
 // 0. Close an already-open family drawer when clicking its header card ("✕ Close")
 document.addEventListener(
@@ -49,31 +69,45 @@ document.addEventListener("click", (e) => {
   }));
 });
 
-// 2. Scroll newly opened family card to the top & restore its active Three.js object
-document.addEventListener("htmx:afterSettle", (e) => {
+document.addEventListener("htmx:afterSettle", async (e) => {
   const drawer = e.target.closest(".family-drawer");
   if (!drawer || drawer.innerHTML.trim() === "") return;
 
   const currentItem = drawer.closest(".family-item");
+  const family = currentItem?.querySelector(".family-card")?.dataset.family;
+
+  // Ensure the family's Three.js script is loaded
+  await ensureFamilyModule(family);
+
   currentItem?.scrollIntoView({ behavior: "smooth", block: "start" });
 
-  // Restore saved Three.js era pill if it belongs to this family
-  const raw = sessionStorage.getItem("vibeos_active_era");
-  if (!raw) return;
+  // Let the DOM paint first before initializing WebGL
+  requestAnimationFrame(() => {
+    const raw = sessionStorage.getItem("vibeos_active_era");
+    if (!raw) return;
 
-  try {
-    const { family, era } = JSON.parse(raw);
-    const section = drawer.querySelector(".aesthetic-section[data-family]");
-    if (section && (!family || section.dataset.family === family)) {
-      const savedPill = section.querySelector(`.era-pill[data-era="${era}"]`);
-      if (savedPill && !savedPill.classList.contains("active")) {
-        savedPill.click();
+    try {
+      const { family: savedFamily, era } = JSON.parse(raw);
+      const section = drawer.querySelector(".aesthetic-section[data-family]");
+      if (section && (!savedFamily || section.dataset.family === savedFamily)) {
+        const savedPill = section.querySelector(`.era-pill[data-era="${era}"]`);
+        if (savedPill && !savedPill.classList.contains("active")) {
+          savedPill.click();
+        }
       }
+    } catch {
+      sessionStorage.removeItem("vibeos_active_era");
     }
-  } catch {
-    sessionStorage.removeItem("vibeos_active_era");
-  }
+  });
 });
+
+
+// Start loading the JS module the instant a finger touches the card
+document.addEventListener("pointerdown", (e) => {
+  const card = e.target.closest(".family-card[data-family]");
+  if (card) ensureFamilyModule(card.dataset.family);
+}, { passive: true });
+
 
 // --- Index Main Menu Audio (Main Menu Only) ---
 const MAIN_MENU_TRACK = "./tunes/mainmenu.mp3";
@@ -121,26 +155,11 @@ function hasAnyOpenDrawer() {
 }
 
 function isMainMenuViewActive() {
-  // 1. Hard stop if we are not on the main menu route
   if (!isMenuRoute()) return false;
-
-  // 2. Hard stop if any family drawer has content or is visible
-  if (hasAnyOpenDrawer()) return false;
-
-  const hasVisibleDrawer = Array.from(document.querySelectorAll(".family-drawer")).some(
-    (drawer) => isElementActuallyVisible(drawer)
-  );
-  if (hasVisibleDrawer) return false;
-
-  // 3. Hard stop if any aesthetic/era view is active
-  const visibleActiveSection = Array.from(
-    document.querySelectorAll(
-      ".aesthetic-section, [data-family].active, .era-pill.active, [data-era].active"
-    )
-  ).some((el) => isElementActuallyVisible(el));
-
-  return !visibleActiveSection;
+  return !hasAnyOpenDrawer();
 }
+
+
 
 export function syncMainMenuAudio() {
   if (!isMainMenuViewActive()) {

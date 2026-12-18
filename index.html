@@ -13,9 +13,11 @@
       }
     }
   </script>
+  <link rel="modulepreload" href="https://unpkg.com/three@0.160.0/build/three.module.js">
 
-  <!-- HTMX CDN -->
-  <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+  <!-- HTMX CDN + Preload Extension -->
+  <script src="https://unpkg.com/htmx.org@1.9.10" defer></script>
+  <script src="https://unpkg.com" defer></script>
 
   <!-- Arcade/Chunky Font -->
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
@@ -41,7 +43,8 @@
       <div class="aesthetics-container">
         <p class="aesthetics-note">View Aesthetics — Select a movement below to open its module</p>
 
-        <div class="families-grid">
+        <div class="families-grid" hx-ext="preload" preload="mousedown">
+
           <!-- 1. Timeline Anchor -->
           <div class="family-item">
             <button type="button" class="family-card" data-family="ui-history"
@@ -244,29 +247,24 @@
         </div>
       </div>
 
-<!-- Separate Pages Below Lab & Backlog, Above Design Process -->
-<div class="nav-item">
-  <a href="/spiritual-skills/index.html" class="vibe-btn btn-cyan">
+<div class="nav-item" hx-ext="preload">
+  <a href="/spiritual-skills/index.html" class="vibe-btn btn-cyan" hx-boost="true" preload="mousedown">
     ✨ Skills &amp; Philosophy
   </a>
 </div>
 
-
-
-
-      <!-- UX & DX Priorities Drawer -->
-<div class="nav-item">
-  <a href="ux-priority/index.html" class="vibe-btn btn-purple">
+<div class="nav-item" hx-ext="preload">
+  <a href="ux-priority/index.html" class="vibe-btn btn-purple" hx-boost="true" preload="mousedown">
     🎮 UX &amp; DX Priorities
   </a>
 </div>
 
-<!-- Dedicated Design Process Page -->
-<div class="nav-item">
-  <a href="/design-process/index.html" class="vibe-btn btn-doc">
+<div class="nav-item" hx-ext="preload">
+  <a href="/design-process/index.html" class="vibe-btn btn-doc" hx-boost="true" preload="mousedown">
     📁 Architecture &amp; Design Process
   </a>
 </div>
+
     </section>
   </main>
 

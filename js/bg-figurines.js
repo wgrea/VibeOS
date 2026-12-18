@@ -262,18 +262,64 @@ if (container && canvas) {
   }
 
   syncSize();
-  new ResizeObserver(syncSize).observe(container);
+  let resizeTimer = null;
+  new ResizeObserver(() => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(syncSize, 120);
+  }).observe(container);
+
+  function isDrawerOpen() {
+    return Array.from(document.querySelectorAll('.family-drawer')).some(
+      (d) => d.innerHTML.trim() !== ''
+    );
+  }
 
   const clock = new THREE.Clock();
+  let animId = null;
+
+  let drawerOpen = false;
+  function updateDrawerState() {
+    drawerOpen = Array.from(document.querySelectorAll('.family-drawer')).some(
+      (d) => d.innerHTML.trim() !== ''
+    );
+    if (!drawerOpen && !animId && !document.hidden) {
+      clock.getDelta();
+      animate();
+    }
+  }
+
   function animate() {
-    requestAnimationFrame(animate);
+    if (document.hidden || drawerOpen) {
+      animId = null;
+      return;
+    }
+
+    animId = requestAnimationFrame(animate);
     const t = clock.getElapsedTime();
 
     figurines.forEach((f) => {
       f.mesh.rotation.y = f.baseRotY + Math.sin(t * f.speed + f.offset) * 0.45;
-f.mesh.position.y = f.baseY + Math.sin(t * 1.3 + f.offset) * 0.12;
-});
-renderer.render(scene, camera);
-}
-animate();
+      f.mesh.position.y = f.baseY + Math.sin(t * 1.3 + f.offset) * 0.12;
+    });
+    renderer.render(scene, camera);
+  }
+
+  document.addEventListener('click', () => requestAnimationFrame(updateDrawerState));
+  document.addEventListener('htmx:afterSettle', () => requestAnimationFrame(updateDrawerState));
+  document.addEventListener('visibilitychange', updateDrawerState);
+
+
+  function resumeBackground() {
+    if (!animId && !document.hidden && !isDrawerOpen()) {
+      clock.getDelta(); // prevent time jump on resume
+      animate();
+    }
+  }
+
+  // Resume automatically when drawers close or tab becomes visible again
+  document.addEventListener('click', () => requestAnimationFrame(resumeBackground));
+  document.addEventListener('htmx:afterSettle', () => requestAnimationFrame(resumeBackground));
+  document.addEventListener('visibilitychange', resumeBackground);
+
+  animate();
 }
