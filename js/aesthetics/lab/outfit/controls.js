@@ -61,7 +61,7 @@ const toggles = section.querySelectorAll('[aria-controls="outfit-controls"]');
     });
   });
 
-  let currentView = window.innerWidth <= 768 ? 'menu' : 'desktop';
+  let currentView = 'desktop';
 
   const viewportContainer = section.querySelector('.lab-sticky-viewport-container');
   const selectedTray = panel.querySelector('#outfit-selected-tray');

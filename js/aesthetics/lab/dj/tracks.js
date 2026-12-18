@@ -225,6 +225,14 @@ export const TRACKS = [
     locationLabel: 'Vaporwave / Faux Utopian',
     jukeboxOnly: false
   },
+    {
+    id: 'foosball',
+    title: 'Foosball',
+    src: './tunes/foosball.mp3',
+    location: 'jukebox',
+    locationLabel: 'Gaming / Foosball',
+    jukeboxOnly: false
+  },
   {
     id: 'foreign-grocery-stores',
     title: 'Foreign Grocery Stores',

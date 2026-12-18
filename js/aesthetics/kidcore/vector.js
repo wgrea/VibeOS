@@ -82,16 +82,22 @@ export function createVector() {
     })
   );
 
-  const eyeWhiteMat = track(
+  // Wubbzy-style solid glossy ink-black oval eye + white Flash catchlight
+  const wubbzyEyeMat = track(
     new THREE.MeshPhysicalMaterial({
-      color: 0xffffff,
-      roughness: 0.12,
+      color: 0x18181b,
+      roughness: 0.14,
       clearcoat: 0.95,
+      clearcoatRoughness: 0.06,
     })
   );
 
-  const pupilMat = track(
-    new THREE.MeshBasicMaterial({ color: 0x18181b })
+  const eyeShineMat = track(
+    new THREE.MeshBasicMaterial({ color: 0xffffff })
+  );
+
+  const eyeOutlineMat = track(
+    new THREE.MeshBasicMaterial({ color: 0x09090b })
   );
 
   const orbitMat = track(
@@ -105,7 +111,7 @@ export function createVector() {
   );
 
   // =========================================================================
-  // 1. WUBBZY-INSPIRED VECTOR SILHOUETTE (TORSO, EARS, BIG EYES, FEET & TAIL)
+  // 1. WUBBZY-INSPIRED VECTOR SILHOUETTE (TORSO, EARS, WUBBZY EYES, FEET & TAIL)
   // =========================================================================
   const characterGroup = new THREE.Group();
 
@@ -131,28 +137,38 @@ export function createVector() {
 
   characterGroup.add(earL, earR);
 
-  // Big cartoon eyes facing toward front-left (-X / +Z)
+  // Signature Wubbzy tall solid-black oval eyes with upper-left white catchlight dots
   const eyeGroup = new THREE.Group();
-  eyeGroup.position.set(-0.28, 0.14, 0.36);
+  eyeGroup.position.set(-0.29, 0.14, 0.37);
   eyeGroup.rotation.y = -0.52;
 
-  const eyeGeo = track(new THREE.SphereGeometry(0.115, 20, 20));
-  eyeGeo.scale(0.95, 1.18, 0.65);
+  const eyeGeo = track(new THREE.SphereGeometry(0.105, 24, 24));
+  eyeGeo.scale(0.82, 1.38, 0.45);
 
-  const eyeL = new THREE.Mesh(eyeGeo, eyeWhiteMat);
-  eyeL.position.set(-0.09, 0.02, 0.04);
+  const shineGeo = track(new THREE.SphereGeometry(0.028, 14, 14));
+  shineGeo.scale(0.9, 1.15, 0.5);
 
-  const eyeR = new THREE.Mesh(eyeGeo, eyeWhiteMat);
-  eyeR.position.set(0.09, 0.02, 0.04);
+  function buildWubbzyEye(xPos) {
+    const singleEye = new THREE.Group();
+    singleEye.position.set(xPos, 0.02, 0.045);
 
-  const pupilGeo = track(new THREE.SphereGeometry(0.052, 14, 14));
-  const pupilL = new THREE.Mesh(pupilGeo, pupilMat);
-  pupilL.position.set(0.01, -0.01, 0.062);
-  eyeL.add(pupilL);
+    const outline = new THREE.Mesh(eyeGeo, eyeOutlineMat);
+    outline.scale.set(1.12, 1.08, 0.95);
+    outline.position.z = -0.004;
+    singleEye.add(outline);
 
-  const pupilR = new THREE.Mesh(pupilGeo, pupilMat);
-  pupilR.position.set(-0.01, -0.01, 0.062);
-  eyeR.add(pupilR);
+    const mainOval = new THREE.Mesh(eyeGeo, wubbzyEyeMat);
+    singleEye.add(mainOval);
+
+    const catchlight = new THREE.Mesh(shineGeo, eyeShineMat);
+    catchlight.position.set(-0.022, 0.048, 0.046);
+    singleEye.add(catchlight);
+
+    return singleEye;
+  }
+
+  const eyeL = buildWubbzyEye(-0.095);
+  const eyeR = buildWubbzyEye(0.095);
 
   eyeGroup.add(eyeL, eyeR);
   characterGroup.add(eyeGroup);
@@ -208,27 +224,42 @@ export function createVector() {
   return {
     group,
     description:
-      'Crisp mid-2000s Flash-era vector curves, bouncy coral-and-yellow character proportions, big expressive eyes, a springy star-tipped tail, orbiting blue stars, and Saturday-morning cartoon energy.',
+      'Crisp mid-2000s Flash-era vector curves, bouncy coral-and-yellow character proportions, glossy dark oval eyes with crisp white catchlights, a playful "That\'s kooky!" head-tilt pose, a springy star-tipped tail, and orbiting blue stars.',
     background: 'radial-gradient(circle at 50% 30%, #fef08a 0%, #fb7185 50%, #38bdf8 100%)',
     update(t = 0, bounce = 0, spring = 0) {
-      const hop = Math.abs(Math.sin(t * 2.6)) * 0.18 + bounce * 0.12;
-      const squash = Math.sin(t * 5.2) * 0.05;
+      // Periodic "That's kooky!" signature pose (1.1s beat every 5.5s)
+      const cycle = t % 5.5;
+      const kookyPhase = cycle < 1.1 ? Math.sin((cycle / 1.1) * Math.PI) : 0;
+
+      const hop = Math.abs(Math.sin(t * 2.6)) * 0.18 + bounce * 0.12 + kookyPhase * 0.14;
+      const squash = Math.sin(t * 5.2) * 0.05 + kookyPhase * 0.06;
 
       characterGroup.position.y = hop;
+      // Snappy sideways Flash-style head/body tilt during the kooky beat
+      characterGroup.rotation.z = kookyPhase * 0.36;
+      characterGroup.rotation.y = Math.sin(t * 1.8) * 0.06 - kookyPhase * 0.14;
+
       body.scale.set(1.24 + squash * 0.5, 0.92 - squash, 1.02 + squash * 0.5);
 
-      earL.rotation.z = 0.24 + Math.sin(t * 3.2) * 0.08;
-      earR.rotation.z = -0.12 - Math.sin(t * 3.2 + 0.4) * 0.08;
+      // Eyes widen slightly in excitement on "That's kooky!"
+      const eyePop = 1 + kookyPhase * 0.14;
+      eyeL.scale.setScalar(eyePop);
+      eyeR.scale.setScalar(eyePop);
 
-      tailPivot.rotation.z = Math.sin(t * 3.4) * 0.22;
-      tailTip.rotation.z = t * 1.4;
+      // Fast ear & tail wiggle during the kooky pose
+      const wiggle = kookyPhase * Math.sin(t * 26) * 0.18;
+      earL.rotation.z = 0.24 + Math.sin(t * 3.2) * 0.08 + wiggle;
+      earR.rotation.z = -0.12 - Math.sin(t * 3.2 + 0.4) * 0.08 - wiggle;
+
+      tailPivot.rotation.z = Math.sin(t * 3.4) * 0.22 + kookyPhase * Math.sin(t * 22) * 0.32;
+      tailTip.rotation.z = t * 1.4 + kookyPhase * 2.2;
 
       stars.forEach((st) => {
         const a = st.angle - t * 0.55;
-        const r = 1.28 + bounce * 0.06;
+        const r = 1.28 + bounce * 0.06 + kookyPhase * 0.12;
         st.mesh.position.x = Math.cos(a) * r;
         st.mesh.position.z = Math.sin(a) * r;
-        st.mesh.position.y = Math.sin(t * 2.2 + st.phase) * 0.14;
+        st.mesh.position.y = Math.sin(t * 2.2 + st.phase) * 0.14 + kookyPhase * 0.1;
         st.mesh.rotation.y = t * 1.3 + st.phase;
       });
 
