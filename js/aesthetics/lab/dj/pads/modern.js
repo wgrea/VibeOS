@@ -2,31 +2,32 @@
 // Keys reassigned by preference (best -> worst = 1 -> 0) and sorted in key order (1..9, 0)
 
 const HIGH_NOTES = [
-  { note: 'C5', f: 523.25 }, { note: 'D5', f: 587.33 }, { note: 'E5', f: 659.25 }, { note: 'F5', f: 698.46 },
-  { note: 'G5', f: 783.99 }, { note: 'A5', f: 880.00 }, { note: 'B5', f: 987.77 }, { note: 'C6', f: 1046.50 },
-  { note: 'D6', f: 1174.66 }, { note: 'E6', f: 1318.51 }, { note: 'G6', f: 1567.98 }, { note: 'A6', f: 1760.00 }
+  { note: 'C5',  f: 523.25 }, { note: 'C#5', f: 554.37 }, { note: 'D5',  f: 587.33 }, { note: 'D#5', f: 622.25 },
+  { note: 'E5',  f: 659.25 }, { note: 'F5',  f: 698.46 }, { note: 'F#5', f: 739.99 }, { note: 'G5',  f: 783.99 },
+  { note: 'G#5', f: 830.61 }, { note: 'A5',  f: 880.00 }, { note: 'A#5', f: 932.33 }, { note: 'B5',  f: 987.77 }
 ];
 
 const LOW_12 = [
-  { note: 'C2', f: 65.41 }, { note: 'D2', f: 73.42 }, { note: 'Eb2', f: 77.78 }, { note: 'F2', f: 87.31 },
-  { note: 'G2', f: 98.00 }, { note: 'Ab2', f: 103.83 }, { note: 'Bb2', f: 116.54 }, { note: 'C3', f: 130.81 },
-  { note: 'D3', f: 146.83 }, { note: 'Eb3', f: 155.56 }, { note: 'G3', f: 196.00 }, { note: 'C4', f: 261.63 }
+  { note: 'C2',  f: 65.41 },  { note: 'C#2', f: 69.30 },  { note: 'D2',  f: 73.42 },  { note: 'D#2', f: 77.78 },
+  { note: 'E2',  f: 82.41 },  { note: 'F2',  f: 87.31 },  { note: 'F#2', f: 92.50 },  { note: 'G2',  f: 98.00 },
+  { note: 'G#2', f: 103.83 }, { note: 'A2',  f: 110.00 }, { note: 'A#2', f: 116.54 }, { note: 'B2',  f: 123.47 }
 ];
 
 const CHORD_12 = [
-  { note: 'Cm', freqs: [261.63, 311.13, 392.00] },
-  { note: 'Dm', freqs: [293.66, 349.23, 440.00] },
-  { note: 'Eb', freqs: [311.13, 392.00, 466.16] },
-  { note: 'Fm', freqs: [349.23, 415.30, 523.25] },
-  { note: 'Gm', freqs: [392.00, 466.16, 587.33] },
-  { note: 'Ab', freqs: [415.30, 523.25, 622.25] },
-  { note: 'Bb', freqs: [466.16, 587.33, 698.46] },
-  { note: 'Cm7', freqs: [261.63, 311.13, 466.16] },
-  { note: 'Fm9', freqs: [349.23, 415.30, 622.25] },
-  { note: 'G7', freqs: [392.00, 493.88, 587.33] },
-  { note: 'AbM7', freqs: [415.30, 523.25, 783.99] },
-  { note: 'Cm9', freqs: [311.13, 392.00, 587.33] }
+  { note: 'Cm',   freqs: [261.63, 311.13, 392.00] },
+  { note: 'C#m',  freqs: [277.18, 329.63, 415.30] },
+  { note: 'Dm',   freqs: [293.66, 349.23, 440.00] },
+  { note: 'Eb',   freqs: [311.13, 392.00, 466.16] },
+  { note: 'Em',   freqs: [329.63, 392.00, 493.88] },
+  { note: 'Fm',   freqs: [349.23, 415.30, 523.25] },
+  { note: 'F#m',  freqs: [369.99, 440.00, 554.37] },
+  { note: 'Gm',   freqs: [392.00, 466.16, 587.33] },
+  { note: 'Ab',   freqs: [415.30, 523.25, 622.25] },
+  { note: 'Am',   freqs: [440.00, 523.25, 659.25] },
+  { note: 'Bb',   freqs: [466.16, 587.33, 698.46] },
+  { note: 'Bdim', freqs: [493.88, 587.33, 698.46] }
 ];
+
 
 export const MODERN_ERA = {
   id: 'modern',
