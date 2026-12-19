@@ -198,7 +198,7 @@ export const TRACKS = [
     title: 'Dreamcore',
     src: './tunes/dreamcore.mp3',
     location: 'dreamcore',
-    locationLabel: 'Webcore / Dreamcore',
+    locationLabel: 'Liminal / Dreamcore',
     jukeboxOnly: false
   },
   {
@@ -206,7 +206,7 @@ export const TRACKS = [
     title: 'Dreamcore (Electro-Classical)',
     src: './tunes/nocheelectroclassicaljukeboxonly.mp3',
     location: 'jukebox-dreamcore-electro',
-    locationLabel: 'Webcore / Dreamcore (Electro-Classical)',
+    locationLabel: 'Jukebox Only',
     jukeboxOnly: true
   },
   {
@@ -447,7 +447,7 @@ export const TRACKS = [
     title: 'Poolcore',
     src: './tunes/poolcore.mp3',
     location: 'webcore',
-    locationLabel: 'Webcore / Poolcore',
+    locationLabel: 'Liminal / Poolcore',
     jukeboxOnly: false
   },
   {
@@ -455,7 +455,7 @@ export const TRACKS = [
     title: 'Poolcore (Boutique Lounge)',
     src: './tunes/sushiboutiqueloungejukeboxonly.mp3',
     location: 'boutique-lounge',
-    locationLabel: 'Webcore / Poolcore (Boutique Lounge)',
+    locationLabel: 'Jukebox Only',
     jukeboxOnly: true
   },
   {
@@ -463,7 +463,7 @@ export const TRACKS = [
     title: 'Poolcore (Electro-Classical)',
     src: './tunes/sushielectroclassicaljukeboxonly.mp3',
     location: 'jukebox-poolcore-electro',
-    locationLabel: 'Webcore / Poolcore (Electro-Classical)',
+    locationLabel: 'Jukebox Only',
     jukeboxOnly: true
   },
   {
@@ -471,7 +471,7 @@ export const TRACKS = [
     title: 'Poolcore (Pastoral Toy Box)',
     src: './tunes/sushipastoraltoybox.mp3',
     location: 'kidcore',
-    locationLabel: 'Webcore / Poolcore (Pastoral Toy Box)',
+    locationLabel: 'Jukebox Only',
     jukeboxOnly: true
   },
   {
@@ -516,7 +516,7 @@ export const TRACKS = [
   },
   {
     id: 'toyurism',
-    title: 'Toyurism',
+    title: 'Toyurism (Pastoral Toy Box)',
     src: './tunes/toyurism.mp3',
     location: 'kidcore',
     locationLabel: 'Kidcore / Toyurism',
@@ -583,7 +583,7 @@ export const TRACKS = [
     title: 'Weirdcore',
     src: './tunes/weirdcore.mp3',
     location: 'weirdcore',
-    locationLabel: 'Webcore / Weirdcore',
+    locationLabel: 'Liminal / Weirdcore',
     jukeboxOnly: false
   },
   {
