@@ -508,7 +508,7 @@ export const TRACKS = [
   },
   {
     id: 'tokyoelectroclassical',
-    title: 'Tokyo (Electro-Classical)',
+    title: 'Slushwave (Electro-Classical)',
     src: './tunes/tokyoelectroclassical.mp3',
     location: 'tokyo-electro-classical',
     locationLabel: 'Jukebox / Tokyo (Electro-Classical)',
