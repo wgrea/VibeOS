@@ -575,7 +575,7 @@ export const TRACKS = [
     title: 'Voidgaze',
     src: './tunes/voidgaze.mp3',
     location: 'voidgaze',
-    locationLabel: 'Vaporwave / Ghost Pop',
+    locationLabel: 'Vaporwave / Voidgaze',
     jukeboxOnly: false
   },
   {
